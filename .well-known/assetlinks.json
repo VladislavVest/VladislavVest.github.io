@@ -1,0 +1,26 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.vladislavvest.netcrow",
+      "sha256_cert_fingerprints": [
+        "ED:34:B4:07:19:43:1C:6A:3F:DB:35:76:04:09:EE:89:31:5F:B7:A9:1A:18:76:BA:65:12:79:4E:41:91:66:FB"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.vladislavvest.netcrow.test",
+      "sha256_cert_fingerprints": [
+        "ED:34:B4:07:19:43:1C:6A:3F:DB:35:76:04:09:EE:89:31:5F:B7:A9:1A:18:76:BA:65:12:79:4E:41:91:66:FB"
+      ]
+    }
+  }
+]
