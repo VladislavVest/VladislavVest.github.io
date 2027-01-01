@@ -26,9 +26,17 @@ input::placeholder { color: #b9a38a; }
 input:focus-visible, button:focus-visible { outline: 3px solid #ffd27a; outline-offset: 2px; }
 button { height: 54px; padding: 0 20px; border: 0; border-radius: 16px; background: #e07b1a; color: #1c0f06; font: 700 15px U, sans-serif; cursor: pointer; }
 button:active { transform: scale(.97); }
-#test { margin-top: 10px; font-size: 14px; color: #d8c3a5; display: flex; align-items: center; gap: 10px; min-height: 38px; }
-#meter { flex: none; width: 46px; height: 8px; border-radius: 4px; background: #3a2f3a; overflow: hidden; }
-#meter i { display: block; height: 100%; width: 0; background: #ffb347; }
+#rage { margin-top: 12px; display: flex; align-items: center; gap: 12px; font: 700 12px U, sans-serif; color: #ffc98a; white-space: nowrap; }
+#bar { flex: 1; height: 12px; border-radius: 6px; background: #3a2432; overflow: hidden; }
+#bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #ffb347, #e0361a); background-size: 300px 100%; transition: width .25s; }
+.furious #rage { color: #ff8a6a; animation: shake .3s infinite; } .furious #scene { animation: shake .3s 4; }
+@keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+#game { transition: transform .9s cubic-bezier(.5,0,.3,1); } .spell-flip { transform: rotate(180deg); }
+#hex { position: absolute; inset: 0; z-index: 1; opacity: 0; transition: opacity .7s; pointer-events: none; } #hex img { display: none; position: absolute; left: 30%; top: 38%; width: 40%; }
+.spell-green #hex { opacity: 1; background: radial-gradient(circle at 50% 45%, #7dff3a55, #1f8a12b8); } .spell-green #witch { filter: hue-rotate(70deg); }
+.spell-dark #hex { opacity: 1; background: #040308f4; } .spell-dark #hex img { display: block; animation: blink 4s infinite; } .spell-dark #witch { opacity: 0; }
+input:disabled, button:disabled { opacity: .55; }
+#info { margin-top: 8px; font-size: 14px; color: #d8c3a5; }
 .cover { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; text-align: center; gap: 16px; padding: 24px 24px max(48px, env(safe-area-inset-bottom)); background: linear-gradient(#0b0a1400 20%, #0b0a14f2 72%); }
 .cover h1 { margin: 0; font: 700 34px/1.15 U, sans-serif; color: #ffb347; text-shadow: 0 0 26px #e07b1a99; }
 .cover p { margin: 0; font-size: 18px; max-width: 360px; }
@@ -36,44 +44,73 @@ button:active { transform: scale(.97); }
 [hidden] { display: none !important; }
 /* лес живёт */
 .tap { fill: #0000; cursor: pointer; }
+#folk g { cursor: pointer; transform-box: fill-box; transform-origin: 50% 100%; transition: transform .6s cubic-bezier(.3,1.2,.6,1); }
+#folk g.hop > image { animation: hop .45s; transform-box: fill-box; transform-origin: 50% 100%; } @keyframes hop { 20% { transform: scale(1.12,.84); } 55% { transform: translateY(-12px) scale(.94,1.08); } 80% { transform: scale(1.05,.95); } }
+#folk g.still > image { animation: none; }
+#kamen2.moved { transform: translate(74px, 22px) rotate(9deg); } #zhaba { visibility: hidden; } #zhaba.out { visibility: visible; }
+#mysh { visibility: hidden; } #mysh.out { visibility: visible; transform: translate(70px, 6px); } #kucha.fly { transform: translate(-22px, 8px) scale(1.06, .78); }
+#leaves image { animation: fall linear infinite; } @keyframes fall { 0% { transform: translate(0,-60px) rotate(0); } 50% { transform: translate(60px,480px) rotate(200deg); } 100% { transform: translate(-10px,1040px) rotate(420deg); } }
+#leaves g { pointer-events: none; }
 .eyes { animation: blink 5s infinite; transform-box: fill-box; transform-origin: center; }
 @keyframes blink { 0%, 90%, 100% { transform: scaleY(1); } 94%, 95% { transform: scaleY(.05); } }
 .lamp { animation: lamp 3.1s infinite alternate ease-in-out; mix-blend-mode: screen; } @keyframes lamp { 0% { opacity: .35; } 40% { opacity: .6; } 60% { opacity: .45; } 100% { opacity: .7; } }
-#door { transition: transform 1.6s cubic-bezier(.5,0,.3,1); transform-origin: 158px 0; }
-.open #door { transform: scaleX(.14); }
+#door { transform-origin: 158px 0; }
+#bell { cursor: pointer; } #ding { transform-origin: 364px 548px; } #ding.ring { animation: ring 1.1s ease-out; } @keyframes ring { 15% { transform: rotate(24deg); } 35% { transform: rotate(-20deg); } 55% { transform: rotate(13deg); } 75% { transform: rotate(-7deg); } 90% { transform: rotate(3deg); } }
+.open #door { transform: scaleX(.48); opacity: 0; transition: transform 1.2s cubic-bezier(.5,0,.3,1), opacity .35s 1.1s; }
 #door.knock { animation: knock .32s; } @keyframes knock { 25%, 75% { transform: translateX(2px); } 50% { transform: translateX(-3px); } }
-#inside { opacity: 0; transition: opacity 1s .2s; } .open #inside { opacity: 1; } .open #eyes { display: none; }
+#slovo { opacity: 0; } .open #slovo { opacity: 1; transition: opacity 1s .5s; }
+#inside { opacity: 0; } .open #inside { opacity: 1; transition: opacity .3s; }
+#host { transform: translateX(95px); } .open #host { transform: none; transition: transform .7s 1.5s cubic-bezier(.3,1.3,.6,1); } .open #eyes { display: none; }
 #witch { position: absolute; z-index: 1; left: 50%; bottom: 112px; height: min(37%, 330px); transform: translate(-50%, 170%); transition: transform .4s cubic-bezier(.3,1.4,.6,1); pointer-events: none; filter: drop-shadow(0 4px 14px #000a); transform-origin: bottom; }
 #witch.up { transform: translate(-50%, 0); }
 #witch.talk { animation: talk .2s infinite alternate; } @keyframes talk { from { transform: translate(-50%, 0); } to { transform: translate(-50%, 0) scale(1.012, .98); } }
-@media (prefers-reduced-motion: reduce) { .lamp, .eyes, #witch.talk, #door.knock { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .lamp, .eyes, #leaves image, .furious #rage, .furious #scene, #witch.talk, #door.knock { animation: none; } }
 </style>
 </head>
 <body>
 <div id="game">
 <svg id="scene" viewBox="0 0 563 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Избушка ведьмы в ночном лесу, над дверью табличка: скажи слово друг и войдёшь">
   <defs>
-    <linearGradient id="lit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe09a"/><stop offset="1" stop-color="#c8600f"/></linearGradient>
+    <linearGradient id="gold"><stop offset="0" stop-color="#b9771f"/><stop offset=".45" stop-color="#f2b544"/><stop offset="1" stop-color="#7a430e"/></linearGradient>
     <radialGradient id="glow"><stop offset="0" stop-color="#ffd98a" stop-opacity=".75"/><stop offset="1" stop-color="#ff9a2e" stop-opacity="0"/></radialGradient>
     <clipPath id="arch"><path d="M158 640L157 488Q160 396 234 393Q309 396 312 488L308 640z"/></clipPath>
+    <clipPath id="gap"><path d="M231 626L230 405Q300 405 307 488L305 640H231z"/></clipPath>
   </defs>
   <image href="img/opushka.webp" width="563" height="1000.4"/>
   <circle class="lamp" cx="99" cy="450" r="95" fill="url(#glow)"/>
-  <g id="inside" clip-path="url(#arch)"><path fill="url(#lit)" d="M150 385h170v260H150z"/><image href="img/dobraya.webp" x="142" y="448" width="178" height="230"/></g>
+  <g id="inside"><image href="img/otkryto.webp" x="135.2" y="369.75" width="396.1" height="286.6"/><g clip-path="url(#gap)"><image id="host" href="img/dobraya.webp" x="214" y="470" width="136" height="172"/></g></g>
   <g id="door"><image href="img/opushka.webp" width="563" height="1000.4" clip-path="url(#arch)"/></g>
-  <g font-family="C, sans-serif" font-size="18" font-weight="700" fill="#240d02" stroke="#ffc27a" stroke-width="2.4" stroke-opacity=".45" paint-order="stroke" text-anchor="middle" transform="rotate(1 277 330)"><text x="277" y="327" textLength="116" lengthAdjust="spacingAndGlyphs">СКАЖИ СЛОВО</text><text x="277" y="348" textLength="136" lengthAdjust="spacingAndGlyphs">ДРУГ И ВОЙДЁШЬ</text></g>
+  <image id="slovo" href="img/slovo.webp" x="173.5" y="281.2" width="209.4" height="101.7"/>
+  <g id="folk">
+    <g data-who="sova"><image href="img/sova.webp" x="62" y="196" width="92" height="108"/></g>
+    <g data-who="pen"><image href="img/pen.webp" x="52" y="664" width="128" height="104"/></g>
+    <g data-who="bor"><image href="img/bor_grust.webp" x="352" y="640" width="58" height="68"/></g>
+    <g data-who="muh"><image href="img/muh_son.webp" x="416" y="664" width="84" height="104"/></g>
+    <g data-who="zhaba" id="zhaba"><image href="img/zhaba.webp" x="236" y="716" width="66" height="56"/></g>
+    <g data-who="kamen2" id="kamen2"><image href="img/kamen2.webp" x="226" y="710" width="92" height="64"/></g>
+    <g data-who="kamen"><image href="img/kamen.webp" x="396" y="776" width="112" height="100"/></g>
+    <g data-who="mysh" id="mysh"><image href="img/mysh.webp" x="118" y="778" width="66" height="78"/></g>
+    <g data-who="kucha" id="kucha"><image href="img/kucha.webp" x="80" y="790" width="140" height="96"/></g>
+  </g>
+  <g id="bell" class="tap2"><path fill="none" stroke="#2a1a12" stroke-width="5" stroke-linecap="round" d="M338 538q16-10 26 2v8"/>
+    <g id="ding"><path d="M364 548v8" stroke="#3a2212" stroke-width="3"/><circle cx="364" cy="592" r="5" fill="#5b3410" stroke="#2a1608" stroke-width="2"/><path d="M364 554q13 2 13 20 0 9 7 15-20 6-40 0 7-6 7-15 0-18 13-20z" fill="url(#gold)" stroke="#2a1608" stroke-width="2.6" stroke-linejoin="round"/><path d="M358 562q-4 6-4 15" fill="none" stroke="#fff0b0" stroke-width="2.4" stroke-linecap="round" opacity=".8"/></g>
+    <path fill="#0000" d="M334 530h60v76h-60z"/></g>
+  <g id="leaves"></g>
   <image class="eyes" id="eyes" href="img/glaza.webp" x="391" y="440" width="62" height="22"/>
-  <path id="sign" class="tap" d="M190 262h175v102H190z"/><path id="window" class="tap" d="M366 395h112v140H366z"/><path id="knocker" class="tap" d="M130 370h206v275H130z"/>
+  <path id="sign" class="tap" d="M175 285h205v86H175z"/><path id="window" class="tap" d="M366 395h112v140H366z"/><path id="knocker" class="tap" d="M130 378h206v267H130z"/>
 </svg>
+<div id="hex"><img src="img/glaza.webp" alt=""></div>
 <img id="witch" src="img/zlaya.webp" alt="">
 
 <div id="say" role="status" aria-live="polite" hidden></div>
 <div id="low" hidden>
   <form id="form" autocomplete="off"><input id="pass" maxlength="40" aria-label="Пароль" placeholder="Введи пароль" enterkeyhint="go" autocapitalize="off" autocorrect="off" spellcheck="false"><button>Войти</button></form>
-  <div id="test"><span id="meter"><i></i></span><span id="info"></span></div>
+  <div id="rage"><span>Злость ведьмы</span><div id="bar" role="progressbar" aria-label="Злость ведьмы" aria-valuemin="0" aria-valuemax="100"><i></i></div></div>
+  <div id="info" hidden></div>
 </div>
 
 <div class="cover" id="start"><h1>Ведьмин лес</h1><p>Дальше живёт ведьма. Гостей она не любит.</p><button id="go">Войти в лес</button></div>
+<div class="cover" id="task" hidden><h1>Взломай дверь</h1><p>Только не разозли ведьму.</p><button id="ok">Понял</button></div>
 <div class="cover" id="no" hidden><h1>Ну и вали отсюда!</h1><p id="why"></p><button id="again">Попросить ещё раз</button></div>
 <div class="cover" id="end" hidden><h1>Игра пройдена</h1><p id="score"></p><button id="replay">Ещё раз</button></div>
 </div>
@@ -84,49 +121,210 @@ const game = $('game'), witch = $('witch');
 let tries = 0, won = false, playing = false, talkTimer, hideTimer, busyUntil = 0;
 
 /* ---------- ведьма говорит ---------- */
-const POSES = ['zlaya', 'dumaet', 'hohot', 'ushi', 'oh', 'dobraya'];
+const POSES = ['zlaya', 'dumaet', 'hohot', 'ushi', 'oh', 'dobraya', 'nos', 'visok', 'metla', 'zevok', 'sluh', 'yazyk'];
 for (const p of POSES) new Image().src = `img/${p}.webp`;
-function say(text, pose, who = 'ВЕДЬМА') {
+new Image().src = 'img/otkryto.webp';
+function say(text, pose, who = 'ВЕДЬМА', hush = 0) {
   const s = $('say'); s.hidden = false; s.innerHTML = '<b></b>'; s.firstChild.textContent = who; s.append(text);
   s.classList.remove('pop'); void s.offsetWidth; s.classList.add('pop');
   clearTimeout(talkTimer); clearTimeout(hideTimer);
   const ms = 900 + text.length * 45;
+  busyUntil = Date.now() + Math.max(hush, pose ? ms : 0);
   if (!pose) { witch.classList.remove('up', 'talk'); return; }
-  busyUntil = Date.now() + ms;
   witch.src = `img/${pose}.webp`; witch.classList.add('up', 'talk');
   talkTimer = setTimeout(() => witch.classList.remove('talk'), ms);
   hideTimer = setTimeout(() => witch.classList.remove('up'), ms + 1500);
 }
+/* ---------- звуки ---------- */
+const SND = ['stuk', 'steklo', 'zvon', 'skrip', 'listya1', 'listya2', 'kamen', 'pen', 'mysh', 'sova', 'zhaba', 'grib', 'smeh1', 'smeh2', 'smeh3', 'kashel1', 'kashel2', 'vizg', 'veter', 'muzyka'];
+const snd = {}; let master, wind, quietUntil = 0;
+async function loadSounds() {
+  if (master) return;
+  master = ctx.createGain(); master.connect(ctx.destination);
+  await Promise.all(SND.map(async n => { try {
+    const b = await (await fetch(`zvuk/${n}.mp3`)).arrayBuffer();
+    snd[n] = await new Promise((ok, bad) => ctx.decodeAudioData(b, ok, bad));
+  } catch (e) { console.warn('звук', n, e); } }));
+  if (snd.veter && !wind) {
+    wind = ctx.createBufferSource(); wind.buffer = snd.veter; wind.loop = true; wind.loopStart = .3; wind.loopEnd = 20.3;
+    const g = ctx.createGain(); g.gain.value = .11; wind.connect(g).connect(master); wind.start(0, .3);
+  }
+  if (snd.muzyka) tune();
+}
+// музыка тихая, с плавным началом и концом, между повторами слышен один лес
+function tune() {
+  const a = ctx.createBufferSource(), g = ctx.createGain(), t = ctx.currentTime, d = snd.muzyka.duration;
+  a.buffer = snd.muzyka; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.16, t + 4); g.gain.setValueAtTime(.16, t + d - 4); g.gain.linearRampToValueAtTime(0, t + d);
+  a.connect(g).connect(master); a.start(); a.onended = () => setTimeout(tune, 5000);
+}
+document.addEventListener('visibilitychange', () => { if (ctx && master) document.hidden ? ctx.suspend() : ctx.resume(); });
+function play(n, vol = .6) {
+  if (!snd[n] || document.hidden) return 0;
+  const a = ctx.createBufferSource(), g = ctx.createGain(); a.buffer = snd[n]; g.gain.value = vol; a.connect(g).connect(master); a.start();
+  const ms = snd[n].duration * 1000; quietUntil = Math.max(quietUntil, Date.now() + ms + 250); return ms;
+}
+// ведьма кашляет и хихикает у себя в избушке, листва шуршит сама
+setInterval(() => {
+  if (!playing || won || document.hidden || Date.now() < busyUntil + 4000) return;
+  if (!spell && Date.now() - busyUntil > 45000) return say(next('bored', ['Ушёл, что ли? Ну и славно.', 'Эй! Ты там уснул?', 'Тихо-то как… Подозрительно.', 'Скукота. Хоть бы пароль кто ввёл.']), next('bface', ['zevok', 'sluh']));
+  const x = Math.random();
+  if (x < .16) play(pick('kashel1', 'kashel2'), .25); else if (x < .24) play('smeh' + pick(1, 2, 3), .12); else if (x < .5) play(pick('listya1', 'listya2'), .3);
+}, 6000);
+const pick = (...a) => a[Math.random() * a.length | 0];
+// фразы идут вперемешку и не повторяются, пока не кончатся все
 const turn = {};
-const next = (name, list) => list[(turn[name] = (turn[name] ?? -1) + 1) % list.length];
+function draw(name, n) {
+  let b = turn[name] ||= { bag: [], last: -1 };
+  if (!b.bag.length) { b.bag = [...Array(n).keys()].sort(() => Math.random() - .5); if (n > 1 && b.bag.at(-1) === b.last) b.bag.reverse(); }
+  return b.last = b.bag.pop();
+}
+const next = (name, list) => list[draw(name, list.length)];
 
-const ANY = ['Неверно. И почерк у тебя ужасный.', 'Не-а. Даже кот смеётся.', 'Мимо! Иди ещё у мухомора спроси.', 'Это что, пароль? Это опечатка.', 'Такой пароль был в прошлом веке. Сменила.', 'Чего ты всё пишешь да пишешь?', 'Нет. Но попытка забавная, я записала.', 'Холодно. Ледяной ты мой.', 'Прошлый гость тоже так писал. Вон его сапоги стоят.', 'Буквы вижу. Толку не вижу.', 'Очки я потеряла. Мне твои писульки до лампочки.', 'Неверно! Ещё сто попыток, и я проголодаюсь.'];
-const TYPED = [
-  [/^слово\W*$/, ['Написать и дурак может. Мне-то что с твоих букв?', 'Слово он написал. Ты ещё письмо пришли.']],
-  [/друг|дружб/, ['Друг? Я тебя первый раз вижу!', 'Друзья ко мне через трубу ходят.', 'Опять «друг». Вас там под копирку делают?']],
-  [/ху[йяеи]|пизд|бля|еба|ёба|сук[аи]|жоп|муд[ао]/, ['Ой, какие мы слова знаем. Дверь покраснела, но не открылась.', 'С таким ртом только в болото.']],
-  [/откр|впуст|пусти/, ['Раскомандовался! Сам открой. А, не можешь?', 'Не открою. Мне и тут хорошо.']],
-  [/сезам|симсим|сим-сим/, ['Сезам на другой опушке. Направо и до пещеры.']],
-  [/пожалуйст/, ['Вежливый. Вежливых я ем последними.']],
-  [/^\d+$/, ['Это пин-код от твоей карты? Записала.', 'Цифры. Я ведьма, а не банкомат.']],
-  [/парол/, ['Пароль «пароль»? Ну ты гений.']],
-  [/ведьм|бабк|бабушк|яга/, ['Какая я тебе бабушка! Мне всего триста.']]
+const ANY = [
+  'Неверно. И почерк у тебя ужасный.',
+  'Не-а. Даже кот смеётся.',
+  'Мимо! Иди ещё у мухомора спроси.',
+  'Это что, пароль? Это опечатка.',
+  'Такой пароль был в прошлом веке. Сменила.',
+  'Нет. Но попытка забавная, я записала.',
+  'Холодно. Ледяной ты мой.',
+  'Прошлый гость тоже так думал. Вон его сапоги стоят.',
+  'Неверно! Ещё сто попыток, и я проголодаюсь.',
+  'Ты это сейчас серьёзно?',
+  'Мой котёл и то умнее. А он чугунный.',
+  'Не угадал. Минус одна жизнь. Шучу. Или нет.',
+  'Ой, не могу! Ещё давай!',
+  'С таким паролем тебя даже в болото не пустят.',
+  'Фу. Это даже звучит невкусно.',
+  'Близко! Шучу. Вообще мимо.',
+  'Дверь подумала. Дверь против.',
+  'Я бы открыла, но мне лень. И пароль неверный.',
+  'Тебе кто-нибудь говорил, что ты гений? И правильно.',
+  'Это пароль от бани. Баня за углом.',
+  'Нет, нет и ещё раз нет. Три раза нет.',
+  'У меня метла такой пароль за секунду подберёт.',
+  'Пальцем в небо. А попал в лужу.',
+  'Неплохо. Для поганки.',
+  'Ты головой думаешь или шапку на ней носишь?',
+  'Вот упорный! Упорных варить дольше.',
+  'Последний, кто так написал, теперь квакает.',
+  'Не то! Я аж чай пролила.',
+  'Паролей тьма, а ты выбрал этот. Почему?',
+  'Ошибка. И родился ты, похоже, по ошибке.',
+  'Скука смертная. Удиви меня!',
+  'Неверно. Кот ставит тебе двойку.'
 ];
-const KNOCK = ['Никого нет дома!', 'Хватит долбить, дверь старая!', 'Стучи, стучи. Дятлов я тоже не пускаю.', 'Пароль, говорю!'];
-const PEEK = ['Чего в окно лезешь? Я не одета!', 'Стекло заляпал. Мыть будешь.', 'Кыш от окна!'];
-const WRONG = ['О, голос прорезался! Но не то.', 'Говорить умеешь, уже хорошо. Но не то.', 'Слышу, слышу. Не то говоришь.'];
-const ALMOST = ['Что-что? Не шамкай! Повтори чётко.', 'Почти расслышала. Громче и чётче!'];
+const TYPED = [
+  [/^слово\W*$/, ['Какое ещё слово? Их в языке тыщи!', 'Остроумно. Все так шутят. Все снаружи.', '«Слово»? А почему не «буква»?']],
+  [/друг|дружб/, ['Друг? Я тебя первый раз вижу!', 'Друзья ко мне через трубу ходят.', 'Опять «друг». Вас там под копирку делают?', 'Был у меня друг. Вкусный.', 'Такие друзья у меня в банке. С уксусом.', 'Друг познаётся в супе.']],
+  [/ху[йяеи]|пизд|бля|еба|ёба|сук[аи]|жоп|муд[ао]/, ['Ой, какие мы слова знаем. Дверь покраснела, но не открылась.', 'С таким ртом только в болото.', 'Ух! Запишу в книгу заклинаний.', 'Мать знает, что ты так умеешь?']],
+  [/откр|впуст|пусти/, ['Раскомандовался! Сам открой. А, не можешь?', 'Не открою. Мне и тут хорошо.', 'Открой то, открой сё. Сквозняк!']],
+  [/сезам|симсим|сим-сим/, ['Сезам на другой опушке. Направо и до пещеры.']],
+  [/пожалуйст/, ['Вежливый. Вежливых я ем последними.', 'Ишь, «пожалуйста». Подлиза.']],
+  [/^\d+$/, ['Это пин-код от твоей карты? Записала.', 'Цифры. Я ведьма, а не банкомат.', 'Столько мне лет. Примерно. Не твоё дело!', 'Это твой вес? Сочувствую котлу.']],
+  [/мухомор|гриб/, ['Это тебе мухомор нашептал? Он и себе врёт.']],
+  [/сыр/, ['Сыр! Мышь уже и до тебя добралась.', 'Опять сыр. Передай мыши: нет.']],
+  [/борщ|бобр/, ['Борщ будет. Из тебя.']],
+  [/пень|пенёк|пенек/, ['Пень это ты. Пароль другой.', 'Пень он и есть пень.']],
+  [/царевн|ква/, ['Жабу послушал? Ну ты и царевич.']],
+  [/карто|бобёр|бобер|гранит|болот|поганк|угу|^пи$|кис-кис|красавиц/, ['Ага, наслушался! Местные тебе ещё не то наплетут.', 'Кто тебе такое сказал? Пойду ему шляпу откручу.']],
+  [/погреть/, ['Погреться? У меня котёл как раз свободен.']],
+  [/парол/, ['Пароль «пароль»? Ну ты гений.', 'Ещё «1234» попробуй, умник.']],
+  [/ведьм|бабк|бабушк|яга/, ['Какая я тебе бабушка! Мне всего триста.', 'Ты кого бабкой назвал?! Я ещё ого-го!', 'Ягу не трогай. Она мне денег должна.']]
+];
+const FOLK = {                            // hint: настоящие намёки, проскакивают очень редко
+  muh: { who: 'МУХОМОР', snd: 'grib', pic: 'muh', face: ['hitry', 'zloy', 'oret', 'hitry', 'hitry', 'zloy', 'hitry', 'zloy'], say: ['Пароль «мухомор». Отвечаю. Чтоб мне сгнить.', 'Шляпу не лапай, краска свежая!', 'А-а-а! Ты мне на грибницу наступил!', 'Введи «бабуля красавица». Она это обожает.', 'Лизни меня, и сам всё увидишь. Шучу. Не лизни.', 'Я не ядовитый. Я с характером.', 'Пароль знаю. Но скажу неправильный: «поганка».', 'Опять ты. Трогай вон боровика, он мягкий.'],
+    hint: ['Третий год тут торчу. Всё перепробовал. Только рот открыть было лень.'] },
+  bor: { who: 'БОРОВИК', snd: 'grib', pic: 'bor', face: ['strah', 'oh', 'grust', 'rad', 'strah', 'grust', 'oh'], say: ['Ой! Ты не с корзинкой? Точно?', 'Пароль вроде «борщ». Или «бобр». Что-то на «б».', 'Я писал «пустите погреться». Не пустила.', 'Ты хороший. Хорошие тут долго не живут.', 'Спрячь меня! Суп по четвергам!', 'А какой сегодня день? Не четверг?', 'Кажется, пароль «картошка». Ой, зря я это.'],
+    hint: ['Буквы она не любит, очки потеряла. А поболтать любит.'] },
+  kamen: { who: 'КАМЕНЬ', snd: 'kamen', say: ['Ты меня толкнул? Я запомнил.', 'Пароль длинный. Сорок букв. Без пробелов.', 'Ходят, тыкают. Иди в пень потыкай.', 'Я тут главный. Меня даже дождь боится.', 'Попробуй «гранит». Это моя фамилия.', 'Тяжёлый день. И я тяжёлый.', 'Не дави. Сам раздавлю.'],
+    hint: ['Молчу двести лет. Вот и сижу снаружи.'] },
+  pen: { who: 'ПЕНЬ', snd: 'pen', say: ['Пароль «пень». Ну а вдруг.', 'Год её рождения введи. Тысяча сто какой-то.', 'Присядешь? Нет? Все вы так.', 'Раньше я был дубом. Потом пришёл бобёр.', 'Введи «бобёр». Ненавижу его, но вдруг.', 'Мне торопиться некуда. У меня корни.', 'Пароль я знал. Кольца спилили, память пропала.'],
+    hint: ['Один тут писал, писал… Охрип бы уже, если б говорил.'] },
+  sova: { who: 'СОВА', snd: 'sova', say: ['Угу.', 'Ночь, а он в телефон тычет. Угу.', 'Пароль «угу». Угу?', 'Я всё вижу. Тебе лучше не знать. Угу.', 'Мышь не видел? Просто спрашиваю. Угу.', 'Введи задом наперёд. Что? Не знаю что. Угу.'],
+    hint: ['Тут на табличке запятую дятел склевал. Угу.'] },
+  mysh: { who: 'МЫШЬ', snd: 'mysh', pic: 'mysh', face: ['strah', 'poet', 'poet', 'poet', 'strah', 'poet', 'strah'], say: ['Не ешь меня! Я скажу пароль! «Сыр»!', 'Пароль «сыр»! Всегда «сыр»!', '«Сыр» не подошёл? Введи два раза.', 'А «плавленый сыр» пробовал? Вот то-то.', 'Сова смотрит? Скажи, что меня нет!', 'Я там внутри была! Пароль помню: «пи».', 'Кот у неё злой. Пароль, наверное, «кис-кис».'],
+    hint: ['Она твои буквы даже не видит. Слепая как крот. А уши ого-го!'] },
+  zhaba: { who: 'ЖАБА', snd: 'zhaba', say: ['Ква. О, свет! Кто камень убрал?', 'Поцелуешь, открою. Шучу. Я сама снаружи.', 'Пароль «царевна». Не подошёл, но звучит красиво.', 'Ква. Это я не пароль. Это я просто.', 'Я раньше бухгалтером была. Потом пароль не угадала.', 'Муху дай. Потом поговорим.', 'Попробуй «болото». Ква, как там хорошо.'],
+    hint: ['Она меня заколдовала за то, что я молчала. Ква.'] }
+};
+// жители гоняют по кругу: каждый шлёт к следующему, а тот помнит, что к нему послали
+const ROUND = {
+  pen: { to: 'sova', send: ['Я старый, не помню. Спроси сову, она умная.', 'Пароль? Это к сове. Она наверху, всё видит.'],
+    got: ['Кто послал? Боровик? А я тебя к сове пошлю. Иди.', 'Опять по кругу ходишь? Ну, сова теперь точно знает. Иди к ней.'] },
+  sova: { to: 'muh', send: ['Угу. Мухомор знает. Он всем хвастался.', 'Я занята, я сова. Иди к мухомору. Угу.'],
+    got: ['Пень послал? У него труха в голове. Иди к мухомору. Угу.', 'Опять от пня? Угу. Мухомор. Красный такой. Иди.'] },
+  muh: { to: 'kamen', send: ['Пароль у камня. Потряси его как следует.', 'Иди к камню. Скажи, от меня. Он обрадуется.'],
+    got: ['Сова сказала, что я знаю? Врёт! Камень знает. Иди к нему.', 'От совы? Передай ей, что она курица. А пароль у камня.'] },
+  kamen: { to: 'zhaba', send: ['Отстань. Жаба знает. Она под камешком на тропинке.', 'Жабу спроси. Подними моего младшего, она там.'],
+    got: ['От мухомора? Он мне должен. Иди к жабе, она под камешком.', 'Мухомор прислал? Тьфу. Под камешком на тропинке жаба, к ней иди.'] },
+  zhaba: { to: 'mysh', send: ['Мышь внутри была! Она в листьях прячется. Ква.', 'Ква. Иди к мыши, в кучу листьев. Она в курсе.'],
+    got: ['Камень послал? Ква! А я пошлю к мыши. Она в листьях.', 'От камня? Тяжёлый он тип. Мышь спроси, в листьях. Ква.'] },
+  mysh: { to: 'bor', send: ['Боровик знает! Он только притворяется, что боится!', 'Я бы сказала, но сыра нет. Иди к боровику.'],
+    got: ['Жаба меня сдала?! Это всё боровик! К нему иди!', 'От жабы? Фу, мокро. Боровик знает, честное мышиное!'] },
+  bor: { to: 'bell', send: ['Тс-с! Позвони в колокольчик и входи. Это точно сработает!', 'Позвони три раза. Она обожает, когда звонят!'],
+    got: ['Мышь послала? Ой. Ну… позвони в колокольчик и входи. Три раза!', 'Не бей! Колокольчик! Звони подольше, она это любит!'] }
+};
+const SENT = ['Кто тебя подослал? БОРОВИК?! В четверг будет суп!', 'Позвони и войдёшь? Кто тебе такое сказал? Пень? Грибы?', 'Опять они людей подсылают звонить! Всех сварю!'];
+let sentTo = '';
+const KNOCK = [
+  'Никого нет дома!',
+  'Хватит долбить, дверь старая!',
+  'Стучи, стучи. Дятлов я тоже не пускаю.',
+  'Пароль, говорю!',
+  'Ты мне сейчас дверь починишь!',
+  'Я в ванной! В котле, то есть!',
+  'Голову свою постучи!',
+  'Не надо ничего, у меня всё есть!',
+  'Кто там? А, опять ты.',
+  'Ногой ещё постучи, герой!'
+];
+const RING = [
+  'Звонок для красоты! Не трогать!',
+  'Дзынь-дзынь. В ухе себе позвони!',
+  'Я этот колокольчик тебе на шею повешу!',
+  'У меня от него зуб болит. Последний!',
+  'Ещё раз дзынькнешь, превращу в козу. С колокольчиком.',
+  'Прекрати звенеть, кот нервничает!',
+  'Курьер? Нет? Тогда вали!',
+  'Да слышу я, слышу! Не открою!',
+  'Оторву! И колокольчик тоже!'
+];
+const PEEK = [
+  'Чего в окно лезешь? Я не одета!',
+  'Стекло заляпал. Мыть будешь.',
+  'Кыш от окна!',
+  'Подглядывать нехорошо. Глаз выпадет.',
+  'Тут тебе не телевизор!',
+  'Нос сплющишь. Хуже уже не будет, но всё же.',
+  'Занавески повешу. Из тебя.'
+];
+const WRONG = [
+  'НЕ ШУМЕТЬ!',
+  'Тихо там! У меня зелье скиснет!',
+  'Чего разорался? Не на базаре!',
+  'Цыц! Сову разбудишь!',
+  'Хватит гавкать под дверью!',
+  'Ещё звук, и станешь жабой!',
+  'У меня голова от тебя трещит!',
+  'А ну молчать!',
+  'Рот закрой, муха залетит!',
+  'Кто там бубнит?! Не бубни!',
+  'Тишина в лесу!',
+  'Голосистый какой. Петух!',
+  'Я спать легла! Триста лет не спала!',
+  'Умолкни, грибы пугаются!',
+  'Ш-ш-ш! Котёл закипает от твоих воплей!'
+];
 
 /* ---------- слух: всё считается в телефоне, звук никуда не уходит ---------- */
-let worker, ctx, stream, ear = 'off', heard = '', ready = null, loadSec = 0, loud = 0, partSame = 0, micError = '';
-const REC = 'les';
-function info() {
-  let t;
-  if (ear === 'load') t = `Ведьма ищет слуховую трубку… ${ready === null ? 0 : ready}%`;
-  else if (ear === 'fail') t = `Слух не загрузился: ${micError}. Обнови страницу.`;
-  else if (ear === 'on') t = heard ? `Ведьма услышала: «${heard}»` : 'Ведьма тебя слышит';
-  else t = '';
-  $('info').textContent = t;
+let worker, ctx, stream, ear = 'off', heard = '', ready = null, loadSec = 0, loud = 0, partSame = 0, partText = '', micError = '';
+const REC = 'les', PROBA = location.search.includes('proba');
+let early = [];                           // сказанное, пока слух ещё грузится: разберём потом
+function info() {                         // служебная строчка, видна только по ссылке /les/?proba
+  if (!PROBA) return;
+  $('info').hidden = false;
+  $('info').textContent = ear === 'load' ? `Слух грузится: ${ready || 0}%` : ear === 'fail' ? `Слух не загрузился: ${micError}` : ear === 'on' ? `Громкость ${Math.round(loud * 100)} · услышала: «${heard || '…'}»` : '';
 }
 async function loadEar() {
   if (ear === 'load' || ear === 'on') return;
@@ -149,26 +347,33 @@ async function loadEar() {
     worker.onmessage = e => hear(e.data);
     worker.postMessage({ action: 'create', recognizerId: REC, sampleRate: ctx.sampleRate });
     loadSec = Math.round((performance.now() - t0) / 1000); ear = 'on';
-  } catch (e) { ear = 'fail'; micError = e.message || String(e); worker?.terminate(); }
+    for (const d of early) feed(d); early = [];
+  } catch (e) { ear = 'fail'; micError = e.message || String(e); worker?.terminate(); if (!PROBA) lost(); }
   info();
+}
+const feed = d => worker.postMessage({ action: 'audioChunk', recognizerId: REC, data: d, sampleRate: ctx.sampleRate }, [d.buffer]);
+// «слово» и «слова» на слух одно и то же, в шуме слышится ещё «снова» и «слава»: засчитываем
+const MAGIC = /^(слово|слова|слову|словом|слов|слава|словно)$/;
+function right(t) {
+  const w = t.split(' ');
+  if (w.includes('друг') || w.includes('скажи')) return false;
+  return w.length <= 6 && (w.some(x => MAGIC.test(x)) || (w.length <= 2 && w.includes('снова')));
 }
 function hear(m) {
   if (!m || won || !playing) return;
   if (m.event === 'partialresult') {
-    const p = clean(m.result.partial); partSame = p === 'слово' ? partSame + 1 : 0;
-    if (partSame >= 8) open();            // вокруг шумно, а слово уже ясно слышно
+    const p = clean(m.result.partial); partSame = p && p === partText && right(p) ? partSame + 1 : 0; partText = p;
+    if (partSame >= 7) { heard = p; info(); open(); }   // вокруг шумно и фраза не кончается, а слово уже ясно слышно
     return;
   }
   if (m.event !== 'result') return;
   partSame = 0;
   const t = clean(m.result.text); if (t.length < 3) return;
   heard = t; info();
-  const w = t.split(' ');
-  if (w.includes('слово') && !w.includes('друг') && w.length <= 3) return open();
-  if (Date.now() < busyUntil) return;
-  if (w.includes('слово') && w.includes('друг')) return say('Читать умеешь, молодец. А теперь сделай, что написано.', 'hohot');
-  if (w.length <= 2 && w.some(x => /^(слов|слав|снова)/.test(x))) return say(next('almost', ALMOST), 'oh');
-  say(next('wrong', WRONG), 'oh');
+  if (right(t)) return open();
+  if (Date.now() < Math.max(busyUntil, quietUntil, furyUntil)) return;
+  if (!t.split(' ').some(x => x.length > 3)) return;
+  say(next('wrong', WRONG), next('wface', ['ushi', 'zlaya', 'metla'])); busyUntil = Math.max(busyUntil, Date.now() + 5000); anger(8);
 }
 const clean = s => (s || '').replace(/\[unk\]/g, '').replace(/\s+/g, ' ').trim();
 
@@ -180,14 +385,18 @@ async function askMic() {
     if (!navigator.mediaDevices?.getUserMedia || !window.AudioWorkletNode) throw { name: 'old' };
     ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
     ctx.resume();
-    stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+    loadSounds().then(() => play('vizg', .35)); asked = Date.now();
+    stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: false } });
     await listen();
   } catch (e) { return refuse(e); }
   loadEar();
   if (playing) return;                    // вернулись в игру, а не начали новую
-  playing = true; $('low').hidden = false;
-  setTimeout(() => { if (!tries && !won) say('Как ты посмел сюда прийти? Дверь под паролем. Ты никогда не пройдёшь!', 'zlaya'); }, 1700);
+  setTimeout(() => { if (stream) { $('say').hidden = true; witch.classList.remove('up', 'talk'); $('task').hidden = false; } }, Math.max(300, 1900 - (Date.now() - asked)));
 }
+$('ok').onclick = () => {
+  $('task').hidden = true; playing = true; early = []; $('low').hidden = false;
+  say('Как ты посмел сюда прийти? Дверь под паролем. Ты никогда не пройдёшь!', 'zlaya');
+};
 let node, src;
 async function listen() {
   await ctx.resume();
@@ -196,31 +405,38 @@ async function listen() {
     node = new AudioWorkletNode(ctx, 'mic', { numberOfInputs: 1, numberOfOutputs: 1 });
     node.connect(ctx.destination);        // на выход идёт тишина, но без этого Safari не запускает узел
     node.port.onmessage = ({ data }) => {
-      let m = 0; for (let i = 0; i < data.length; i += 4) m = Math.max(m, Math.abs(data[i]));
-      loud = Math.max(m, loud * .7); $('meter').firstChild.style.width = Math.min(100, Math.sqrt(loud) * 110) + '%';
-      if (ear !== 'on' || won || !playing) return;
+      let e = 0; for (let i = 0; i < data.length; i++) e += data[i] * data[i];
+      loud = Math.sqrt(e / data.length); noise(data.length / ctx.sampleRate);
+      if (won || !playing && ear === 'on') return;
       for (let i = 0; i < data.length; i++) data[i] *= 32768;
-      worker.postMessage({ action: 'audioChunk', recognizerId: REC, data, sampleRate: ctx.sampleRate }, [data.buffer]);
+      if (ear === 'on') feed(data); else if (ear === 'load') { early.push(data); if (early.length > 220) early.shift(); }
     };
   }
   src?.disconnect(); src = ctx.createMediaStreamSource(stream); src.connect(node);
 }
 function stopMic() { stream?.getTracks().forEach(t => t.stop()); stream = null; src?.disconnect(); src = null; }
-function refuse(e) {
-  stopMic(); $('say').hidden = true; $('no').hidden = false; $('low').hidden = true;
-  const n = e?.name;
-  $('why').textContent = n === 'old' ? 'Этот браузер не даёт сайтам микрофон. Открой ссылку в Chrome, а на айфоне в Safari.'
-    : n === 'NotAllowedError' ? 'Без разрешения ведьма не разговаривает. Если телефон больше не спрашивает, включи микрофон для этого сайта: значок слева от адреса.'
-    : n === 'NotFoundError' ? 'Микрофон не нашёлся.'
-    : `Микрофон не включился (${n || ''} ${e?.message || ''}). Закрой звонки и диктофон и попробуй ещё раз.`;
+let noes = 0, asked = 0;
+async function refuse(e) {
+  stopMic(); const n = e?.name; let t;
+  if (n === 'old') t = 'Этот браузер для леса слишком старый. Открой ссылку в Chrome, а на айфоне в Safari.';
+  else if (n !== 'NotAllowedError') t = `Лес не пускает: ${n || 'ошибка'}. Закрой звонки и попробуй ещё раз.`;
+  else {
+    noes++;
+    let state = ''; try { state = (await navigator.permissions.query({ name: 'microphone' })).state; } catch (_) {}
+    // браузер запомнил запрет и больше не спрашивает: без подсказки тут застрянешь
+    t = state === 'denied' || (noes > 1 && Date.now() - asked < 400) ? 'Ведьма запомнила обиду. Нажми на значок рядом с адресом сайта и разреши всё, что просят. Или открой ссылку в Chrome.'
+      : next('no', ['Пришёл без разрешения, ушёл без разрешения.', 'Сказано же: без разрешения нельзя!', 'Опять ты? И опять без разрешения!']);
+  }
+  $('say').hidden = true; $('no').hidden = false; $('low').hidden = true; witch.classList.remove('up', 'talk'); playing = false; $('why').textContent = t;
 }
+function lost() { stopMic(); $('say').hidden = true; $('no').hidden = false; $('low').hidden = true; playing = false; $('no').querySelector('h1').textContent = 'Лес заблудился'; $('why').textContent = 'Не догрузился до конца. Проверь интернет.'; $('again').textContent = 'Обновить'; $('again').onclick = () => location.reload(); }
 // свернул игру: микрофон выключаем, вернулся: включаем снова
 document.addEventListener('visibilitychange', () => {
   if (!playing || won) return;
   if (document.hidden) stopMic(); else if (!stream) resumeMic();
 });
 async function resumeMic() {
-  try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); await listen(); }
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: false } }); await listen(); }
   catch (e) { refuse(e); }
 }
 
@@ -228,7 +444,8 @@ async function resumeMic() {
 function plural(n, a, b, c) { const d = n % 10, h = n % 100; return d === 1 && h !== 11 ? a : d >= 2 && d <= 4 && (h < 12 || h > 14) ? b : c; }
 function open() {
   if (won) return; won = true; stopMic(); $('pass').blur();
-  game.classList.add('open'); $('low').hidden = true;
+  unspell(); game.classList.add('open'); $('low').hidden = true;
+  play('skrip', .8); setTimeout(() => play('smeh3', .3), 1700);
   say('Слово! Ну наконец-то! А то всё пишут и пишут…');
   $('score').textContent = tries ? `Ты ввёл ${tries} ${plural(tries, 'пароль', 'пароля', 'паролей')}. А надо было просто сказать.` : 'Ни одного пароля не ввёл и сразу сказал. Подозрительно.';
   setTimeout(() => { if (won) $('end').hidden = false; }, 4200);
@@ -239,22 +456,88 @@ $('form').onsubmit = e => {
   if (!v) return say('Пусто. Как у тебя в голове.', 'hohot');
   tries++;
   const hit = TYPED.find(([re]) => re.test(v));
-  say(hit ? next(String(hit[0]), hit[1]) : next('any', ANY), next('face', ['dumaet', 'hohot', 'zlaya']));
+  const face = hit && /бля/.test(String(hit[0])) ? 'nos' : next('face', ['dumaet', 'hohot', 'visok', 'nos', 'yazyk', 'zevok', 'metla', 'hohot']);
+  say(hit ? next(String(hit[0]), hit[1]) : next('any', ANY), face);
+  if (face === 'hohot' || face === 'yazyk') play('smeh' + pick(1, 2, 3), .45); else if (face === 'dumaet' || face === 'nos') play(pick('kashel1', 'kashel2'), .6);
+  anger(7);
 };
-function knockSound() {
-  if (!ctx) return;
-  for (const d of [0, .14, .28]) {
-    const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + d;
-    o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(60, t + .09);
-    g.gain.setValueAtTime(.5, t); g.gain.exponentialRampToValueAtTime(.001, t + .1);
-    o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + .11);
-  }
+/* ---------- злость ведьмы: растёт от крика, стука и глупых паролей ---------- */
+let rage = 0, furyUntil = 0, shout = 0;
+function anger(d) {
+  if (won || !playing || Date.now() < furyUntil) return;
+  rage = Math.max(0, Math.min(100, rage + d)); drawRage(); if (rage >= 100) fury();
 }
-$('sign').onclick = () => { if (playing && !won) say('Скажи слово друг и войдёшь', '', 'НА ТАБЛИЧКЕ НАПИСАНО'); };
-$('knocker').onclick = () => { if (!playing || won) return; const d = $('door'); d.classList.remove('knock'); void d.getBoundingClientRect(); d.classList.add('knock'); knockSound(); say(next('knock', KNOCK), 'ushi'); };
-$('window').onclick = () => { if (playing && !won) say(next('peek', PEEK), 'zlaya'); };
+function drawRage() { $('bar').firstChild.style.width = rage + '%'; $('bar').setAttribute('aria-valuenow', Math.round(rage)); }
+function noise(sec) {                     // считаем только крик: обычный разговор и звуки самой игры не злят
+  info();
+  if (Date.now() < quietUntil || loud < .13) { shout = 0; anger(-7 * sec); return; }
+  shout += sec; if (shout > .25) anger(70 * sec);
+}
+// довёл до края: ведьма кидает заклятье, одно и то же два раза подряд не выпадает
+const SPELLS = [
+  { id: 'lock', say: ['ДОВЁЛ! Никаких тебе паролей!', 'ХВАТИТ! Руки прочь от двери!', 'А НУ СТОЯТЬ! Замри и думай!'] },
+  { id: 'green', say: ['ПОЗЕЛЕНЕЙ, ПОГАНКА!', 'Абра-кадабра, болото в глаза!', 'Был румяный, станешь зелёный!'] },
+  { id: 'flip', say: ['ВВЕРХ ТОРМАШКАМИ!', 'Постой-ка на голове, остынь!', 'Кувырк! И лес вместе с тобой!'] },
+  { id: 'kva', say: ['В ЖАБУ! Теперь только квакай!', 'Ква тебе, а не пароль!', 'Язык жабий, пальцы жабьи! Бац!'] },
+  { id: 'dark', say: ['ДА БУДЕТ ТЬМА!', 'Свет выключаю! За свет плачу я!', 'Ничего не вижу, ничего не слышу! И ты не видишь!'] }
+];
+let spell = null;
+function fury() {
+  const sec = 8, p = $('pass'), b = $('form').querySelector('button');
+  spell = next('spell', SPELLS); furyUntil = Date.now() + sec * 1000; game.classList.add('furious', 'spell-' + spell.id);
+  play('vizg', .6); say(next(spell.id, spell.say), 'zlaya'); p.blur(); p.value = '';
+  if (spell.id === 'lock') p.disabled = b.disabled = true;
+  if (spell.id === 'kva') p.placeholder = 'Ква?';
+  const tick = () => {
+    const left = (furyUntil - Date.now()) / 1000;
+    if (left > 0 && !won) { if (spell.id === 'lock') p.placeholder = `Ведьма злится: ${Math.ceil(left)}`; rage = left / sec * 100; drawRage(); return setTimeout(tick, 250); }
+    unspell(); if (!won) say(next('calm', ['Ладно. Отошла. Пиши давай.', 'Всё, колдовать устала.', 'Фух. Полегчало. Чего тебе?', 'Расколдовала. Но я слежу!']), 'zevok');
+  };
+  tick();
+}
+function unspell() {
+  const p = $('pass'); p.disabled = $('form').querySelector('button').disabled = false; p.placeholder = 'Введи пароль';
+  if (spell?.id === 'kva') p.value = '';
+  game.classList.remove('furious', ...SPELLS.map(x => 'spell-' + x.id)); spell = null; rage = furyUntil = 0; drawRage();
+}
+$('pass').oninput = () => { if (spell?.id === 'kva') { const n = $('pass').value.length; $('pass').value = 'ква'.repeat(14).slice(0, n); } };
+/* ---------- жители ---------- */
+function hop(g) { g.classList.add('still'); g.classList.remove('hop'); void g.getBoundingClientRect(); g.classList.remove('still'); g.classList.add('hop'); }
+for (const g of document.querySelectorAll('#folk g')) g.onclick = () => {
+  if (!playing || won) return;
+  const id = g.dataset.who;
+  if (id === 'kucha') { play(pick('listya1', 'listya2'), .7); hop(g); if (!$('mysh').classList.contains('out')) { g.classList.add('fly'); $('mysh').classList.add('out'); return setTimeout(() => talk($('mysh')), 450); } return; }
+  if (id === 'kamen2') { play('kamen', .7); hop(g); if (!g.classList.contains('moved')) { g.classList.add('moved'); $('zhaba').classList.add('out'); return setTimeout(() => talk($('zhaba')), 550); } return; }
+  talk(g);
+};
+function talk(g) {
+  if (won) return;
+  const f = FOLK[g.dataset.who], n = draw(f.who, f.say.length), ms = play(f.snd, .5); hop(g);
+  const id = g.dataset.who, way = ROUND[id]; let t = f.say[n];
+  if (sentTo === id) { t = next(id + 'got', way.got); sentTo = way.to; }
+  else if (Math.random() < .04) t = f.hint[0];
+  else if (!sentTo || Math.random() < .3) { t = next(id + 'send', way.send); sentTo = way.to; }
+  say(t, '', f.who, ms);
+  if (f.pic) { const im = g.firstElementChild, base = { muh: 'muh_son', bor: 'bor_grust', mysh: 'mysh' }[f.pic]; im.setAttribute('href', `img/${f.pic}_${f.face[n % f.face.length]}.webp`); clearTimeout(g.t); g.t = setTimeout(() => im.setAttribute('href', `img/${base}.webp`), 4500); }
+}
+for (const n of ['muh_hitry', 'muh_zloy', 'muh_oret', 'bor_strah', 'bor_oh', 'bor_rad', 'mysh_strah', 'mysh_poet']) new Image().src = `img/${n}.webp`;
+for (let i = 0; i < 6; i++) {
+  const m = document.createElementNS('http://www.w3.org/2000/svg', 'image'), w = 16 + i % 3 * 5;
+  m.setAttribute('href', i % 2 ? 'img/dub.webp' : 'img/klen.webp'); m.setAttribute('x', 70 + i * 78); m.setAttribute('y', 0); m.setAttribute('width', w); m.setAttribute('height', w);
+  m.style.cssText = `animation-duration:${11 + i * 2.3}s;animation-delay:-${i * 4.1}s;transform-box:fill-box;transform-origin:center`; $('leaves').append(m);
+}
+$('sign').onclick = () => { if (playing && !won) { play('pen', .3); say('Скажи слово друг и войдёшь', '', 'НА ТАБЛИЧКЕ НАПИСАНО'); } };
+$('knocker').onclick = () => { if (!playing || won || spell?.id === 'lock') return; const d = $('door'); d.classList.remove('knock'); void d.getBoundingClientRect(); d.classList.add('knock'); play('stuk', .9); say(next('knock', KNOCK), next('kface', ['ushi', 'sluh', 'zevok', 'metla'])); anger(14); };
+let rings = [];
+$('bell').onclick = () => {               // чем чаще звонишь, тем сильнее бесится
+  if (!playing || won || spell?.id === 'lock') return;
+  const d = $('ding'); d.classList.remove('ring'); void d.getBoundingClientRect(); d.classList.add('ring'); play('zvon', .6);
+  const t = Date.now(); rings = rings.filter(x => t - x < 8000); rings.push(t);
+  setTimeout(() => { if (!won && !spell) { const set = sentTo === 'bell'; if (set) sentTo = 'pen'; say(set ? next('sent', SENT) : next('ring', RING), set || rings.length > 2 ? next('rface', ['zlaya', 'metla']) : 'ushi'); anger(8 + rings.length * 7); } }, 380);
+};
+$('window').onclick = () => { if (playing && !won && spell?.id !== 'lock') { play('steklo', .7); say(next('peek', PEEK), next('pface', ['zlaya', 'yazyk', 'metla'])); anger(9); } };
 $('go').onclick = askMic; $('again').onclick = askMic;
-$('replay').onclick = () => { won = false; playing = false; tries = 0; heard = ''; partSame = 0; $('end').hidden = true; game.classList.remove('open'); askMic(); };
+$('replay').onclick = () => { won = false; playing = false; tries = 0; heard = ''; partSame = 0; early = []; sentTo = ''; unspell(); $('end').hidden = true; game.classList.remove('open'); askMic(); };
 </script>
 </body>
 </html>
