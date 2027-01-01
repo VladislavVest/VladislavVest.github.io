@@ -22,7 +22,7 @@
 @font-face { font-family: C; src: url(font/comfortaa-latin-700-normal.woff2); unicode-range: U+0000-00FF, U+2000-206F; font-display: swap; }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; height: 100%; background: #0b0a14; color: #ffe6bd; font: 17px/1.35 C, system-ui, sans-serif; overflow: hidden; }
-#game { position: relative; height: 100vh; height: 100dvh; max-width: 520px; margin: 0 auto; overflow: hidden; display: flex; flex-direction: column; }
+#game { position: relative; height: 100vh; height: 100dvh; max-width: var(--gw, 520px); margin: 0 auto; overflow: hidden; display: flex; flex-direction: column; }
 #scene { position: absolute; left: 0; top: 0; width: 100%; height: calc(100% - 60px); }
 .low3 { translate: 0 var(--up, 0px); }   /* на коротком экране нижние жители поднимаются над полем ввода */
 #say { position: relative; z-index: 2; margin: max(14px, env(safe-area-inset-top)) 14px 0; min-height: 78px; padding: 14px 18px; background: #fff3dc; color: #2a1a10; border-radius: 20px; font-size: 19px; box-shadow: 0 6px 24px #0008; }
@@ -107,6 +107,16 @@ input:disabled, button:disabled { opacity: .55; }
 #witch.up { transform: translate(-50%, 0); }
 #witch.talk { animation: talk .2s infinite alternate; } @keyframes talk { from { transform: translate(-50%, 0); } to { transform: translate(-50%, 0) scale(1.012, .98); } }
 @media (prefers-reduced-motion: reduce) { #moon, .cloud, .quake #scene, .eyes, .buzz, #pauk.hang > image, #leaves image, .furious #rage, .furious #scene, #witch.talk, #door.knock { animation: none; } }
+/* экран шире обычного: складной, планшет, компьютер, телефон боком. Размеры считает layout() */
+.cover { justify-content: flex-start; overflow-y: auto; } .cover > :first-child { margin-top: auto; }
+.side::before { content: ''; position: fixed; inset: -40px; background: url(img/opushka.webp) center 40%/cover; filter: blur(22px) brightness(.34); } .side #scene { box-shadow: 0 0 44px #000c; }
+.side .cover { position: fixed; }
+.wide #scene { width: var(--sw); height: 100%; } .wide #rain { right: auto; width: var(--sw); } .wide #fx { left: calc(var(--sw) / 2); }
+.wide #say { position: absolute; top: 0; left: var(--sw); right: 0; } .wide #low { position: absolute; left: var(--sw); right: 0; bottom: 0; background: none; }
+.wide form { flex-wrap: wrap; } .wide input { flex-basis: 170px; } .wide form button { flex: 1 0 auto; }
+.wide #scene { transition: left .7s; } .wide:has(:is(#start, #no, #end):not([hidden])) #scene { left: calc((100% - var(--sw)) / 2); }
+@media (max-height: 430px) { .wide #say { min-height: 0; padding: 9px 16px; font-size: 16px; } .wide #witch { bottom: 88px; } }
+.wide #witch { left: calc((100% + var(--sw)) / 2); } .wide #witch:not(.up) { transform: translate(-50%, 300%); }
 </style>
 </head>
 <body>
@@ -225,7 +235,7 @@ const POSES = ['zlaya', 'dumaet', 'hohot', 'ushi', 'oh', 'dobraya', 'nos', 'viso
 for (const p of POSES) new Image().src = `img/${p}.webp`;
 new Image().src = 'img/otkryto.webp';
 function say(text, pose, who = 'ВЕДЬМА', hush = 0) {
-  const s = $('say'); s.hidden = false; s.style.top = who === 'ЛУНА' ? Math.max(0, new DOMPoint(0, 148).matrixTransform($('scene').getScreenCTM()).y - 14) + 'px' : ''; s.innerHTML = '<b></b>'; s.firstChild.textContent = who; s.append(text);
+  const s = $('say'); s.hidden = false; s.style.top = who === 'ЛУНА' && !game.classList.contains('wide') ? Math.max(0, new DOMPoint(0, 148).matrixTransform($('scene').getScreenCTM()).y - 14) + 'px' : ''; s.innerHTML = '<b></b>'; s.firstChild.textContent = who; s.append(text);
   s.classList.remove('pop'); void s.offsetWidth; s.classList.add('pop');
   clearTimeout(talkTimer); clearTimeout(hideTimer); clearTimeout(offTimer); s.classList.remove('off');
   const ms = 900 + text.length * 45;
@@ -830,9 +840,23 @@ setInterval(() => {                       // каждые девять секу�
 $('window').onclick = e => { if (playing && !won && spell?.id !== 'lock') { play('steklo', .7); findFly('window'); if (crack(e)) return; say(next('peek', PEEK), next('pface', ['zlaya', 'yazyk', 'metla'])); anger(9); } };
 /* ---------- лес живёт ---------- */
 // поле ввода не должно закрывать нижних жителей
+// обычный телефон не трогаем. Если экран шире, сцену сужаем, чтобы поляна влезла целиком,
+// а когда сбоку остаётся место, реплики, ведьма и ввод переезжают туда
+let size = { w: 0, h: 0 };
+function layout() {
+  const w = innerWidth, h = game.clientHeight;
+  if (document.activeElement === $('pass') && w === size.w && h < size.h) return;      // это вылезла клавиатура
+  size = { w, h };
+  const side = (h - 98) * 563 / w < 795, sw = Math.round(h * 563 / 900), panel = Math.min(380, w - sw), wide = side && panel >= 230;
+  document.body.classList.toggle('side', side); game.classList.toggle('wide', wide);
+  game.style.setProperty('--sw', sw + 'px');
+  if (side) game.style.setProperty('--gw', (wide ? sw + panel : Math.min(w, Math.round((h - 98) * (w < 480 ? .7 : .66)))) + 'px'); else game.style.removeProperty('--gw');
+}
+layout();
 function fit() {
+  layout();
   if (document.activeElement === $('pass') || $('low').hidden) return;
-  const y = new DOMPoint(0, $('form').getBoundingClientRect().top).matrixTransform($('scene').getScreenCTM().inverse()).y;
+  const y = new DOMPoint(0, game.classList.contains('wide') ? game.clientHeight : $('form').getBoundingClientRect().top).matrixTransform($('scene').getScreenCTM().inverse()).y;
   $('scene').style.setProperty('--up', Math.max(-95, Math.min(0, y - 890)) + 'px');
 }
 addEventListener('resize', fit);
