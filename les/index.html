@@ -50,6 +50,9 @@ input:disabled, button:disabled { opacity: .55; }
 .cover { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; text-align: center; gap: 16px; padding: 24px 24px max(48px, env(safe-area-inset-bottom)); background: linear-gradient(#0b0a1400 20%, #0b0a14f2 72%); }
 .cover h1 { margin: 0; font: 700 34px/1.15 U, sans-serif; color: #ffb347; text-shadow: 0 0 26px #e07b1a99; }
 .cover p { margin: 0; font-size: 18px; max-width: 360px; }
+#how { margin: 0; padding: 14px 16px 14px 38px; text-align: left; font-size: 17px; line-height: 1.35; max-width: 340px; background: #2a1a33e6; border-radius: 16px; }
+#how li + li { margin-top: 8px; }
+#how b { color: #ffb347; }
 .cover small { font-size: 14px; color: #d8c3a5; max-width: 340px; }
 [hidden] { display: none !important; }
 /* лес живёт */
@@ -186,7 +189,7 @@ input:disabled, button:disabled { opacity: .55; }
 
 <div class="cover" id="start"><h1>Ведьмин лес</h1><p>Дальше живёт ведьма. Гостей она не любит.</p><button id="go">Войти в лес</button><button id="fresh" class="ghost" hidden>Начать заново</button></div>
 <div class="cover" id="task" hidden><h1>Взломай дверь</h1><p>Только не разозли ведьму.</p><button id="ok">Понял</button></div>
-<div class="cover" id="no" hidden><h1>Ну и вали отсюда!</h1><p id="why"></p><button id="again">Попросить ещё раз</button></div>
+<div class="cover" id="no" hidden><h1>Ну и вали отсюда!</h1><p id="why"></p><ol id="how" hidden></ol><small id="else" hidden></small><button id="again">Попросить ещё раз</button></div>
 <div class="cover" id="end" hidden><h1>Игра пройдена</h1><p id="score"></p><dl id="stats"></dl><div class="two"><button id="share">Поделиться</button><button id="replay" class="ghost">Ещё раз</button></div><div id="more"><p>Ещё от Vestimo Studio</p><div><a href="https://github.com/VladislavVest/pumpky-android/releases/latest" target="_blank" rel="noopener"><img src="img/app_pumpky.webp" alt="" width="56" height="56"><b>Pumpky</b><span>тыквы-задачи</span></a><a href="https://github.com/VladislavVest/Crowbox/releases/latest" target="_blank" rel="noopener"><img src="img/app_crowbox.webp" alt="" width="56" height="56"><b>Crowbox</b><span>ворон разбирает скрины</span></a><a href="https://github.com/VladislavVest/vorontyor/releases/latest" target="_blank" rel="noopener"><img src="img/app_karl.webp" alt="" width="56" height="56"><b>KAR-L</b><span>ворон чинит интернет</span></a></div></div><small><a href="zvuk/SOURCES.txt">Авторы звуков и музыки</a><br>Считаем заходы и нажатия, без имён. Голос остаётся в телефоне.</small></div>
 </div>
 <script src="frazy.js"></script>
@@ -468,26 +471,59 @@ function restore(v) {
 }
 $('fresh').onclick = () => { forget(); askMic(); };
 let noes = 0, asked = 0, startAt = 0, furies = 0;
+// шаги, как вернуть разрешение. «Микрофон» тут назван прямо: так пункт называется в самом телефоне, иначе его не найти
+const UA = navigator.userAgent, IOS = /iPhone|iPad|iPod/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1), DROID = /Android/.test(UA);
+const APP = /SamsungBrowser/.test(UA) ? 'Samsung Internet' : /YaBrowser|YaApp/.test(UA) ? 'Яндекс' : /Firefox|FxiOS/.test(UA) ? 'Firefox' : /OPR\/|OPT\//.test(UA) ? 'Opera' : /EdgA?\/|EdgiOS/.test(UA) ? 'Edge' : IOS && !/CriOS/.test(UA) ? 'Safari' : 'Chrome';
+const INSIDE = /; wv\)/.test(UA) || (IOS && !/Safari\//.test(UA)) || !!window.TelegramWebviewProxy;   // страница открыта внутри другого приложения
+function ways(site) {
+  const phone = DROID ? ['Открой <b>настройки телефона</b>', `Найди <b>Приложения</b>, там <b>${APP}</b>`, 'Нажми <b>Разрешения</b>, <b>Микрофон</b> и разреши', 'Вернись сюда'] : null;
+  if (INSIDE) return [['Нажми <b>⋮</b> или <b>…</b> в углу экрана', 'Выбери <b>Открыть в браузере</b>', 'Там войди в лес и разреши'], ''];
+  if (IOS) return APP === 'Safari'
+    ? [['Нажми кнопку ниже, войди в лес и выбери <b>Разрешить</b>', 'Не спросили? Нажми на значок рядом с адресом сайта, там <b>Настройки веб-сайта</b>', 'Возле слова <b>Микрофон</b> выбери <b>Разрешить</b>'], '']
+    : [['Открой <b>Настройки</b> айфона', `Найди там <b>${APP}</b>`, 'Включи <b>Микрофон</b> и вернись сюда'], ''];
+  if (!site && phone) return [phone, ''];
+  return [['Нажми на значок <b>слева от адреса</b> сайта, вверху экрана', 'Открой <b>Разрешения</b>', 'Включи <b>Микрофон</b> и вернись сюда'],
+    DROID ? `Нет такого или не включается? Тогда в настройках телефона: Приложения, ${APP}, Разрешения, Микрофон.` : ''];
+}
+let perm = null;
+async function micState() {
+  try { if (!perm) { perm = await navigator.permissions.query({ name: 'microphone' }); perm.onchange = comeBack; } return perm.state; } catch (_) { return ''; }
+}
+// разрешил в настройках и вернулся: впускаем сами, без кнопки
+let coming = false;
+async function comeBack() {
+  if (coming || stream || $('no').hidden || document.hidden || !noes) return;
+  coming = true; try { if (await micState() === 'granted' && !$('no').hidden) await askMic(); } finally { coming = false; }
+}
+document.addEventListener('visibilitychange', comeBack);
 async function refuse(e) {
-  stopMic(); const n = e?.name; let t;
+  stopMic(); const n = e?.name, fast = Date.now() - asked < 400; let t, how = null, head = 'Ну и вали отсюда!', btn = 'Попросить ещё раз', click = askMic;
   if (n === 'old') t = 'Этот браузер для леса слишком старый. Открой ссылку в Chrome, а на айфоне в Safari.';
   else if (n !== 'NotAllowedError') t = `Лес не пускает: ${n || 'ошибка'}. Закрой звонки и попробуй ещё раз.`;
   else {
     noes++; count('Отказали ведьме');
-    let state = ''; try { state = (await navigator.permissions.query({ name: 'microphone' })).state; } catch (_) {}
-    // браузер запомнил запрет и больше не спрашивает: без подсказки тут застрянешь
-    t = state === 'denied' || (noes > 1 && Date.now() - asked < 400) ? 'Ведьма запомнила обиду. Нажми на значок рядом с адресом сайта и разреши всё, что просят. Или открой ссылку в Chrome.'
-      : next('no', ['Пришёл без разрешения, ушёл без разрешения.', 'Сказано же: без разрешения нельзя!', 'Опять ты? И опять без разрешения!']);
+    const state = await micState();
+    // запрет запомнен, и окошка с вопросом больше не будет: без шагов тут застрянешь.
+    // Ответ быстрее 0,4 с человек дать не мог: отказал сам телефон
+    if (state === 'denied' || fast) {
+      count('Застряли без разрешения'); how = ways(state === 'denied');
+      if (noes > 1) head = 'Всё ещё без разрешения!';
+      t = 'Ведьма запомнила обиду. Помириться можно так:'; btn = 'Я разрешил';
+      if (IOS && APP === 'Safari' && !INSIDE) { btn = 'Начать заново'; click = () => location.reload(); }   // Safari спросит снова только после обновления
+    } else t = next('no', ['Пришёл без разрешения, ушёл без разрешения.', 'Сказано же: без разрешения нельзя!', 'Опять ты? И опять без разрешения!']);
   }
+  $('how').hidden = !how; $('how').innerHTML = how ? how[0].map(x => `<li>${x}</li>`).join('') : ''; $('else').hidden = !how?.[1]; $('else').textContent = how?.[1] || '';
+  $('no').querySelector('h1').textContent = head; $('again').textContent = btn; $('again').onclick = click;
   $('say').hidden = true; $('no').hidden = false; $('low').hidden = true; witch.classList.remove('up', 'talk'); playing = false; $('why').textContent = t;
 }
-function lost() { stopMic(); $('say').hidden = true; $('no').hidden = false; $('low').hidden = true; playing = false; $('no').querySelector('h1').textContent = 'Лес заблудился'; $('why').textContent = 'Не догрузился до конца. Проверь интернет.'; $('again').textContent = 'Обновить'; $('again').onclick = () => location.reload(); }
+function lost() { stopMic(); noes = 0; $('how').hidden = $('else').hidden = true; $('say').hidden = true; $('no').hidden = false; $('low').hidden = true; playing = false; $('no').querySelector('h1').textContent = 'Лес заблудился'; $('why').textContent = 'Не догрузился до конца. Проверь интернет.'; $('again').textContent = 'Обновить'; $('again').onclick = () => location.reload(); }
 // свернул игру: микрофон выключаем, вернулся: включаем снова
 document.addEventListener('visibilitychange', () => {
   if (!playing || won) return;
   if (document.hidden) stopMic(); else if (!stream) resumeMic();
 });
 async function resumeMic() {
+  asked = Date.now();
   try { stream = await navigator.mediaDevices.getUserMedia({ audio: HEAR }); await listen(); }
   catch (e) { refuse(e); }
 }
@@ -864,7 +900,7 @@ function dry() {
   clearTimeout(cloudTimer); if (!wet) return; wet = false; game.classList.remove('rain');
   if (rainSrc) { const a = rainSrc; rainGain.gain.setTargetAtTime(0, ctx.currentTime, .8); setTimeout(() => a.stop(), 4000); rainSrc = null; }
 }
-$('go').onclick = askMic; $('again').onclick = askMic;
+$('go').onclick = askMic;
 $('replay').onclick = () => { won = false; playing = false; tries = 0; heard = ''; log.length = 0; sentTo = ''; unspell(); resetWeb(); $('end').hidden = true; game.classList.remove('open'); askMic(); };
 if (load()) { $('fresh').hidden = false; $('go').textContent = 'Продолжить'; }
 </script>
