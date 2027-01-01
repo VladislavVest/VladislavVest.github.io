@@ -88,7 +88,7 @@ input:disabled, button:disabled { opacity: .55; }
 #end { background: linear-gradient(#0b0a1466, #0b0a14e0 30%, #0b0a14f5); } #end h1 { font-size: min(30px, 7.6vw); } #end { gap: 12px; padding-bottom: max(18px, env(safe-area-inset-bottom)); } #end small a { color: #d8c3a5; } #more { width: 100%; max-width: 380px; } #more p { margin: 6px 0 8px; font: 700 14px U, sans-serif; color: #ffc98a; } #more div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 #more a { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 4px; border-radius: 14px; background: #2a1a30e0; color: #ffe6bd; text-decoration: none; } #more img { border-radius: 13px; } #more b { font: 700 13px U, sans-serif; margin-top: 4px; } #more span { font-size: 12px; line-height: 1.2; color: #d8c3a5; }
 #end #stats { grid-template-columns: repeat(3, 1fr); max-width: 380px; } #end #stats div { flex-direction: column-reverse; align-items: center; justify-content: flex-end; gap: 2px; padding: 8px 4px; } #end #stats dt { text-align: center; font-size: 13px; line-height: 1.2; }
-#dare { margin-top: 4px !important; font: 700 19px/1.2 U, sans-serif; color: #ffe6bd; } #share { width: 100%; max-width: 340px; height: 64px; font-size: 19px; background: linear-gradient(#ffb347, #e07b1a); box-shadow: 0 0 26px #e07b1a88; } #replay { height: 44px; font-size: 13px; } .ghost { background: #3a2432; color: #ffe6bd; }
+#vse { font-size: 16px; line-height: 1.35; } #vse b { display: block; color: #ffb347; } #dare { margin-top: 4px !important; font: 700 19px/1.2 U, sans-serif; color: #ffe6bd; } #share { width: 100%; max-width: 340px; height: 64px; font-size: 19px; background: linear-gradient(#ffb347, #e07b1a); box-shadow: 0 0 26px #e07b1a88; } #replay { height: 44px; font-size: 13px; } .ghost { background: #3a2432; color: #ffe6bd; }
 #door { transform-origin: 158px 0; }
 #web { pointer-events: none; } .dust { transition: opacity .5s; } .net { transform-box: fill-box; transform-origin: 50% 0; transition: transform 1.5s cubic-bezier(.5,0,.8,.6), opacity 1.5s .3s; } .bit.gone .dust { opacity: 0; } .bit.gone .net { transform: translate(-14px, 190px) rotate(38deg) scale(.8); opacity: 0; }
 #web.tug .net { animation: hop .4s; } #web.taken .net { transform: translate(40px, -130px) scale(.3); opacity: 0; }
@@ -209,7 +209,7 @@ input:disabled, button:disabled { opacity: .55; }
 <div class="cover" id="start"><h1>Ведьмин лес</h1><p>Дальше живёт ведьма. Гостей она не любит.</p><button id="go">Войти в лес</button><button id="fresh" class="ghost" hidden>Начать заново</button></div>
 <div class="cover" id="task" hidden><h1>Взломай дверь</h1><p>Только не разозли ведьму.</p><button id="ok">Понял</button></div>
 <div class="cover" id="no" hidden><h1>Ну и вали отсюда!</h1><p id="why"></p><ol id="how" hidden></ol><small id="else" hidden></small><button id="again">Попросить ещё раз</button></div>
-<div class="cover" id="end" hidden><h1>Игра пройдена</h1><p id="score"></p><dl id="stats"></dl><p id="dare">А друг твой войдёт?</p><button id="share">Отправить другу</button><button id="replay" class="ghost">Сыграть ещё раз</button><div id="more"><p>Ещё от Vestimo Studio</p><div><a href="https://github.com/VladislavVest/pumpky-android/releases/latest" target="_blank" rel="noopener"><img src="img/app_pumpky.webp" alt="" width="56" height="56"><b>Pumpky</b><span>тыквы-задачи</span></a><a href="https://github.com/VladislavVest/Crowbox/releases/latest" target="_blank" rel="noopener"><img src="img/app_crowbox.webp" alt="" width="56" height="56"><b>Crowbox</b><span>ворон разбирает скрины</span></a><a href="https://github.com/VladislavVest/vorontyor/releases/latest" target="_blank" rel="noopener"><img src="img/app_karl.webp" alt="" width="56" height="56"><b>KAR-L</b><span>ворон чинит интернет</span></a></div></div><small><a href="zvuk/SOURCES.txt">Авторы звуков и музыки</a><br>Считаем заходы и нажатия, без имён. Голос остаётся в телефоне.</small></div>
+<div class="cover" id="end" hidden><h1>Игра пройдена</h1><p id="score"></p><dl id="stats"></dl><p id="vse" hidden></p><p id="dare">А друг твой войдёт?</p><button id="share">Отправить другу</button><button id="replay" class="ghost">Сыграть ещё раз</button><div id="more"><p>Ещё от Vestimo Studio</p><div><a href="https://github.com/VladislavVest/pumpky-android/releases/latest" target="_blank" rel="noopener"><img src="img/app_pumpky.webp" alt="" width="56" height="56"><b>Pumpky</b><span>тыквы-задачи</span></a><a href="https://github.com/VladislavVest/Crowbox/releases/latest" target="_blank" rel="noopener"><img src="img/app_crowbox.webp" alt="" width="56" height="56"><b>Crowbox</b><span>ворон разбирает скрины</span></a><a href="https://github.com/VladislavVest/vorontyor/releases/latest" target="_blank" rel="noopener"><img src="img/app_karl.webp" alt="" width="56" height="56"><b>KAR-L</b><span>ворон чинит интернет</span></a></div></div><small><a href="zvuk/SOURCES.txt">Авторы звуков и музыки</a><br>Считаем заходы и нажатия, без имён. Голос остаётся в телефоне.</small></div>
 </div>
 <script src="frazy.js"></script>
 <script>
@@ -237,6 +237,17 @@ function count(name, page) {
   } catch (e) {}
 }
 count('/les/', 'Ведьмин лес');
+// Сколько всего людей вошло и дошло. Нет связи или числа странные: null, и строчки в финале просто нет.
+async function crowd() {
+  try {
+    const get = async name => {
+      const r = await fetch('https://vestimo.goatcounter.com/counter/' + encodeURIComponent(name) + '.json', { credentials: 'omit' });
+      return r.ok ? +String((await r.json()).count).replace(/\D/g, '') : 0;
+    };
+    const [came, done] = await Promise.all([get('Вошли в лес'), get('Дошли до конца')]);
+    return done > 0 && done <= came ? [came, done] : null;
+  } catch (e) { return null; }
+}
 
 /* ---------- ведьма говорит ---------- */
 const POSES = ['zlaya', 'dumaet', 'hohot', 'ushi', 'oh', 'dobraya', 'nos', 'visok', 'metla', 'zevok', 'sluh', 'yazyk'];
@@ -575,6 +586,13 @@ function open() {
   $('stats').replaceChildren(...rows.map(([a, b]) => { const d = document.createElement('div'), t = document.createElement('dt'), v = document.createElement('dd'); t.textContent = a; v.textContent = b; d.append(t, v); return d; }));
   // чем делимся: цифры и ссылка, без разгадки
   brag = `Дверь ведьмы взломана за ${time}. Паролей мимо: ${tries}, ведьма в ярости: ${furies} ${plural(furies, 'раз', 'раза', 'раз')}. А ты войдёшь?`;
+  const mine = brag; $('vse').hidden = true;
+  crowd().then(c => {
+    if (!c || !won || brag !== mine || !$('end').hidden) return;      // опоздали: финал уже на экране, не дёргаем кнопки под пальцем
+    const [came, done] = c, b = document.createElement('b'); b.textContent = 'Ты среди них!';
+    $('vse').replaceChildren(`В лес ${plural(came, 'вошёл', 'вошли', 'вошли')} ${came}, до конца ${plural(done, 'дошёл', 'дошли', 'дошли')} ${done}. `, b); $('vse').hidden = false;
+    brag = mine.replace('А ты войдёшь?', `До конца ${plural(done, 'дошёл', 'дошли', 'дошли')} ${done} из ${came}. А ты войдёшь?`);
+  });
   setTimeout(() => { if (won) { $('end').hidden = false; $('say').hidden = true; } }, 4200);
 }
 $('form').onsubmit = e => {
