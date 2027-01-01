@@ -187,7 +187,7 @@ input:disabled, button:disabled { opacity: .55; }
 <div class="cover" id="start"><h1>Ведьмин лес</h1><p>Дальше живёт ведьма. Гостей она не любит.</p><button id="go">Войти в лес</button><button id="fresh" class="ghost" hidden>Начать заново</button></div>
 <div class="cover" id="task" hidden><h1>Взломай дверь</h1><p>Только не разозли ведьму.</p><button id="ok">Понял</button></div>
 <div class="cover" id="no" hidden><h1>Ну и вали отсюда!</h1><p id="why"></p><button id="again">Попросить ещё раз</button></div>
-<div class="cover" id="end" hidden><h1>Игра пройдена</h1><p id="score"></p><dl id="stats"></dl><div class="two"><button id="share">Поделиться</button><button id="replay" class="ghost">Ещё раз</button></div><div id="more"><p>Ещё от Vestimo Studio</p><div><a href="https://github.com/VladislavVest/pumpky-android/releases/latest" target="_blank" rel="noopener"><img src="img/app_pumpky.webp" alt="" width="56" height="56"><b>Pumpky</b><span>тыквы-задачи</span></a><a href="https://github.com/VladislavVest/Crowbox/releases/latest" target="_blank" rel="noopener"><img src="img/app_crowbox.webp" alt="" width="56" height="56"><b>Crowbox</b><span>ворон разбирает скрины</span></a><a href="https://github.com/VladislavVest/vorontyor/releases/latest" target="_blank" rel="noopener"><img src="img/app_karl.webp" alt="" width="56" height="56"><b>KAR-L</b><span>ворон чинит интернет</span></a></div></div><small><a href="zvuk/SOURCES.txt">Авторы звуков и музыки</a></small></div>
+<div class="cover" id="end" hidden><h1>Игра пройдена</h1><p id="score"></p><dl id="stats"></dl><div class="two"><button id="share">Поделиться</button><button id="replay" class="ghost">Ещё раз</button></div><div id="more"><p>Ещё от Vestimo Studio</p><div><a href="https://github.com/VladislavVest/pumpky-android/releases/latest" target="_blank" rel="noopener"><img src="img/app_pumpky.webp" alt="" width="56" height="56"><b>Pumpky</b><span>тыквы-задачи</span></a><a href="https://github.com/VladislavVest/Crowbox/releases/latest" target="_blank" rel="noopener"><img src="img/app_crowbox.webp" alt="" width="56" height="56"><b>Crowbox</b><span>ворон разбирает скрины</span></a><a href="https://github.com/VladislavVest/vorontyor/releases/latest" target="_blank" rel="noopener"><img src="img/app_karl.webp" alt="" width="56" height="56"><b>KAR-L</b><span>ворон чинит интернет</span></a></div></div><small><a href="zvuk/SOURCES.txt">Авторы звуков и музыки</a><br>Считаем заходы и нажатия, без имён. Голос остаётся в телефоне.</small></div>
 </div>
 <script src="frazy.js"></script>
 <script>
@@ -195,6 +195,26 @@ input:disabled, button:disabled { opacity: .55; }
 const $ = id => document.getElementById(id);
 const game = $('game'), witch = $('witch');
 let tries = 0, won = false, playing = false, talkTimer, hideTimer, offTimer, busyUntil = 0;
+
+/* ---------- счётчик GoatCounter ---------- */
+// Чужой скрипт не подключаем: на странице есть микрофон. Шлём сами только имя события из списка ниже.
+// Голос, услышанное, пароли и адрес страницы сюда не попадают. Только для /les/: на /voron/ счётчику не место.
+const COUNT = location.hostname === 'vladislavvest.github.io' && !/[?&]proba/.test(location.search) && !navigator.webdriver;
+const counted = new Set();
+function count(name, page) {
+  if (!COUNT || counted.has(name)) return; counted.add(name);
+  try {
+    const q = new URLSearchParams({ p: name, t: page || name, rnd: Math.random().toString(36).slice(2, 8) });
+    if (page) {
+      const from = (location.search.match(/[?&]ot=([a-z0-9-]{1,20})/) || [])[1]; let ref = from || '';
+      if (!ref && document.referrer) ref = new URL(document.referrer).hostname;
+      if (ref) q.set('r', ref); q.set('s', `${screen.width},${screen.height},${devicePixelRatio || 1}`);
+    } else q.set('e', 'true');
+    const url = 'https://vestimo.goatcounter.com/count?' + q;
+    if (!(navigator.sendBeacon && navigator.sendBeacon(url))) new Image().src = url;
+  } catch (e) {}
+}
+count('/les/', 'Ведьмин лес');
 
 /* ---------- ведьма говорит ---------- */
 const POSES = ['zlaya', 'dumaet', 'hohot', 'ushi', 'oh', 'dobraya', 'nos', 'visok', 'metla', 'zevok', 'sluh', 'yazyk'];
@@ -408,6 +428,7 @@ async function askMic() {
   setTimeout(() => { if (stream) { $('say').hidden = true; witch.classList.remove('up', 'talk'); $('task').hidden = false; } }, Math.max(300, 1900 - (Date.now() - asked)));
 }
 $('ok').onclick = () => {
+  count('Вошли в лес');
   resetWeb(); $('task').hidden = true; playing = true; utt = null; past = []; diffs = []; outs = []; floor = -60; jobs = []; $('low').hidden = false;
   const v = load(); startAt = Date.now(); furies = 0; helpAt = 0;
   if (v) { restore(v); say(next('again', ['Вернулся?! Я уж думала, сбежал!', 'Опять ты! А я только чай налила!', 'Явился! Всё как было, и дверь закрыта!']), 'zlaya'); }
@@ -452,7 +473,7 @@ async function refuse(e) {
   if (n === 'old') t = 'Этот браузер для леса слишком старый. Открой ссылку в Chrome, а на айфоне в Safari.';
   else if (n !== 'NotAllowedError') t = `Лес не пускает: ${n || 'ошибка'}. Закрой звонки и попробуй ещё раз.`;
   else {
-    noes++;
+    noes++; count('Отказали ведьме');
     let state = ''; try { state = (await navigator.permissions.query({ name: 'microphone' })).state; } catch (_) {}
     // браузер запомнил запрет и больше не спрашивает: без подсказки тут застрянешь
     t = state === 'denied' || (noes > 1 && Date.now() - asked < 400) ? 'Ведьма запомнила обиду. Нажми на значок рядом с адресом сайта и разреши всё, что просят. Или открой ссылку в Chrome.'
@@ -474,8 +495,9 @@ async function resumeMic() {
 /* ---------- игра ---------- */
 function plural(n, a, b, c) { const d = n % 10, h = n % 100; return d === 1 && h !== 11 ? a : d >= 2 && d <= 4 && (h < 12 || h > 14) ? b : c; }
 let brag = '';
+for (const a of document.querySelectorAll('#more a')) a.addEventListener('click', () => count('Открыли ' + a.querySelector('b').textContent));
 $('share').onclick = async () => {
-  const url = location.origin + location.pathname, b = $('share');
+  const url = location.origin + location.pathname + '?ot=drug', b = $('share'); count('Нажали «Поделиться»');
   try { if (navigator.share) return await navigator.share({ title: 'Ведьмин лес', text: brag, url }); } catch (e) { if (e.name === 'AbortError') return; }
   try { await navigator.clipboard.writeText(brag + ' ' + url); b.textContent = 'Скопировано'; } catch (e) { b.textContent = 'Не вышло'; }
   setTimeout(() => b.textContent = 'Поделиться', 2000);
@@ -487,6 +509,7 @@ function open() {
   say('Слово! Ну наконец-то! А то всё пишут и пишут…');
   $('score').textContent = tries ? 'Пароли, пароли… А надо было просто сказать.' : 'Ни одного пароля не ввёл и сразу сказал. Подозрительно.';
   const sec = Math.round((Date.now() - startAt) / 1000), time = `${sec / 60 | 0}:${String(sec % 60).padStart(2, '0')}`;
+  count('Дошли до конца'); count('Время игры: ' + (sec < 180 ? 'до 3 минут' : sec < 600 ? 'от 3 до 10 минут' : sec < 1800 ? 'от 10 до 30 минут' : 'больше получаса'));
   const rows = [['Время', time], ['Паролей мимо', tries], ['Ведьма в ярости', furies + ' ' + plural(furies, 'раз', 'раза', 'раз')]];
   $('stats').replaceChildren(...rows.map(([a, b]) => { const d = document.createElement('div'), t = document.createElement('dt'), v = document.createElement('dd'); t.textContent = a; v.textContent = b; d.append(t, v); return d; }));
   // чем делимся: цифры и ссылка, без разгадки
@@ -556,10 +579,10 @@ $('pass').oninput = () => { if (spell?.id === 'kva') { const n = $('pass').value
 const BITS = [0, 1, 2, 3, 4, 5];          // порядок: края без букв, «и войдёшь», «Скажи», «Друг» и последним «слово»
 let bells = 0, torn = 0, hits = 0, webTimer;
 const webOn = () => torn < BITS.length;
-function tear() {
+function tear(alone) {
   if (!webOn()) return;
   document.querySelector(`.bit[data-i="${BITS[torn++]}"]`).classList.add('gone'); play('listya1', .5);
-  if (!webOn()) setTimeout(dangle, 900);
+  if (!webOn()) { count(alone ? 'Паутина упала сама' : 'Паутину сняли звонками'); setTimeout(dangle, 900); }
 }
 function hangPauk() {
   const im = $('pauk').firstElementChild; $('pauk').classList.add('hang');
@@ -570,7 +593,7 @@ function dangle() {                       // паутины больше нет:
   if (!won && !spell) say('Эй! Я это три года плёл!', '', 'ПАУК');
 }
 function takeWeb() {                      // наелся: уходит и уносит паутину целиком
-  torn = BITS.length; clearTimeout(webTimer); $('pauk').firstElementChild.setAttribute('href', 'img/pauk_rad.webp');
+  count('Паутину унёс паук'); torn = BITS.length; clearTimeout(webTimer); $('pauk').firstElementChild.setAttribute('href', 'img/pauk_rad.webp');
   say('Три мухи! Вот это обед! Забираю паутину и ухожу. Читай на здоровье.', '', 'ПАУК');
   setTimeout(() => { $('web').classList.add('taken'); document.querySelectorAll('.bit').forEach(b => b.classList.add('gone')); $('pauk').classList.add('away'); play('listya2', .5); }, 1900);
 }
@@ -587,7 +610,7 @@ function showFly(k, x, y, n) { fly = 'loose'; kind = k; dodge = n; jumpFly(x, y)
 function findFly(spot) { if (spot === flyAt && need('hide')) showFly('hide', SPOTS[spot][0], SPOTS[spot][1], 2); }
 function armWeb() {                       // долго не догадался: паутина отваливается сама, но не пока занят мухами
   moved = Date.now(); clearTimeout(webTimer);
-  webTimer = setTimeout(function fall() { if (!won && playing && webOn()) { tear(); webTimer = setTimeout(fall, 1200); } }, 300000);
+  webTimer = setTimeout(function fall() { if (!won && playing && webOn()) { tear(true); webTimer = setTimeout(fall, 1200); } }, 300000);
 }
 function resetWeb() {
   bells = torn = tickle = hits = 0; fed = []; belly = ['toad']; dropFly(); hideFly(); armWeb(); $('cracks').replaceChildren();
