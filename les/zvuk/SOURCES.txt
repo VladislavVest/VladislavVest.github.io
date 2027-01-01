@@ -7,8 +7,20 @@ CC0 1.0 (общественное достояние):
 - stuk, pen: «100 CC0 metal and wood SFX», rubberduck, https://opengameart.org/content/100-cc0-metal-and-wood-sfx
 - steklo, kamen, skrip, koldun, bac: «100 CC0 SFX #2», rubberduck, https://opengameart.org/content/100-cc0-sfx-2
 - grib: «80 CC0 creature SFX», rubberduck, https://opengameart.org/content/80-cc0-creature-sfx
+- grom: «rain long thunder», WuxiaScrub, https://opengameart.org/content/rain-long-thunder
+- hohot1: «Witch Cackle», AntumDeluge, https://opengameart.org/content/witch-cackle
+- hohot3: «Evil Laugh», AntumDeluge, https://opengameart.org/content/evil-laugh
+- hohot4: «Evil Laugh 2», AntumDeluge, https://opengameart.org/content/evil-laugh-2
+- hohot5: «Tiny Creatures Sounds», fvcalderan, https://opengameart.org/content/tiny-creatures-sounds
+- vorch1, yarost3: «Goblins Sound Pack», artisticdude, https://opengameart.org/content/goblins-sound-pack
+- vorch2, yarost1, yarost2: «80 CC0 creture SFX #2», rubberduck, https://opengameart.org/content/80-cc0-creture-sfx-2
+- kashel: «Old man cough», AntumDeluge, https://opengameart.org/content/old-man-cough
+
+CC BY 3.0, https://creativecommons.org/licenses/by/3.0/ (громкость выровнена, пережат):
+- hohot2: «Goblin Cackle», spookymodem, https://opengameart.org/content/goblin-cackle
 
 Общественное достояние:
+- dozhd: «Rain», Devils Postpile, National Park Service, https://www.nps.gov/subjects/sound/sounds-rain.htm
 - zhaba: National Park Service, https://www.nps.gov/yell/learn/photosmultimedia/soundlibrary.htm
 
 Созданы для Pumpky: zvon, sova, mysh. Создан для игры: muha.
