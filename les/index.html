@@ -87,7 +87,8 @@ input:disabled, button:disabled { opacity: .55; }
 #stats { margin: 0; display: grid; gap: 8px; width: 100%; max-width: 340px; } #stats div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 16px; border-radius: 14px; background: #2a1a30e0; } #stats dt { text-align: left; font-size: 16px; } #stats dd { margin: 0; font: 700 20px U, sans-serif; color: #ffb347; }
 #end { background: linear-gradient(#0b0a1466, #0b0a14e0 30%, #0b0a14f5); } #end h1 { font-size: min(30px, 7.6vw); } #end { gap: 12px; padding-bottom: max(18px, env(safe-area-inset-bottom)); } #end small a { color: #d8c3a5; } #more { width: 100%; max-width: 380px; } #more p { margin: 6px 0 8px; font: 700 14px U, sans-serif; color: #ffc98a; } #more div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 #more a { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 4px; border-radius: 14px; background: #2a1a30e0; color: #ffe6bd; text-decoration: none; } #more img { border-radius: 13px; } #more b { font: 700 13px U, sans-serif; margin-top: 4px; } #more span { font-size: 12px; line-height: 1.2; color: #d8c3a5; }
-#stats div { padding-block: 7px !important; } .two { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; } .ghost { background: #3a2432; color: #ffe6bd; }
+#end #stats { grid-template-columns: repeat(3, 1fr); max-width: 380px; } #end #stats div { flex-direction: column-reverse; align-items: center; justify-content: flex-end; gap: 2px; padding: 8px 4px; } #end #stats dt { text-align: center; font-size: 13px; line-height: 1.2; }
+#dare { margin-top: 4px !important; font: 700 19px/1.2 U, sans-serif; color: #ffe6bd; } #share { width: 100%; max-width: 340px; height: 64px; font-size: 19px; background: linear-gradient(#ffb347, #e07b1a); box-shadow: 0 0 26px #e07b1a88; } #replay { height: 44px; font-size: 13px; } .ghost { background: #3a2432; color: #ffe6bd; }
 #door { transform-origin: 158px 0; }
 #web { pointer-events: none; } .dust { transition: opacity .5s; } .net { transform-box: fill-box; transform-origin: 50% 0; transition: transform 1.5s cubic-bezier(.5,0,.8,.6), opacity 1.5s .3s; } .bit.gone .dust { opacity: 0; } .bit.gone .net { transform: translate(-14px, 190px) rotate(38deg) scale(.8); opacity: 0; }
 #web.tug .net { animation: hop .4s; } #web.taken .net { transform: translate(40px, -130px) scale(.3); opacity: 0; }
@@ -109,7 +110,7 @@ input:disabled, button:disabled { opacity: .55; }
 #witch.talk { animation: talk .2s infinite alternate; } @keyframes talk { from { transform: translate(-50%, 0); } to { transform: translate(-50%, 0) scale(1.012, .98); } }
 @media (prefers-reduced-motion: reduce) { #moon, .cloud, .quake #scene, .eyes, .buzz, #pauk.hang > image, #leaves image, .furious #rage, .furious #scene, #witch.talk, #door.knock { animation: none; } }
 /* экран шире обычного: складной, планшет, компьютер, телефон боком. Размеры считает layout() */
-.cover { justify-content: flex-start; overflow-y: auto; } .cover > :first-child { margin-top: auto; }
+.cover > * { flex-shrink: 0; } .cover { justify-content: flex-start; overflow-y: auto; } .cover > :first-child { margin-top: auto; }
 .side::before { content: ''; position: fixed; inset: -40px; background: url(img/opushka.webp) center 40%/cover; filter: blur(22px) brightness(.34); } .side #scene { box-shadow: 0 0 44px #000c; }
 .side .cover { position: fixed; }
 .wide #scene { width: var(--sw); height: 100%; } .wide #rain { right: auto; width: var(--sw); } .wide #fx { left: calc(var(--sw) / 2); }
@@ -208,7 +209,7 @@ input:disabled, button:disabled { opacity: .55; }
 <div class="cover" id="start"><h1>Ведьмин лес</h1><p>Дальше живёт ведьма. Гостей она не любит.</p><button id="go">Войти в лес</button><button id="fresh" class="ghost" hidden>Начать заново</button></div>
 <div class="cover" id="task" hidden><h1>Взломай дверь</h1><p>Только не разозли ведьму.</p><button id="ok">Понял</button></div>
 <div class="cover" id="no" hidden><h1>Ну и вали отсюда!</h1><p id="why"></p><ol id="how" hidden></ol><small id="else" hidden></small><button id="again">Попросить ещё раз</button></div>
-<div class="cover" id="end" hidden><h1>Игра пройдена</h1><p id="score"></p><dl id="stats"></dl><div class="two"><button id="share">Поделиться</button><button id="replay" class="ghost">Ещё раз</button></div><div id="more"><p>Ещё от Vestimo Studio</p><div><a href="https://github.com/VladislavVest/pumpky-android/releases/latest" target="_blank" rel="noopener"><img src="img/app_pumpky.webp" alt="" width="56" height="56"><b>Pumpky</b><span>тыквы-задачи</span></a><a href="https://github.com/VladislavVest/Crowbox/releases/latest" target="_blank" rel="noopener"><img src="img/app_crowbox.webp" alt="" width="56" height="56"><b>Crowbox</b><span>ворон разбирает скрины</span></a><a href="https://github.com/VladislavVest/vorontyor/releases/latest" target="_blank" rel="noopener"><img src="img/app_karl.webp" alt="" width="56" height="56"><b>KAR-L</b><span>ворон чинит интернет</span></a></div></div><small><a href="zvuk/SOURCES.txt">Авторы звуков и музыки</a><br>Считаем заходы и нажатия, без имён. Голос остаётся в телефоне.</small></div>
+<div class="cover" id="end" hidden><h1>Игра пройдена</h1><p id="score"></p><dl id="stats"></dl><p id="dare">А друг твой войдёт?</p><button id="share">Отправить другу</button><button id="replay" class="ghost">Сыграть ещё раз</button><div id="more"><p>Ещё от Vestimo Studio</p><div><a href="https://github.com/VladislavVest/pumpky-android/releases/latest" target="_blank" rel="noopener"><img src="img/app_pumpky.webp" alt="" width="56" height="56"><b>Pumpky</b><span>тыквы-задачи</span></a><a href="https://github.com/VladislavVest/Crowbox/releases/latest" target="_blank" rel="noopener"><img src="img/app_crowbox.webp" alt="" width="56" height="56"><b>Crowbox</b><span>ворон разбирает скрины</span></a><a href="https://github.com/VladislavVest/vorontyor/releases/latest" target="_blank" rel="noopener"><img src="img/app_karl.webp" alt="" width="56" height="56"><b>KAR-L</b><span>ворон чинит интернет</span></a></div></div><small><a href="zvuk/SOURCES.txt">Авторы звуков и музыки</a><br>Считаем заходы и нажатия, без имён. Голос остаётся в телефоне.</small></div>
 </div>
 <script src="frazy.js"></script>
 <script>
@@ -435,16 +436,20 @@ const clean = s => (s || '').replace(/\[unk\]/g, '').replace(/\s+/g, ' ').trim()
 // подавление эха выключено: на телефонах оно глушит голос, пока играет музыка.
 // автоусиление тоже: в тишине оно раздувает звук самой игры, а громкость мы ровняем сами
 const HEAR = { echoCancellation: false, noiseSuppression: true, autoGainControl: false };
+let allowed = false;
 async function askMic() {
   $('start').hidden = $('no').hidden = true;
-  say('Кто пришёл БЕЗ РАЗРЕШЕНИЯ?!', 'zlaya');
+  say(noes ? next('ask', ['Опять ты?! Жми «Разрешить», говорю!', 'Вернулся? Теперь жми «Разрешить», или брысь!']) : 'Кто пришёл БЕЗ РАЗРЕШЕНИЯ?! Жми «Разрешить», а то не пущу!', 'zlaya');
   try {
     if (!navigator.mediaDevices?.getUserMedia || !window.AudioWorkletNode) throw { name: 'old' };
     ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
     ctx.resume();
-    loadSounds(); loadEar(); asked = Date.now();
+    loadSounds(); loadEar();
+    // сначала ведьма скажет, что нажать, и только потом вылезет окошко телефона. Кто уже разрешал, не ждёт
+    if (!allowed && await micState() !== 'granted') await new Promise(f => setTimeout(f, 1700));
+    asked = Date.now();
     stream = await navigator.mediaDevices.getUserMedia({ audio: HEAR });
-    await listen();
+    allowed = true; await listen();
   } catch (e) { return refuse(e); }
   if (ear === 'off' || ear === 'fail') loadEar();
   if (playing) return;                    // вернулись в игру, а не начали новую
@@ -556,7 +561,7 @@ $('share').onclick = async () => {
   const url = location.origin + location.pathname + '?ot=drug', b = $('share'); count('Нажали «Поделиться»');
   try { if (navigator.share) return await navigator.share({ title: 'Ведьмин лес', text: brag, url }); } catch (e) { if (e.name === 'AbortError') return; }
   try { await navigator.clipboard.writeText(brag + ' ' + url); b.textContent = 'Скопировано'; } catch (e) { b.textContent = 'Не вышло'; }
-  setTimeout(() => b.textContent = 'Поделиться', 2000);
+  setTimeout(() => b.textContent = 'Отправить другу', 2000);
 };
 function open() {
   if (won) return; won = true; forget(); stopMic(); $('pass').blur();
@@ -633,12 +638,12 @@ function unspell() {
 $('pass').oninput = () => { if (spell?.id === 'kva') { const n = $('pass').value.length; $('pass').value = 'ква'.repeat(14).slice(0, n); } };
 /* ---------- паутина на табличке: отваливается от звонков или её уносит паук, если принести ему трёх мух ---------- */
 const BITS = [0, 1, 2, 3, 4, 5];          // порядок, в котором падают куски
-let bells = 0, torn = 0, hits = 0, webTimer;
+let bells = 0, torn = 0, hits = 0;
 const webOn = () => torn < BITS.length;
-function tear(alone) {
+function tear() {
   if (!webOn()) return;
   document.querySelector(`.bit[data-i="${BITS[torn++]}"]`).classList.add('gone'); play('listya1', .5);
-  if (!webOn()) { count(alone ? 'Паутина упала сама' : 'Паутину сняли звонками'); setTimeout(dangle, 900); }
+  if (!webOn()) { count('Паутину сняли звонками'); setTimeout(dangle, 900); }
 }
 function hangPauk() {
   paukHome();
@@ -650,7 +655,7 @@ function dangle() {                       // паутины больше нет:
   if (!won && !spell) say('Эй! Я это три года плёл!', '', 'ПАУК');
 }
 function takeWeb() {                      // наелся: уходит и уносит паутину целиком
-  count('Паутину унёс паук'); torn = BITS.length; clearTimeout(webTimer); $('pauk').firstElementChild.setAttribute('href', 'img/pauk_rad.webp');
+  count('Паутину унёс паук'); torn = BITS.length; $('pauk').firstElementChild.setAttribute('href', 'img/pauk_rad.webp');
   say('Три мухи! Вот это обед! Забираю паутину и ухожу. Читай на здоровье.', '', 'ПАУК');
   setTimeout(() => { $('web').classList.add('taken'); document.querySelectorAll('.bit').forEach(b => b.classList.add('gone')); $('pauk').classList.add('away'); play('listya2', .5); }, 1900);
 }
@@ -665,10 +670,7 @@ function dropFly() { fly = kind = ''; $('muha').classList.remove('out'); }
 const need = k => webOn() && !fly && !fed.includes(k) && !belly.includes(k);
 function showFly(k, x, y, n) { fly = 'loose'; kind = k; dodge = n; jumpFly(x, y); $('muha').classList.add('out'); play('muha', .35); moved = Date.now(); }
 function findFly(spot) { if (spot === flyAt && need('hide')) showFly('hide', SPOTS[spot][0], SPOTS[spot][1], 2); }
-function armWeb() {                       // долго не догадался: паутина отваливается сама, но не пока занят мухами
-  moved = Date.now(); clearTimeout(webTimer);
-  webTimer = setTimeout(function fall() { if (!won && playing && webOn()) { tear(true); webTimer = setTimeout(fall, 1200); } }, 300000);
-}
+const armWeb = () => { moved = Date.now(); };      // человек продвинулся. Сама паутина не падает: только колокольчик или паук
 function resetWeb() {
   bells = torn = tickle = hits = 0; fed = []; belly = ['toad']; dropFly(); hideFly(); armWeb(); $('cracks').replaceChildren();
   mute = true; asleep = false; drop(); endRun(); owlHome(true); game.classList.add('mute'); look(true); caws = 0;
