@@ -1,0 +1,7 @@
+Распознавание речи работает прямо в браузере, звук с устройства никуда не отправляется.
+
+- vosk.worker.js, vosk.wasm: Vosk (Alpha Cephei Inc.), сборка @lichess-org/vosk-browser 0.0.3, Apache License 2.0.
+  Изменено: модель не сохраняется в IndexedDB.
+- golos.bin: vosk-model-small-ru-0.4, Copyright 2019 Alpha Cephei Inc., Apache License 2.0.
+  Изменено: языковой граф заменён на короткий словарь (около 3000 слов).
+- Шрифты Unbounded и Comfortaa: SIL Open Font License 1.1.
