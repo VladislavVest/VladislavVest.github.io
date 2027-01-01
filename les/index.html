@@ -61,7 +61,7 @@ input:disabled, button:disabled { opacity: .55; }
 .eyes { animation: blink 5s infinite; transform-box: fill-box; transform-origin: center; }
 @keyframes blink { 0%, 90%, 100% { transform: scaleY(1); } 94%, 95% { transform: scaleY(.05); } }
 #lamp { mix-blend-mode: screen; transform-origin: 99px 450px; } #flame { transform-origin: 99px 462px; } #shadeoff, #moon { pointer-events: none; } #moon { animation: moon 7s infinite alternate ease-in-out; mix-blend-mode: screen; } @keyframes moon { from { opacity: .55; } to { opacity: 1; } }
-#say { transition: opacity .25s; } #say.off { opacity: 0; pointer-events: none; }
+#say { transition: opacity .25s; } #night { opacity: 0; transition: opacity .6s; pointer-events: none; } .moonless #night { opacity: 1; } .moonless #moon { visibility: hidden; } #say.off { opacity: 0; pointer-events: none; }
 #cracks path { fill: none; stroke: #dbe9ff; stroke-linecap: round; stroke-linejoin: round; opacity: .85; stroke-dasharray: 1; animation: crack .18s ease-out; } @keyframes crack { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 .quake #scene { animation: quake .16s 9; } @keyframes quake { 25% { transform: translate(-6px, 3px); } 50% { transform: translate(5px, -3px); } 75% { transform: translate(-4px, -2px); } }
 #pour { pointer-events: none; } #pour image { animation: pour 2.6s ease-in both; transform-box: fill-box; transform-origin: center; } @keyframes pour { from { transform: translateY(-80px) rotate(0); } 80% { opacity: 1; } to { transform: translate(var(--dx), 940px) rotate(var(--r)); opacity: 0; } }
@@ -102,6 +102,7 @@ input:disabled, button:disabled { opacity: .55; }
     <radialGradient id="shade"><stop offset="0" stop-color="#0a0616"/><stop offset=".45" stop-color="#0a0616" stop-opacity=".75"/><stop offset="1" stop-color="#0a0616" stop-opacity="0"/></radialGradient>
     <radialGradient id="moonglow"><stop offset=".3" stop-color="#fff2c0" stop-opacity=".75"/><stop offset=".45" stop-color="#ffe7a0" stop-opacity=".3"/><stop offset="1" stop-color="#cfe0ff" stop-opacity="0"/></radialGradient>
     <clipPath id="panes"><path d="M387 425h31v39h-31zM424 425h34v39h-34zM387 470h31v38h-31zM424 470h34v38h-34z"/></clipPath>
+    <radialGradient id="nightg" gradientUnits="userSpaceOnUse" cx="105" cy="445" r="330"><stop offset=".1" stop-color="#04030c" stop-opacity="0"/><stop offset=".45" stop-color="#04030c" stop-opacity=".72"/><stop offset="1" stop-color="#04030c" stop-opacity=".9"/></radialGradient>
     <radialGradient id="glow"><stop offset="0" stop-color="#ffd98a" stop-opacity=".75"/><stop offset="1" stop-color="#ff9a2e" stop-opacity="0"/></radialGradient>
     <clipPath id="arch"><path d="M158 640L157 488Q160 396 234 393Q309 396 312 488L308 640z"/></clipPath>
     <clipPath id="gap"><path d="M231 626L230 405Q300 405 307 488L305 640H231z"/></clipPath>
@@ -142,11 +143,13 @@ input:disabled, button:disabled { opacity: .55; }
     <g class="bit" data-i="3"><g class="dust" clip-path="url(#c3)"><image href="img/pusto.webp" x="173.5" y="281.2" width="209.4" height="101.7"/></g><g class="net"><use href="#threads" clip-path="url(#c3)"/></g></g>
     <g class="bit" data-i="4"><g class="dust" clip-path="url(#c4)"><image href="img/pusto.webp" x="173.5" y="281.2" width="209.4" height="101.7"/></g><g class="net"><use href="#threads" clip-path="url(#c4)"/></g></g>
   </g>
+  <g id="night"><circle cx="396" cy="88" r="49" fill="#141d36"/><path fill="url(#nightg)" d="M0 0h563v1100H0z"/><image class="eyes" href="img/glaza.webp" x="8" y="330" width="40" height="14" style="animation-delay:-1s"/><image class="eyes" href="img/glaza.webp" x="480" y="262" width="46" height="17" style="animation-delay:-3.2s"/><image class="eyes" href="img/glaza.webp" x="236" y="120" width="34" height="12" style="animation-delay:-2s"/><image class="eyes" href="img/glaza.webp" x="505" y="590" width="44" height="16" style="animation-delay:-4s"/><image class="eyes" href="img/glaza.webp" x="190" y="820" width="40" height="14" style="animation-delay:-0.5s"/></g>
+  <circle id="luna" class="tap" cx="396" cy="88" r="52"/>
   <image class="eyes" id="eyes" href="img/glaza.webp" x="391" y="440" width="62" height="22"/>
   <g id="cracks" clip-path="url(#panes)"></g><path id="lampa" class="tap" d="M62 400h74v90H62z"/>
   <path id="sign" class="tap" d="M175 285h205v86H175z"/><g data-who="pauk" id="pauk" class="crit"><image href="img/pauk.webp" x="316" y="306" width="68" height="50"/></g>
-  <g data-who="muha" id="muha" class="crit"><g class="buzz"><image href="img/muha.webp" x="-20" y="-17" width="40" height="34"/></g></g>
   <path id="window" class="tap" d="M366 395h112v140H366z"/><path id="knocker" class="tap" d="M130 378h206v267H130z"/>
+  <g data-who="muha" id="muha" class="crit"><g class="buzz"><image href="img/muha.webp" x="-20" y="-17" width="40" height="34"/></g><circle class="tap" r="34"/></g>
 </svg>
 <div id="rain"><i></i><i></i></div>
 <div id="hex"><img src="img/glaza.webp" alt=""></div>
@@ -177,7 +180,7 @@ const POSES = ['zlaya', 'dumaet', 'hohot', 'ushi', 'oh', 'dobraya', 'nos', 'viso
 for (const p of POSES) new Image().src = `img/${p}.webp`;
 new Image().src = 'img/otkryto.webp';
 function say(text, pose, who = 'ВЕДЬМА', hush = 0) {
-  const s = $('say'); s.hidden = false; s.innerHTML = '<b></b>'; s.firstChild.textContent = who; s.append(text);
+  const s = $('say'); s.hidden = false; s.style.top = who === 'ЛУНА' ? Math.max(0, new DOMPoint(0, 148).matrixTransform($('scene').getScreenCTM()).y - 14) + 'px' : ''; s.innerHTML = '<b></b>'; s.firstChild.textContent = who; s.append(text);
   s.classList.remove('pop'); void s.offsetWidth; s.classList.add('pop');
   clearTimeout(talkTimer); clearTimeout(hideTimer); clearTimeout(offTimer); s.classList.remove('off');
   const ms = 900 + text.length * 45;
@@ -189,7 +192,7 @@ function say(text, pose, who = 'ВЕДЬМА', hush = 0) {
   hideTimer = setTimeout(() => witch.classList.remove('up'), ms + 1500);
 }
 /* ---------- звуки ---------- */
-const SND = ['stuk', 'steklo', 'zvon', 'skrip', 'listya1', 'listya2', 'kamen', 'pen', 'mysh', 'sova', 'zhaba', 'grib', 'koldun', 'bac', 'muha', 'dozhd', 'grom', 'veter', 'muzyka'];
+const SND = ['stuk', 'steklo', 'zvon', 'skrip', 'listya1', 'listya2', 'kamen', 'pen', 'mysh', 'sova', 'zhaba', 'grib', 'koldun', 'bac', 'muha', 'dozhd', 'grom', 'voy', 'veter', 'muzyka'];
 const snd = {}; let master, wind, quietUntil = 0;
 async function loadSounds() {
   if (master) return;
@@ -418,7 +421,7 @@ $('share').onclick = async () => {
 };
 function open() {
   if (won) return; won = true; stopMic(); $('pass').blur();
-  unspell(); dry(); $('fx').className = ''; $('pauk').classList.add('away'); if (webOn()) { torn = BITS.length; document.querySelectorAll('.bit').forEach(b => b.classList.add('gone')); } setTimeout(() => { if (won) fx('iskry', 'boom'); }, 900); game.classList.add('open'); $('low').hidden = true;
+  unspell(); dry(); shine(); pokes = 0; dropFly(); bugged = false; $('fx').className = ''; $('pauk').classList.add('away'); if (webOn()) { torn = BITS.length; document.querySelectorAll('.bit').forEach(b => b.classList.add('gone')); } setTimeout(() => { if (won) fx('iskry', 'boom'); }, 900); game.classList.add('open'); $('low').hidden = true;
   play('skrip', .8);
   say('Слово! Ну наконец-то! А то всё пишут и пишут…');
   $('score').textContent = tries ? 'Пароли, пароли… А надо было просто сказать.' : 'Ни одного пароля не ввёл и сразу сказал. Подозрительно.';
@@ -487,9 +490,9 @@ function unspell() {
   game.classList.remove('furious', ...SPELLS.map(x => 'spell-' + x.id)); spell = null; rage = furyUntil = 0; drawRage();
 }
 $('pass').oninput = () => { if (spell?.id === 'kva') { const n = $('pass').value.length; $('pass').value = 'ква'.repeat(14).slice(0, n); } };
-/* ---------- паутина на табличке: отваливается от звонков или её уносит паук ---------- */
+/* ---------- паутина на табличке: отваливается от звонков или её уносит паук, если принести ему трёх мух ---------- */
 const BITS = [2, 0, 4, 1, 3];             // порядок, в котором падают куски
-let bells = 0, torn = 0, fly = '', webTimer;
+let bells = 0, torn = 0, hits = 0, webTimer;
 const webOn = () => torn < BITS.length;
 function tear() {
   if (!webOn()) return;
@@ -497,49 +500,96 @@ function tear() {
   if (!webOn()) setTimeout(dangle, 900);
 }
 function dangle() {                       // паутины больше нет: паук повис на ниточке и ворчит
-  const im = $('pauk').firstElementChild; $('pauk').classList.add('hang');
+  const im = $('pauk').firstElementChild; $('pauk').classList.add('hang'); dropFly();
   for (const [k, v] of Object.entries({ href: 'img/pauk_visit.webp', x: 377, y: 262, width: 62, height: 103 })) im.setAttribute(k, v);
   if (!won && !spell) say('Эй! Я это три года плёл!', '', 'ПАУК');
 }
-function takeWeb() {                      // получил муху: уходит и уносит паутину целиком
-  fly = 'eaten'; torn = BITS.length; clearTimeout(webTimer);
-  $('pauk').firstElementChild.setAttribute('href', 'img/pauk_rad.webp'); $('muha').classList.remove('out'); play('muha', .4);
-  say('О, обед! Ладно, забираю паутину и ухожу. Читай на здоровье.', '', 'ПАУК');
+function takeWeb() {                      // наелся: уходит и уносит паутину целиком
+  torn = BITS.length; clearTimeout(webTimer); $('pauk').firstElementChild.setAttribute('href', 'img/pauk_rad.webp');
+  say('Три мухи! Вот это обед! Забираю паутину и ухожу. Читай на здоровье.', '', 'ПАУК');
   setTimeout(() => { $('web').classList.add('taken'); document.querySelectorAll('.bit').forEach(b => b.classList.add('gone')); $('pauk').classList.add('away'); play('listya2', .5); }, 1900);
 }
-// муха каждый раз прячется в новом месте
+// три разные мухи. hide: прячется и удирает, moon: летит к фонарю, когда погасла луна, toad: сидит у жабы во рту
 const SPOTS = { kamen2: [312, 700, 'под камешком на тропинке'], kucha: [200, 775, 'в куче листьев'], pen: [150, 655, 'за пнём'], kamen: [425, 765, 'за большим камнем'], muh: [470, 655, 'под мухомором'], bor: [402, 635, 'под боровиком'], lampa: [140, 405, 'у фонаря'], window: [470, 415, 'на окне'] };
-let flyAt = '';
-function hideFly() { const k = Object.keys(SPOTS); let n; do n = pick(...k); while (n === flyAt); flyAt = n; $('muha').classList.remove('out'); moveFly(SPOTS[n][0], SPOTS[n][1]); }
-function findFly(spot) { if (spot !== flyAt || fly || $('muha').classList.contains('out') || !webOn()) return; $('muha').classList.add('out'); play('muha', .35); }
+const AWAY = [[250, 420], [300, 560], [200, 650], [480, 600], [330, 690], [60, 560], [250, 240], [480, 330]];
+let flyAt = '', fly = '', kind = '', dodge = 0, fed = [], belly = ['toad'], tickle = 0, tickleAt = 0, spitAt = 0, moved = 0, at = [0, 0];   // fly: '' нет, loose летает, mine поймана
+const moveFly = (x, y) => { at = [x, y]; $('muha').style.transform = `translate(${x}px, ${y}px)`; };
+function jumpFly(x, y) { const m = $('muha'); m.style.transition = 'none'; moveFly(x, y); void m.getBoundingClientRect(); m.style.transition = ''; }
+function hideFly() { const k = Object.keys(SPOTS); let n; do n = pick(...k); while (n === flyAt); flyAt = n; }
+function dropFly() { fly = kind = ''; $('muha').classList.remove('out'); }
+const need = k => webOn() && !fly && !fed.includes(k) && !belly.includes(k);
+function showFly(k, x, y, n) { fly = 'loose'; kind = k; dodge = n; jumpFly(x, y); $('muha').classList.add('out'); play('muha', .35); moved = Date.now(); }
+function findFly(spot) { if (spot === flyAt && need('hide')) showFly('hide', SPOTS[spot][0], SPOTS[spot][1], 2); }
+function armWeb() {                       // долго не догадался: паутина отваливается сама, но не пока занят мухами
+  moved = Date.now(); clearTimeout(webTimer);
+  webTimer = setTimeout(function fall() { if (!won && playing && webOn()) { tear(); webTimer = setTimeout(fall, 1200); } }, 300000);
+}
 function resetWeb() {
-  bells = torn = 0; fly = ''; hideFly(); $('cracks').replaceChildren(); hits = 0; clearTimeout(webTimer); $('web').className.baseVal = ''; document.querySelectorAll('.bit').forEach(b => b.classList.remove('gone'));
+  bells = torn = tickle = hits = 0; fed = []; belly = ['toad']; dropFly(); hideFly(); armWeb(); $('cracks').replaceChildren();
+  $('web').className.baseVal = ''; document.querySelectorAll('.bit').forEach(b => b.classList.remove('gone'));
   const g = $('pauk'), im = g.firstElementChild; g.classList.remove('away', 'hang');
   for (const [k, v] of Object.entries({ href: 'img/pauk.webp', x: 316, y: 306, width: 68, height: 50 })) im.setAttribute(k, v);
-  $('muha').classList.remove('out'); $('kamen2').classList.remove('moved'); $('zhaba').classList.remove('out'); $('kucha').classList.remove('fly'); $('mysh').classList.remove('out');
-  // долго не догадался: паутина отваливается сама
-  webTimer = setTimeout(function fall() { if (!won && playing && webOn()) { tear(); webTimer = setTimeout(fall, 1200); } }, 240000);
+  $('kamen2').classList.remove('moved'); $('zhaba').classList.remove('out'); $('kucha').classList.remove('fly'); $('mysh').classList.remove('out');
 }
+const clue = () => belly.length && fed.length !== 2 && Math.random() < .5 || (fed.includes('hide') || belly.includes('hide')) && (fed.includes('moon') || belly.includes('moon')) ? next('clueT', CLUE.toad)
+  : !fed.includes('hide') && !belly.includes('hide') && (fed.includes('moon') || Math.random() < .6) ? next('clueH', CLUE.hide).replace('{где}', SPOTS[flyAt][2]) : next('clueM', CLUE.moon);
+// совсем застрял: спрятанная муха вылетает сама и не удирает, а про остальных паук говорит прямо
+setInterval(() => {
+  if (!playing || won || spell || document.hidden || !webOn() || fly === 'mine' || !(bugged || fed.length) || Date.now() - moved < 80000 || Date.now() < busyUntil + 2000) return;
+  if (fly === 'loose') { dodge = 0; moved = Date.now(); return; }
+  if (need('hide')) return showFly('hide', 260, 560, 0);
+  moved = Date.now() - 30000; say(belly.length ? 'Ну что ты как маленький! Пощекочи жабу под камешком, раз пять подряд!' : 'Ткни луну три раза! Муха сама к фонарю прилетит!', '', 'ПАУК');
+}, 5000);
+let bugged = false;
 $('pauk').onclick = () => {
-  if (!playing || won || fly === 'eaten') return;
-  hop($('pauk'));
-  if (fly === 'mine' && webOn()) { moveFly(350, 330); return setTimeout(takeWeb, 700); }
-  say(($('pauk').classList.contains('hang') ? next('hangs', HANGS) : next('spider', SPIDER)).replace('{где}', SPOTS[flyAt][2]), '', 'ПАУК');
+  if (!playing || won || fed.length > 2) return;
+  hop($('pauk')); bugged = true;
+  if (fly === 'mine' && webOn()) {
+    const k = kind; moveFly(350, 330); fly = 'eaten'; armWeb();
+    return setTimeout(() => { if (won || !webOn()) return dropFly(); fed.push(k); dropFly(); play('muha', .4); if (fed.length > 2) takeWeb(); else say(next('fed' + fed.length, FED[fed.length - 1]), '', 'ПАУК'); }, 700);
+  }
+  say($('pauk').classList.contains('hang') ? next('hangs', HANGS) : Math.random() < .5 || !fed.length && !turn.spider ? next('spider', SPIDER) : clue(), '', 'ПАУК');
 };
-const moveFly = (x, y) => $('muha').style.transform = `translate(${x}px, ${y}px)`;
 $('muha').onclick = e => {
   if (!playing || won) return;
-  e.stopPropagation(); const ms = play('muha', .5), first = fly !== 'mine'; fly = 'mine';
-  say(first ? 'Ой! Ну ладно, лечу за тобой. Только не к пауку!' : next('flies', ['Ж-ж-ж! Куда идём?', 'Пароль «варенье»! Ж-ж-ж!', 'Только не к пауку! Мы договаривались!']), '', 'МУХА', ms);
+  e.stopPropagation();
+  if (fly === 'mine') return say(next('flies', FLIES), '', 'МУХА', play('muha', .5));
+  if (fly !== 'loose') return;
+  moved = Date.now(); const ms = play('muha', .5);
+  if (dodge-- > 0) { const far = AWAY.filter(p => Math.hypot(p[0] - at[0], p[1] - at[1]) > 150); moveFly(...pick(...far)); return say(next('dodge', DODGE), '', 'МУХА', ms); }
+  fly = 'mine'; armWeb(); say(next('caught', CAUGHT), '', 'МУХА', ms);
 };
-// муха летит туда, куда ткнули
+// пойманная муха летит туда, куда ткнули. Рядом с жабой ей лучше не летать
 $('scene').addEventListener('click', e => {
-  if (fly !== 'mine' || e.target.closest('#pauk, #muha')) return;
+  if (fly !== 'mine' || e.target.closest('#pauk, #muha, #zhaba')) return;
   const p = new DOMPoint(e.clientX, e.clientY).matrixTransform($('scene').getScreenCTM().inverse()); moveFly(p.x + 34, p.y - 34);
+  if ($('zhaba').classList.contains('out') && !wet && Math.hypot(p.x - 269, p.y - 744) < 130) setTimeout(() => { if (fly === 'mine') gulp(); }, 750);
 });
+function gulp() { moveFly(269, 735); play('zhaba', .6); hop($('zhaba')); belly.push(kind); fly = 'eaten'; setTimeout(dropFly, 500); armWeb(); tickle = 0; say(next('gulp', GULP), '', 'ЖАБА'); }
+function toad() {                          // true: жаба ответила по делу, обычная болтовня не нужна
+  if (fly === 'mine') { if (Date.now() - spitAt > 2500) gulp(); return true; }   // разогнался щекотать: сразу обратно не съест
+  if (!webOn() || !belly.length || fly) return false;
+  const t = Date.now(); tickle = t - tickleAt < 7000 ? tickle + 1 : 1; tickleAt = t;
+  if (tickle < 2) return false;
+  hop($('zhaba')); play('zhaba', .5);
+  if (tickle < 5) { say(TICKLE[tickle - 2], '', 'ЖАБА'); return true; }
+  tickle = 0; const k = belly.pop(); showFly(k, 269, 735, 0); fly = 'mine'; spitAt = Date.now(); armWeb(); setTimeout(() => moveFly(330, 600), 60); say(next('spit', SPIT), '', 'ЖАБА'); return true;
+}
+/* ---------- луна ---------- */
+let pokes = 0, sulk = false, sulkTimer;
+$('luna').onclick = () => {
+  if (!playing || won || sulk) return;
+  if (++pokes < 3) return say(pokes === 1 ? next('luna', LUNA) : next('luna2', LUNA2), '', 'ЛУНА');
+  pokes = 0; sulk = true; game.classList.add('moonless'); play('voy', .5); say(next('sulk', SULK), '', 'ЛУНА');
+  if (need('moon')) setTimeout(() => { if (sulk && need('moon')) { showFly('moon', 330, 300, 1); moveFly(150, 415); } }, 1300);
+  sulkTimer = setTimeout(() => { shine(); if (fly === 'loose' && kind === 'moon') { moveFly(600, 60); setTimeout(() => { if (fly === 'loose' && kind === 'moon') dropFly(); }, 700); } if (playing && !won && !spell && fly !== 'mine') say(next('shine', SHINE), '', 'ЛУНА'); }, 10000);
+};
+function shine() { clearTimeout(sulkTimer); sulk = false; game.classList.remove('moonless'); }
 // ткнул в пустое место: реплика пропадает
 game.addEventListener('click', e => {
   if (!playing || won || e.target.closest('#low, .cover, .tap, [data-who], #bell')) return;
+  const l = $('luna').getBoundingClientRect();        // реплика закрыла луну, а ткнули в луну
+  if (e.target.closest('#say') && Math.hypot(e.clientX - l.x - l.width / 2, e.clientY - l.y - l.height / 2) < l.width / 2) return $('luna').onclick();
   clearTimeout(offTimer); clearTimeout(hideTimer); $('say').classList.add('off'); witch.classList.remove('up', 'talk');
 });
 /* ---------- жители ---------- */
@@ -549,7 +599,8 @@ for (const g of document.querySelectorAll('#folk g')) g.onclick = () => {
   const id = g.dataset.who; setTimeout(findFly, 350, id);
   if (wet && (id === 'kucha' || id === 'kamen2')) { hop(g); return say(id === 'kucha' ? next('wetm', ['Занято! Тут сухо, и тут я!', 'Закрой листик, капает!']) : next('wetz', ['Ква! Не поднимай, затопит!', 'Занято! Дождь пережидаю. Ква.']), '', id === 'kucha' ? 'МЫШЬ' : 'ЖАБА'); }
   if (id === 'kucha') { play(pick('listya1', 'listya2'), .7); hop(g); if (!$('mysh').classList.contains('out')) { g.classList.add('fly'); $('mysh').classList.add('out'); return setTimeout(() => talk($('mysh')), 450); } return; }
-  if (id === 'kamen2') { play('kamen', .7); hop(g); if (!g.classList.contains('moved')) { g.classList.add('moved'); $('zhaba').classList.add('out'); return setTimeout(() => talk($('zhaba')), 550); } return; }
+  if (id === 'kamen2') { play('kamen', .7); hop(g); if (!g.classList.contains('moved')) { g.classList.add('moved'); $('zhaba').classList.add('out'); return setTimeout(() => { if (fly !== 'mine') talk($('zhaba')); }, 550); } return; }
+  if (id === 'zhaba' && toad()) return;
   talk(g);
 };
 function talk(g) {
@@ -605,7 +656,6 @@ function flame(t) {
 requestAnimationFrame(flame);
 $('lampa').onclick = () => { if (!playing || won) return; gust = performance.now() + 1500; findFly('lampa'); say(next('lampa', ['Фонарь не трожь! Керосин нынче дорогой!', 'Не дуй! Погаснет, сам светить будешь!', 'Там светлячки работают. Не отвлекай!', 'Руки от фонаря! Он меня старше!', 'Потушишь, в темноте на жабу наступишь!']), next('lface', ['zlaya', 'metla', 'ushi'])); anger(6); };
 // окно трескается туда, куда стукнули
-let hits = 0;
 function crack(e) {
   const p = e.clientX ? new DOMPoint(e.clientX, e.clientY).matrixTransform($('scene').getScreenCTM().inverse()) : { x: 395 + Math.random() * 55, y: 432 + Math.random() * 70 };
   const x = Math.max(390, Math.min(455, p.x)), y = Math.max(428, Math.min(505, p.y));

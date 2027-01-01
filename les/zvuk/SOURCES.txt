@@ -11,6 +11,7 @@ CC0 1.0 (общественное достояние):
 
 Общественное достояние:
 - dozhd: «Rain», Devils Postpile, National Park Service, https://www.nps.gov/subjects/sound/sounds-rain.htm
+- voy: «Wolf», Denali, National Park Service, https://www.nps.gov/subjects/sound/sounds-wolf.htm
 - zhaba: National Park Service, https://www.nps.gov/yell/learn/photosmultimedia/soundlibrary.htm
 
 Созданы для Pumpky: zvon, sova, mysh. Создан для игры: muha.
