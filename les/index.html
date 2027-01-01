@@ -91,7 +91,7 @@ input:disabled, button:disabled { opacity: .55; }
 #door { transform-origin: 158px 0; }
 #web { pointer-events: none; } .dust { transition: opacity .5s; } .net { transform-box: fill-box; transform-origin: 50% 0; transition: transform 1.5s cubic-bezier(.5,0,.8,.6), opacity 1.5s .3s; } .bit.gone .dust { opacity: 0; } .bit.gone .net { transform: translate(-14px, 190px) rotate(38deg) scale(.8); opacity: 0; }
 #web.tug .net { animation: hop .4s; } #web.taken .net { transform: translate(40px, -130px) scale(.3); opacity: 0; }
-#pauk.skit > image { animation: skit .15s linear infinite alternate; transform-box: fill-box; transform-origin: center; } @keyframes skit { from { transform: rotate(-5deg) translateY(1.5px); } to { transform: rotate(5deg) translateY(-1.5px); } } #pauk.hang > circle { display: none; } .crit { cursor: pointer; } #pauk { transition: transform 1.3s .2s ease-in, opacity .5s 1.2s; } #pauk.away { transform: translate(60px, -230px) scale(.5); opacity: 0; pointer-events: none; } #pauk.hang > image { animation: swing 3.4s ease-in-out infinite alternate; transform-origin: 408px 262px; } @keyframes swing { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+#beg { visibility: hidden; } #pauk.skit > image { visibility: hidden; } #pauk.skit #beg { visibility: visible; } #pauk.skit #beg image { animation: lapy .36s steps(1) infinite; } @keyframes lapy { 0% { transform: translateX(0); } 25% { transform: translateX(-260px); } 50% { transform: translateX(-520px); } 75% { transform: translateX(-780px); } } #pauk.hang > circle { display: none; } .crit { cursor: pointer; } #pauk { transition: transform 1.3s .2s ease-in, opacity .5s 1.2s; } #pauk.away { transform: translate(60px, -230px) scale(.5); opacity: 0; pointer-events: none; } #pauk.hang > image { animation: swing 3.4s ease-in-out infinite alternate; transform-origin: 408px 262px; } @keyframes swing { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
 #muha { visibility: hidden; transform: translate(312px, 700px); transition: transform .7s cubic-bezier(.4,0,.3,1); } #muha.out { visibility: visible; } .buzz { animation: buzz 1.3s ease-in-out infinite alternate; } @keyframes buzz { 0% { transform: translate(-7px,3px) rotate(-5deg); } 35% { transform: translate(5px,-6px); } 70% { transform: translate(-3px,-3px) rotate(4deg); } 100% { transform: translate(8px,4px); } }
 #fx { position: absolute; z-index: 2; left: 50%; top: 42%; width: 300px; margin: -150px 0 0 -150px; opacity: 0; pointer-events: none; }
 #fx.fly { animation: fly .75s ease-in; } @keyframes fly { 0% { opacity: 0; transform: translate(70px, 190px) scale(.2) rotate(-60deg); } 25% { opacity: 1; } 100% { opacity: .9; transform: translate(-10px, -10px) scale(.75) rotate(-35deg); } }
@@ -187,7 +187,7 @@ input:disabled, button:disabled { opacity: .55; }
   <circle id="luna" class="tap" cx="396" cy="88" r="52"/>
   <image class="eyes" id="eyes" href="img/glaza.webp" x="391" y="440" width="62" height="22"/>
   <g id="cracks" clip-path="url(#panes)"></g><path id="lampa" class="tap" d="M62 400h74v90H62z"/>
-  <path id="sign" class="tap" d="M175 285h205v86H175z"/><g data-who="pauk" id="pauk" class="crit"><image href="img/pauk.webp" x="316" y="306" width="68" height="50"/><circle class="tap" cx="350" cy="331" r="38"/></g>
+  <path id="sign" class="tap" d="M175 285h205v86H175z"/><g data-who="pauk" id="pauk" class="crit"><image href="img/pauk.webp" x="316" y="306" width="68" height="50"/><g id="beg"><svg x="300.1" y="298.3" width="96.2" height="62.9" viewBox="0 0 260 170"><image href="img/pauk_beg.webp" width="1040" height="170"/></svg></g><circle class="tap" cx="350" cy="331" r="38"/></g>
   <path id="window" class="tap" d="M366 395h112v140H366z"/><path id="knocker" class="tap" d="M130 378h206v267H130z"/>
   <g id="star"><path d="M0 0l120-52" stroke="url(#tail)" stroke-width="4" stroke-linecap="round"/><circle r="4.5" fill="#fffbe0"/><circle class="tap" r="46"/></g>
   <g id="bat" class="crit"><svg x="-35" y="-26" width="70" height="52" viewBox="0 0 200 150"><image href="img/netopyr.webp" width="600" height="150"/></svg><circle class="tap" r="36"/></g>
@@ -691,7 +691,7 @@ let bugged = false;
 const NET = [[350, 331, 5], [185, 306, 0], [378, 302, 0], [252, 282, 1], [300, 372, 1], [318, 350, 2], [246, 314, 3], [228, 350, 4], [320, 311, 5]];
 let paukAt = [350, 331], paukOn = 5, paukTap = 0, runEnd;
 function crawl(x, y, on) {
-  const g = $('pauk'), ms = Math.hypot(x - paukAt[0], y - paukAt[1]) * 7; if (ms < 1) return; paukAt = [x, y]; paukOn = on;
+  const g = $('pauk'), ms = Math.hypot(x - paukAt[0], y - paukAt[1]) * 7; if (ms < 1) return; $('beg').setAttribute('transform', x < paukAt[0] ? 'translate(715 0) scale(-1 1)' : ''); paukAt = [x, y]; paukOn = on;
   g.style.transition = `translate ${ms}ms linear`; g.style.translate = `${x - 350}px ${y - 331}px`; g.classList.remove('hop'); g.classList.add('skit'); clearTimeout(runEnd); runEnd = setTimeout(() => { g.classList.remove('skit'); g.style.transition = ''; }, ms);
 }
 function paukHome() { clearTimeout(runEnd); const g = $('pauk'); paukAt = [350, 331]; paukOn = 5; g.classList.remove('skit'); g.style.transition = ''; g.style.translate = ''; }
