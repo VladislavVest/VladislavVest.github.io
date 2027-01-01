@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0a14">
+<title>Ведьмин лес</title>
+<style>
+@font-face { font-family: U; src: url(font/unbounded-cyrillic-700-normal.woff2); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; font-display: swap; }
+@font-face { font-family: U; src: url(font/unbounded-latin-700-normal.woff2); unicode-range: U+0000-00FF, U+2000-206F; font-display: swap; }
+@font-face { font-family: C; src: url(font/comfortaa-cyrillic-700-normal.woff2); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; font-display: swap; }
+@font-face { font-family: C; src: url(font/comfortaa-latin-700-normal.woff2); unicode-range: U+0000-00FF, U+2000-206F; font-display: swap; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; background: #0b0a14; color: #ffe6bd; font: 17px/1.35 C, system-ui, sans-serif; overflow: hidden; }
+#game { position: relative; height: 100vh; height: 100dvh; max-width: 520px; margin: 0 auto; overflow: hidden; display: flex; flex-direction: column; }
+#scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+#say { position: relative; z-index: 2; margin: max(14px, env(safe-area-inset-top)) 14px 0; min-height: 78px; padding: 14px 18px; background: #fff3dc; color: #2a1a10; border-radius: 20px; font-size: 19px; box-shadow: 0 6px 24px #0008; }
+#say b { display: block; font: 700 12px U, sans-serif; color: #a8480a; margin-bottom: 4px; }
+#say.pop { animation: pop .28s ease-out; }
+@keyframes pop { from { transform: scale(.94); opacity: .4; } }
+#low { position: relative; z-index: 2; margin-top: auto; padding: 12px 14px max(12px, env(safe-area-inset-bottom)); background: linear-gradient(#0b0a1400, #0b0a14e8 34%); }
+form { display: flex; gap: 8px; }
+input { flex: 1; min-width: 0; height: 54px; padding: 0 16px; border: 2px solid #e07b1a; border-radius: 16px; background: #1a1420; color: #ffe6bd; font: 700 18px C, system-ui, sans-serif; }
+input::placeholder { color: #b9a38a; }
+input:focus-visible, button:focus-visible { outline: 3px solid #ffd27a; outline-offset: 2px; }
+button { height: 54px; padding: 0 20px; border: 0; border-radius: 16px; background: #e07b1a; color: #1c0f06; font: 700 15px U, sans-serif; cursor: pointer; }
+button:active { transform: scale(.97); }
+#test { margin-top: 10px; font-size: 14px; color: #d8c3a5; display: flex; align-items: center; gap: 10px; min-height: 38px; }
+#meter { flex: none; width: 46px; height: 8px; border-radius: 4px; background: #3a2f3a; overflow: hidden; }
+#meter i { display: block; height: 100%; width: 0; background: #ffb347; }
+.cover { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; text-align: center; gap: 16px; padding: 24px 24px max(48px, env(safe-area-inset-bottom)); background: linear-gradient(#0b0a1400 20%, #0b0a14f2 72%); }
+.cover h1 { margin: 0; font: 700 34px/1.15 U, sans-serif; color: #ffb347; text-shadow: 0 0 26px #e07b1a99; }
+.cover p { margin: 0; font-size: 18px; max-width: 360px; }
+.cover small { font-size: 14px; color: #d8c3a5; max-width: 340px; }
+[hidden] { display: none !important; }
+/* лес живёт */
+.tap { fill: #0000; cursor: pointer; }
+.eyes { animation: blink 5s infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes blink { 0%, 90%, 100% { transform: scaleY(1); } 94%, 95% { transform: scaleY(.05); } }
+.lamp { animation: lamp 3.1s infinite alternate ease-in-out; mix-blend-mode: screen; } @keyframes lamp { 0% { opacity: .35; } 40% { opacity: .6; } 60% { opacity: .45; } 100% { opacity: .7; } }
+#door { transition: transform 1.6s cubic-bezier(.5,0,.3,1); transform-origin: 158px 0; }
+.open #door { transform: scaleX(.14); }
+#door.knock { animation: knock .32s; } @keyframes knock { 25%, 75% { transform: translateX(2px); } 50% { transform: translateX(-3px); } }
+#inside { opacity: 0; transition: opacity 1s .2s; } .open #inside { opacity: 1; } .open #eyes { display: none; }
+#witch { position: absolute; z-index: 1; left: 50%; bottom: 112px; height: min(37%, 330px); transform: translate(-50%, 170%); transition: transform .4s cubic-bezier(.3,1.4,.6,1); pointer-events: none; filter: drop-shadow(0 4px 14px #000a); transform-origin: bottom; }
+#witch.up { transform: translate(-50%, 0); }
+#witch.talk { animation: talk .2s infinite alternate; } @keyframes talk { from { transform: translate(-50%, 0); } to { transform: translate(-50%, 0) scale(1.012, .98); } }
+@media (prefers-reduced-motion: reduce) { .lamp, .eyes, #witch.talk, #door.knock { animation: none; } }
+</style>
+</head>
+<body>
+<div id="game">
+<svg id="scene" viewBox="0 0 563 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Избушка ведьмы в ночном лесу, над дверью табличка: скажи слово друг и войдёшь">
+  <defs>
+    <linearGradient id="lit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe09a"/><stop offset="1" stop-color="#c8600f"/></linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#ffd98a" stop-opacity=".75"/><stop offset="1" stop-color="#ff9a2e" stop-opacity="0"/></radialGradient>
+    <clipPath id="arch"><path d="M158 640L157 488Q160 396 234 393Q309 396 312 488L308 640z"/></clipPath>
+  </defs>
+  <image href="img/opushka.webp" width="563" height="1000.4"/>
+  <circle class="lamp" cx="99" cy="450" r="95" fill="url(#glow)"/>
+  <g id="inside" clip-path="url(#arch)"><path fill="url(#lit)" d="M150 385h170v260H150z"/><image href="img/dobraya.webp" x="142" y="448" width="178" height="230"/></g>
+  <g id="door"><image href="img/opushka.webp" width="563" height="1000.4" clip-path="url(#arch)"/></g>
+  <g font-family="C, sans-serif" font-size="18" font-weight="700" fill="#240d02" stroke="#ffc27a" stroke-width="2.4" stroke-opacity=".45" paint-order="stroke" text-anchor="middle" transform="rotate(1 277 330)"><text x="277" y="327" textLength="116" lengthAdjust="spacingAndGlyphs">СКАЖИ СЛОВО</text><text x="277" y="348" textLength="136" lengthAdjust="spacingAndGlyphs">ДРУГ И ВОЙДЁШЬ</text></g>
+  <image class="eyes" id="eyes" href="img/glaza.webp" x="391" y="440" width="62" height="22"/>
+  <path id="sign" class="tap" d="M190 262h175v102H190z"/><path id="window" class="tap" d="M366 395h112v140H366z"/><path id="knocker" class="tap" d="M130 370h206v275H130z"/>
+</svg>
+<img id="witch" src="img/zlaya.webp" alt="">
+
+<div id="say" role="status" aria-live="polite" hidden></div>
+<div id="low" hidden>
+  <form id="form" autocomplete="off"><input id="pass" maxlength="40" aria-label="Пароль" placeholder="Введи пароль" enterkeyhint="go" autocapitalize="off" autocorrect="off" spellcheck="false"><button>Войти</button></form>
+  <div id="test"><span id="meter"><i></i></span><span id="info"></span></div>
+</div>
+
+<div class="cover" id="start"><h1>Ведьмин лес</h1><p>Дальше живёт ведьма. Гостей она не любит.</p><button id="go">Войти в лес</button></div>
+<div class="cover" id="no" hidden><h1>Ну и вали отсюда!</h1><p id="why"></p><button id="again">Попросить ещё раз</button></div>
+<div class="cover" id="end" hidden><h1>Игра пройдена</h1><p id="score"></p><button id="replay">Ещё раз</button></div>
+</div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const game = $('game'), witch = $('witch');
+let tries = 0, won = false, playing = false, talkTimer, hideTimer, busyUntil = 0;
+
+/* ---------- ведьма говорит ---------- */
+const POSES = ['zlaya', 'dumaet', 'hohot', 'ushi', 'oh', 'dobraya'];
+for (const p of POSES) new Image().src = `img/${p}.webp`;
+function say(text, pose, who = 'ВЕДЬМА') {
+  const s = $('say'); s.hidden = false; s.innerHTML = '<b></b>'; s.firstChild.textContent = who; s.append(text);
+  s.classList.remove('pop'); void s.offsetWidth; s.classList.add('pop');
+  clearTimeout(talkTimer); clearTimeout(hideTimer);
+  const ms = 900 + text.length * 45;
+  if (!pose) { witch.classList.remove('up', 'talk'); return; }
+  busyUntil = Date.now() + ms;
+  witch.src = `img/${pose}.webp`; witch.classList.add('up', 'talk');
+  talkTimer = setTimeout(() => witch.classList.remove('talk'), ms);
+  hideTimer = setTimeout(() => witch.classList.remove('up'), ms + 1500);
+}
+const turn = {};
+const next = (name, list) => list[(turn[name] = (turn[name] ?? -1) + 1) % list.length];
+
+const ANY = ['Неверно. И почерк у тебя ужасный.', 'Не-а. Даже кот смеётся.', 'Мимо! Иди ещё у мухомора спроси.', 'Это что, пароль? Это опечатка.', 'Такой пароль был в прошлом веке. Сменила.', 'Чего ты всё пишешь да пишешь?', 'Нет. Но попытка забавная, я записала.', 'Холодно. Ледяной ты мой.', 'Прошлый гость тоже так писал. Вон его сапоги стоят.', 'Буквы вижу. Толку не вижу.', 'Очки я потеряла. Мне твои писульки до лампочки.', 'Неверно! Ещё сто попыток, и я проголодаюсь.'];
+const TYPED = [
+  [/^слово\W*$/, ['Написать и дурак может. Мне-то что с твоих букв?', 'Слово он написал. Ты ещё письмо пришли.']],
+  [/друг|дружб/, ['Друг? Я тебя первый раз вижу!', 'Друзья ко мне через трубу ходят.', 'Опять «друг». Вас там под копирку делают?']],
+  [/ху[йяеи]|пизд|бля|еба|ёба|сук[аи]|жоп|муд[ао]/, ['Ой, какие мы слова знаем. Дверь покраснела, но не открылась.', 'С таким ртом только в болото.']],
+  [/откр|впуст|пусти/, ['Раскомандовался! Сам открой. А, не можешь?', 'Не открою. Мне и тут хорошо.']],
+  [/сезам|симсим|сим-сим/, ['Сезам на другой опушке. Направо и до пещеры.']],
+  [/пожалуйст/, ['Вежливый. Вежливых я ем последними.']],
+  [/^\d+$/, ['Это пин-код от твоей карты? Записала.', 'Цифры. Я ведьма, а не банкомат.']],
+  [/парол/, ['Пароль «пароль»? Ну ты гений.']],
+  [/ведьм|бабк|бабушк|яга/, ['Какая я тебе бабушка! Мне всего триста.']]
+];
+const KNOCK = ['Никого нет дома!', 'Хватит долбить, дверь старая!', 'Стучи, стучи. Дятлов я тоже не пускаю.', 'Пароль, говорю!'];
+const PEEK = ['Чего в окно лезешь? Я не одета!', 'Стекло заляпал. Мыть будешь.', 'Кыш от окна!'];
+const WRONG = ['О, голос прорезался! Но не то.', 'Говорить умеешь, уже хорошо. Но не то.', 'Слышу, слышу. Не то говоришь.'];
+const ALMOST = ['Что-что? Не шамкай! Повтори чётко.', 'Почти расслышала. Громче и чётче!'];
+
+/* ---------- слух: всё считается в телефоне, звук никуда не уходит ---------- */
+let worker, ctx, stream, ear = 'off', heard = '', ready = null, loadSec = 0, loud = 0, partSame = 0, micError = '';
+const REC = 'les';
+function info() {
+  let t;
+  if (ear === 'load') t = `Ведьма ищет слуховую трубку… ${ready === null ? 0 : ready}%`;
+  else if (ear === 'fail') t = `Слух не загрузился: ${micError}. Обнови страницу.`;
+  else if (ear === 'on') t = heard ? `Ведьма услышала: «${heard}»` : 'Ведьма тебя слышит';
+  else t = '';
+  $('info').textContent = t;
+}
+async function loadEar() {
+  if (ear === 'load' || ear === 'on') return;
+  ear = 'load'; ready = 0; info();
+  const t0 = performance.now();
+  try {
+    const r = await fetch('sluh/golos.bin');
+    if (!r.ok) throw new Error('сервер ответил ' + r.status);
+    const total = 21e6, parts = []; let got = 0; const rd = r.body.getReader();
+    for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; ready = Math.min(95, Math.round(got / total * 95)); info(); }
+    const url = URL.createObjectURL(new Blob(parts));
+    await new Promise((ok, bad) => {
+      worker = new Worker('sluh/vosk.worker.js', { type: 'module' });
+      worker.onerror = e => bad(new Error(e.message || 'браузер слишком старый'));
+      worker.onmessage = e => { const m = e.data; if (m.event === 'load') ok(); else if (m.event === 'error') bad(new Error(m.error)); };
+      worker.postMessage({ action: 'set', key: 'logLevel', value: -1 });
+      worker.postMessage({ action: 'load', wasmUrl: new URL('sluh/vosk.wasm', location.href).href, modelUrl: url });
+    });
+    URL.revokeObjectURL(url);
+    worker.onmessage = e => hear(e.data);
+    worker.postMessage({ action: 'create', recognizerId: REC, sampleRate: ctx.sampleRate });
+    loadSec = Math.round((performance.now() - t0) / 1000); ear = 'on';
+  } catch (e) { ear = 'fail'; micError = e.message || String(e); worker?.terminate(); }
+  info();
+}
+function hear(m) {
+  if (!m || won || !playing) return;
+  if (m.event === 'partialresult') {
+    const p = clean(m.result.partial); partSame = p === 'слово' ? partSame + 1 : 0;
+    if (partSame >= 8) open();            // вокруг шумно, а слово уже ясно слышно
+    return;
+  }
+  if (m.event !== 'result') return;
+  partSame = 0;
+  const t = clean(m.result.text); if (t.length < 3) return;
+  heard = t; info();
+  const w = t.split(' ');
+  if (w.includes('слово') && !w.includes('друг') && w.length <= 3) return open();
+  if (Date.now() < busyUntil) return;
+  if (w.includes('слово') && w.includes('друг')) return say('Читать умеешь, молодец. А теперь сделай, что написано.', 'hohot');
+  if (w.length <= 2 && w.some(x => /^(слов|слав|снова)/.test(x))) return say(next('almost', ALMOST), 'oh');
+  say(next('wrong', WRONG), 'oh');
+}
+const clean = s => (s || '').replace(/\[unk\]/g, '').replace(/\s+/g, ' ').trim();
+
+/* ---------- микрофон ---------- */
+async function askMic() {
+  $('start').hidden = $('no').hidden = true;
+  say('Кто пришёл БЕЗ РАЗРЕШЕНИЯ?!', 'zlaya');
+  try {
+    if (!navigator.mediaDevices?.getUserMedia || !window.AudioWorkletNode) throw { name: 'old' };
+    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+    ctx.resume();
+    stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+    await listen();
+  } catch (e) { return refuse(e); }
+  loadEar();
+  if (playing) return;                    // вернулись в игру, а не начали новую
+  playing = true; $('low').hidden = false;
+  setTimeout(() => { if (!tries && !won) say('Как ты посмел сюда прийти? Дверь под паролем. Ты никогда не пройдёшь!', 'zlaya'); }, 1700);
+}
+let node, src;
+async function listen() {
+  await ctx.resume();
+  if (!node) {
+    await ctx.audioWorklet.addModule('mic.js');
+    node = new AudioWorkletNode(ctx, 'mic', { numberOfInputs: 1, numberOfOutputs: 1 });
+    node.connect(ctx.destination);        // на выход идёт тишина, но без этого Safari не запускает узел
+    node.port.onmessage = ({ data }) => {
+      let m = 0; for (let i = 0; i < data.length; i += 4) m = Math.max(m, Math.abs(data[i]));
+      loud = Math.max(m, loud * .7); $('meter').firstChild.style.width = Math.min(100, Math.sqrt(loud) * 110) + '%';
+      if (ear !== 'on' || won || !playing) return;
+      for (let i = 0; i < data.length; i++) data[i] *= 32768;
+      worker.postMessage({ action: 'audioChunk', recognizerId: REC, data, sampleRate: ctx.sampleRate }, [data.buffer]);
+    };
+  }
+  src?.disconnect(); src = ctx.createMediaStreamSource(stream); src.connect(node);
+}
+function stopMic() { stream?.getTracks().forEach(t => t.stop()); stream = null; src?.disconnect(); src = null; }
+function refuse(e) {
+  stopMic(); $('say').hidden = true; $('no').hidden = false; $('low').hidden = true;
+  const n = e?.name;
+  $('why').textContent = n === 'old' ? 'Этот браузер не даёт сайтам микрофон. Открой ссылку в Chrome, а на айфоне в Safari.'
+    : n === 'NotAllowedError' ? 'Без разрешения ведьма не разговаривает. Если телефон больше не спрашивает, включи микрофон для этого сайта: значок слева от адреса.'
+    : n === 'NotFoundError' ? 'Микрофон не нашёлся.'
+    : `Микрофон не включился (${n || ''} ${e?.message || ''}). Закрой звонки и диктофон и попробуй ещё раз.`;
+}
+// свернул игру: микрофон выключаем, вернулся: включаем снова
+document.addEventListener('visibilitychange', () => {
+  if (!playing || won) return;
+  if (document.hidden) stopMic(); else if (!stream) resumeMic();
+});
+async function resumeMic() {
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); await listen(); }
+  catch (e) { refuse(e); }
+}
+
+/* ---------- игра ---------- */
+function plural(n, a, b, c) { const d = n % 10, h = n % 100; return d === 1 && h !== 11 ? a : d >= 2 && d <= 4 && (h < 12 || h > 14) ? b : c; }
+function open() {
+  if (won) return; won = true; stopMic(); $('pass').blur();
+  game.classList.add('open'); $('low').hidden = true;
+  say('Слово! Ну наконец-то! А то всё пишут и пишут…');
+  $('score').textContent = tries ? `Ты ввёл ${tries} ${plural(tries, 'пароль', 'пароля', 'паролей')}. А надо было просто сказать.` : 'Ни одного пароля не ввёл и сразу сказал. Подозрительно.';
+  setTimeout(() => { if (won) $('end').hidden = false; }, 4200);
+}
+$('form').onsubmit = e => {
+  e.preventDefault();
+  const v = $('pass').value.trim().toLowerCase(); $('pass').value = ''; $('pass').blur();
+  if (!v) return say('Пусто. Как у тебя в голове.', 'hohot');
+  tries++;
+  const hit = TYPED.find(([re]) => re.test(v));
+  say(hit ? next(String(hit[0]), hit[1]) : next('any', ANY), next('face', ['dumaet', 'hohot', 'zlaya']));
+};
+function knockSound() {
+  if (!ctx) return;
+  for (const d of [0, .14, .28]) {
+    const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + d;
+    o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(60, t + .09);
+    g.gain.setValueAtTime(.5, t); g.gain.exponentialRampToValueAtTime(.001, t + .1);
+    o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + .11);
+  }
+}
+$('sign').onclick = () => { if (playing && !won) say('Скажи слово друг и войдёшь', '', 'НА ТАБЛИЧКЕ НАПИСАНО'); };
+$('knocker').onclick = () => { if (!playing || won) return; const d = $('door'); d.classList.remove('knock'); void d.getBoundingClientRect(); d.classList.add('knock'); knockSound(); say(next('knock', KNOCK), 'ushi'); };
+$('window').onclick = () => { if (playing && !won) say(next('peek', PEEK), 'zlaya'); };
+$('go').onclick = askMic; $('again').onclick = askMic;
+$('replay').onclick = () => { won = false; playing = false; tries = 0; heard = ''; partSame = 0; $('end').hidden = true; game.classList.remove('open'); askMic(); };
+</script>
+</body>
+</html>
