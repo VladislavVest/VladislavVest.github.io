@@ -121,7 +121,7 @@ const game = $('game'), witch = $('witch');
 let tries = 0, won = false, playing = false, talkTimer, hideTimer, busyUntil = 0;
 
 /* ---------- ведьма говорит ---------- */
-const POSES = ['zlaya', 'dumaet', 'hohot', 'ushi', 'oh', 'dobraya'];
+const POSES = ['zlaya', 'dumaet', 'hohot', 'ushi', 'oh', 'dobraya', 'nos', 'visok', 'metla', 'zevok', 'sluh', 'yazyk'];
 for (const p of POSES) new Image().src = `img/${p}.webp`;
 new Image().src = 'img/otkryto.webp';
 function say(text, pose, who = 'ВЕДЬМА', hush = 0) {
@@ -166,6 +166,7 @@ function play(n, vol = .6) {
 // ведьма кашляет и хихикает у себя в избушке, листва шуршит сама
 setInterval(() => {
   if (!playing || won || document.hidden || Date.now() < busyUntil + 4000) return;
+  if (!spell && Date.now() - busyUntil > 45000) return say(next('bored', ['Ушёл, что ли? Ну и славно.', 'Эй! Ты там уснул?', 'Тихо-то как… Подозрительно.', 'Скукота. Хоть бы пароль кто ввёл.']), next('bface', ['zevok', 'sluh']));
   const x = Math.random();
   if (x < .16) play(pick('kashel1', 'kashel2'), .25); else if (x < .24) play('smeh' + pick(1, 2, 3), .12); else if (x < .5) play(pick('listya1', 'listya2'), .3);
 }, 6000);
@@ -372,7 +373,7 @@ function hear(m) {
   if (right(t)) return open();
   if (Date.now() < Math.max(busyUntil, quietUntil, furyUntil)) return;
   if (!t.split(' ').some(x => x.length > 3)) return;
-  say(next('wrong', WRONG), next('wface', ['ushi', 'zlaya'])); busyUntil = Math.max(busyUntil, Date.now() + 5000); anger(8);
+  say(next('wrong', WRONG), next('wface', ['ushi', 'zlaya', 'metla'])); busyUntil = Math.max(busyUntil, Date.now() + 5000); anger(8);
 }
 const clean = s => (s || '').replace(/\[unk\]/g, '').replace(/\s+/g, ' ').trim();
 
@@ -455,9 +456,9 @@ $('form').onsubmit = e => {
   if (!v) return say('Пусто. Как у тебя в голове.', 'hohot');
   tries++;
   const hit = TYPED.find(([re]) => re.test(v));
-  const face = next('face', ['dumaet', 'hohot', 'zlaya']);
+  const face = hit && /бля/.test(String(hit[0])) ? 'nos' : next('face', ['dumaet', 'hohot', 'visok', 'nos', 'yazyk', 'zevok', 'metla', 'hohot']);
   say(hit ? next(String(hit[0]), hit[1]) : next('any', ANY), face);
-  if (face === 'hohot') play('smeh' + pick(1, 2, 3), .45); else if (face === 'dumaet') play(pick('kashel1', 'kashel2'), .6);
+  if (face === 'hohot' || face === 'yazyk') play('smeh' + pick(1, 2, 3), .45); else if (face === 'dumaet' || face === 'nos') play(pick('kashel1', 'kashel2'), .6);
   anger(7);
 };
 /* ---------- злость ведьмы: растёт от крика, стука и глупых паролей ---------- */
@@ -490,7 +491,7 @@ function fury() {
   const tick = () => {
     const left = (furyUntil - Date.now()) / 1000;
     if (left > 0 && !won) { if (spell.id === 'lock') p.placeholder = `Ведьма злится: ${Math.ceil(left)}`; rage = left / sec * 100; drawRage(); return setTimeout(tick, 250); }
-    unspell(); if (!won) say(next('calm', ['Ладно. Отошла. Пиши давай.', 'Всё, колдовать устала.', 'Фух. Полегчало. Чего тебе?', 'Расколдовала. Но я слежу!']), 'dumaet');
+    unspell(); if (!won) say(next('calm', ['Ладно. Отошла. Пиши давай.', 'Всё, колдовать устала.', 'Фух. Полегчало. Чего тебе?', 'Расколдовала. Но я слежу!']), 'zevok');
   };
   tick();
 }
@@ -526,15 +527,15 @@ for (let i = 0; i < 6; i++) {
   m.style.cssText = `animation-duration:${11 + i * 2.3}s;animation-delay:-${i * 4.1}s;transform-box:fill-box;transform-origin:center`; $('leaves').append(m);
 }
 $('sign').onclick = () => { if (playing && !won) { play('pen', .3); say('Скажи слово друг и войдёшь', '', 'НА ТАБЛИЧКЕ НАПИСАНО'); } };
-$('knocker').onclick = () => { if (!playing || won || spell?.id === 'lock') return; const d = $('door'); d.classList.remove('knock'); void d.getBoundingClientRect(); d.classList.add('knock'); play('stuk', .9); say(next('knock', KNOCK), 'ushi'); anger(14); };
+$('knocker').onclick = () => { if (!playing || won || spell?.id === 'lock') return; const d = $('door'); d.classList.remove('knock'); void d.getBoundingClientRect(); d.classList.add('knock'); play('stuk', .9); say(next('knock', KNOCK), next('kface', ['ushi', 'sluh', 'zevok', 'metla'])); anger(14); };
 let rings = [];
 $('bell').onclick = () => {               // чем чаще звонишь, тем сильнее бесится
   if (!playing || won || spell?.id === 'lock') return;
   const d = $('ding'); d.classList.remove('ring'); void d.getBoundingClientRect(); d.classList.add('ring'); play('zvon', .6);
   const t = Date.now(); rings = rings.filter(x => t - x < 8000); rings.push(t);
-  setTimeout(() => { if (!won && !spell) { const set = sentTo === 'bell'; if (set) sentTo = 'pen'; say(set ? next('sent', SENT) : next('ring', RING), set || rings.length > 2 ? 'zlaya' : 'ushi'); anger(8 + rings.length * 7); } }, 380);
+  setTimeout(() => { if (!won && !spell) { const set = sentTo === 'bell'; if (set) sentTo = 'pen'; say(set ? next('sent', SENT) : next('ring', RING), set || rings.length > 2 ? next('rface', ['zlaya', 'metla']) : 'ushi'); anger(8 + rings.length * 7); } }, 380);
 };
-$('window').onclick = () => { if (playing && !won && spell?.id !== 'lock') { play('steklo', .7); say(next('peek', PEEK), 'zlaya'); anger(9); } };
+$('window').onclick = () => { if (playing && !won && spell?.id !== 'lock') { play('steklo', .7); say(next('peek', PEEK), next('pface', ['zlaya', 'yazyk', 'metla'])); anger(9); } };
 $('go').onclick = askMic; $('again').onclick = askMic;
 $('replay').onclick = () => { won = false; playing = false; tries = 0; heard = ''; partSame = 0; early = []; sentTo = ''; unspell(); $('end').hidden = true; game.classList.remove('open'); askMic(); };
 </script>
