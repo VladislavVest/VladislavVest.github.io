@@ -192,7 +192,7 @@ function say(text, pose, who = 'ВЕДЬМА', hush = 0) {
   hideTimer = setTimeout(() => witch.classList.remove('up'), ms + 1500);
 }
 /* ---------- звуки ---------- */
-const SND = ['stuk', 'steklo', 'zvon', 'skrip', 'listya1', 'listya2', 'kamen', 'pen', 'mysh', 'sova', 'zhaba', 'grib', 'koldun', 'bac', 'muha', 'dozhd', 'grom', 'voy', 'veter', 'muzyka'];
+const SND = ['smeh1', 'smeh2', 'smeh3', 'smeh4', 'smeh5', 'smeh6', 'smeh7', 'stuk', 'steklo', 'zvon', 'skrip', 'listya1', 'listya2', 'kamen', 'pen', 'mysh', 'sova', 'zhaba', 'grib', 'koldun', 'bac', 'muha', 'dozhd', 'grom', 'voy', 'veter', 'muzyka'];
 const snd = {}; let master, wind, quietUntil = 0;
 async function loadSounds() {
   if (master) return;
@@ -219,6 +219,12 @@ function play(n, vol = .6) {
   if (!snd[n] || document.hidden) return 0;
   const a = ctx.createBufferSource(), g = ctx.createGain(); a.buffer = snd[n]; g.gain.value = vol; a.connect(g).connect(master); a.start();
   const ms = snd[n].duration * 1000; quietUntil = Math.max(quietUntil, Date.now() + ms + 250); return ms;
+}
+// смех ведьмы: редко, по одному, громкость не менять: выбирали на слух именно такой
+let laughEnd = 0;
+function laugh(must) {
+  const t = Date.now(); if (t < laughEnd + (must ? 0 : 25000)) return;
+  const ms = play('smeh' + (1 + draw('smeh', 7)), .5); if (ms) laughEnd = t + ms;
 }
 // листва шуршит сама, а ведьма скучает
 setInterval(() => {
@@ -421,7 +427,7 @@ $('share').onclick = async () => {
 };
 function open() {
   if (won) return; won = true; stopMic(); $('pass').blur();
-  unspell(); dry(); shine(); pokes = 0; dropFly(); bugged = false; $('fx').className = ''; $('pauk').classList.add('away'); if (webOn()) { torn = BITS.length; document.querySelectorAll('.bit').forEach(b => b.classList.add('gone')); } setTimeout(() => { if (won) fx('iskry', 'boom'); }, 900); game.classList.add('open'); $('low').hidden = true;
+  unspell(); dry(); shine(); pokes = 0; dropFly(); bugged = false; $('fx').className = ''; $('pauk').classList.add('away'); if (webOn()) { torn = BITS.length; document.querySelectorAll('.bit').forEach(b => b.classList.add('gone')); } setTimeout(() => { if (won) fx('iskry', 'boom'); }, 900); setTimeout(() => { if (won) laugh(true); }, 1900); game.classList.add('open'); $('low').hidden = true;
   play('skrip', .8);
   say('Слово! Ну наконец-то! А то всё пишут и пишут…');
   $('score').textContent = tries ? 'Пароли, пароли… А надо было просто сказать.' : 'Ни одного пароля не ввёл и сразу сказал. Подозрительно.';
@@ -440,6 +446,7 @@ $('form').onsubmit = e => {
   const hit = TYPED.find(([re]) => re.test(v));
   const face = hit && /бля/.test(String(hit[0])) ? 'nos' : next('face', ['dumaet', 'hohot', 'visok', 'nos', 'yazyk', 'zevok', 'metla', 'hohot']);
   say(hit ? next(String(hit[0]), hit[1]) : next('any', ANY), face);
+  if (face === 'hohot' || face === 'yazyk') laugh();
   anger(7);
 };
 /* ---------- злость ведьмы: растёт от крика, стука и глупых паролей ---------- */
@@ -473,7 +480,7 @@ $('fx').onanimationend = () => $('fx').className = '';
 function fury() {
   const sec = 8, p = $('pass'), b = $('form').querySelector('button');
   furies++; spell = next('spell', SPELLS); furyUntil = Date.now() + sec * 1000; game.classList.add('furious');
-  const me = spell; play('koldun', .5); fx('sgustok', 'fly', me.tint);
+  const me = spell; play('koldun', .5); setTimeout(() => { if (spell && !won) laugh(true); }, 1500); fx('sgustok', 'fly', me.tint);
   setTimeout(() => { if (won || spell !== me) return; game.classList.add('spell-' + me.id); play('bac', .7); fx(me.fx, me.how || 'boom', me.tint); }, 750); say(next(spell.id, spell.say), next('sface', ['metla', 'zlaya'])); p.blur(); p.value = '';
   if (spell.id === 'lock') p.disabled = b.disabled = true;
   if (spell.id === 'kva') p.placeholder = 'Ква?';
