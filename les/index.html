@@ -211,7 +211,7 @@ async function loadSounds() {
 // музыка тихая, с плавным началом и концом, между повторами слышен один лес
 function tune() {
   const a = ctx.createBufferSource(), g = ctx.createGain(), t = ctx.currentTime, d = snd.muzyka.duration;
-  a.buffer = snd.muzyka; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.16, t + 4); g.gain.setValueAtTime(.16, t + d - 4); g.gain.linearRampToValueAtTime(0, t + d);
+  a.buffer = snd.muzyka; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.1, t + 4); g.gain.setValueAtTime(.1, t + d - 4); g.gain.linearRampToValueAtTime(0, t + d);
   a.connect(g).connect(master); a.start(); a.onended = () => setTimeout(tune, 5000);
 }
 document.addEventListener('visibilitychange', () => { if (ctx && master) document.hidden ? ctx.suspend() : ctx.resume(); });
