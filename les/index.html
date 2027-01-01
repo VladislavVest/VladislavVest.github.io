@@ -78,7 +78,8 @@ input:disabled, button:disabled { opacity: .55; }
 #cracks path { fill: none; stroke: #dbe9ff; stroke-linecap: round; stroke-linejoin: round; opacity: .85; stroke-dasharray: 1; animation: crack .18s ease-out; } @keyframes crack { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 .quake #scene { animation: quake .16s 9; } @keyframes quake { 25% { transform: translate(-6px, 3px); } 50% { transform: translate(5px, -3px); } 75% { transform: translate(-4px, -2px); } }
 #pour { pointer-events: none; } #pour image { animation: pour 2.6s ease-in both; transform-box: fill-box; transform-origin: center; } @keyframes pour { from { transform: translateY(-80px) rotate(0); } 80% { opacity: 1; } to { transform: translate(var(--dx), 940px) rotate(var(--r)); opacity: 0; } }
-#folk #sova { transition: transform .9s cubic-bezier(.5,0,.9,.6); } #folk #sova.down { transform: translate(142px, 471px) rotate(172deg); } #folk #sova.away { transform: translate(-200px, -130px) rotate(-16deg); transition: transform 1.25s cubic-bezier(.5,-.25,.8,.6); pointer-events: none; } #folk #sova.away > image, #folk #sova.back > image { animation: flit .2s 7; transform-box: fill-box; transform-origin: 50% 60%; } @keyframes flit { 50% { transform: scale(1.14,.86); } } #folk #sova.back { transition: transform 1.3s ease-in-out; }
+#folk #sova { transition: transform .9s cubic-bezier(.5,0,.9,.6); } #folk #sova.down { transform: translate(142px, 471px) rotate(172deg); } #sfly, #leapz { visibility: hidden; pointer-events: none; } #folk #sova.away { visibility: hidden; pointer-events: none; } #sfly.go { visibility: visible; } #sfly image { animation: none; } #sfly.go image { animation: krylo .44s steps(1) infinite; } @keyframes krylo { 0% { transform: translateX(0); } 25% { transform: translateX(-356px); } 50% { transform: translateX(-712px); } 75% { transform: translateX(-1068px); } }
+#leapz.go { visibility: visible; } #zhaba.leap > image { opacity: 0; } #folk #sova.back { transition: transform 1.3s ease-in-out; }
 #rain { position: absolute; inset: 0; z-index: 1; opacity: 0; transition: opacity 2.5s; pointer-events: none; background: linear-gradient(#0a1030a0, #0a103040 60%, #0a103020); overflow: hidden; } .rain #rain { opacity: 1; }
 #rain i { position: absolute; inset: -260px 0 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='260'%3E%3Cg stroke='%23cfe0ff' stroke-width='1.4' stroke-linecap='round' opacity='.55'%3E%3Cpath d='M20 10l-5 26M70 60l-5 30M120 20l-4 22M165 90l-5 28M40 130l-5 26M95 160l-5 32M145 200l-4 22M15 215l-5 28M70 225l-4 20'/%3E%3C/g%3E%3C/svg%3E"); animation: rain .75s linear infinite; } #rain i + i { background-size: 120px 164px; animation-duration: .8s; animation-name: rain2; opacity: .5; } .game:not(.rain) #rain i { animation-play-state: paused; }
 @keyframes rain { to { transform: translateY(260px); } } @keyframes rain2 { to { transform: translateY(164px); } }
@@ -159,6 +160,7 @@ input:disabled, button:disabled { opacity: .55; }
     <g data-who="bor"><image href="img/bor_grust.webp" x="352" y="640" width="58" height="68"/></g>
     <g data-who="muh"><image href="img/muh_son.webp" x="416" y="664" width="84" height="104"/></g>
     <g data-who="zhaba" id="zhaba"><image href="img/zhaba.webp" x="236" y="716" width="66" height="56"/></g>
+    <g id="leapz"><svg x="-46.4" y="-31.9" width="92.8" height="69.6" viewBox="0 0 224 168"><image href="img/zhaba_pryg.webp" width="896" height="168"/></svg></g>
     <g data-who="kamen2" id="kamen2"><image href="img/kamen2.webp" x="226" y="710" width="92" height="64"/></g>
     <g class="low3" data-who="kamen"><image href="img/kamen.webp" x="396" y="776" width="112" height="100"/></g>
     <g class="low3" data-who="mysh" id="mysh"><image href="img/mysh.webp" x="118" y="778" width="66" height="78"/><use href="#klap" class="nosha" x="174" y="834"/></g>
@@ -170,6 +172,7 @@ input:disabled, button:disabled { opacity: .55; }
   <use href="#klap" id="letit"/><circle id="blesk" cx="364" cy="590" r="30" fill="url(#glow)"/>
   <path id="crown" class="tap" d="M0 0h250v120L150 190H0zM470 0h93v200h-60z"/>
   <g data-who="voron" id="voron" class="crit"><image href="img/voron.webp" x="474" y="166" width="78" height="70"/></g>
+  <g id="sfly"><svg x="-100" y="-98" width="178" height="162" viewBox="0 0 356 324"><image href="img/sova_fly.webp" width="1424" height="324"/></svg></g>
   <g id="vfly"><svg x="-45" y="-45" width="90" height="90" viewBox="0 0 140 140"><image href="img/voron_fly.webp" width="560" height="280"/></svg></g>
   <g id="leaves"></g><g id="pour"></g>
   <g id="web">
@@ -725,12 +728,16 @@ $('scene').addEventListener('click', e => {
 // жаба сама прыгает по поляне. Пока её трогают, щекочут или она ест муху, сидит на месте
 const PADS = [[0, 0], [-54, -54], [21, -64], [-22, -32], [61, 86]];      // свободные места: никого не закрывает
 let toadAt = [0, 0], padAt = 0, toadTap = 0;
-function toadHome() { toadAt = [0, 0]; padAt = 0; $('zhaba').getAnimations().forEach(a => a.cancel()); $('zhaba').style.transform = ''; }
+function toadHome() { toadAt = [0, 0]; padAt = 0; $('leapz').getAnimations().forEach(a => a.cancel()); $('zhaba').style.transform = ''; }
 function leap() {
   const up = parseFloat($('scene').style.getPropertyValue('--up')) || 0, n = pick(...PADS.keys());
   if (n === padAt || n === 4 && up < -20) return;
   const [x, y] = toadAt, [a, b] = PADS[n], z = $('zhaba'), to = `translate(${a}px, ${b}px)`; toadAt = [a, b]; padAt = n; z.style.transition = 'none'; z.style.transform = to;
-  z.animate([{ transform: `translate(${x}px, ${y}px) scale(1.12, .82)` }, { transform: `translate(${(x + a) / 2}px, ${Math.min(y, b) - 42}px) scale(.94, 1.08)`, offset: .5, easing: 'ease-in' }, { transform: to + ' scale(1.14, .8)', offset: .86 }, { transform: to }], { duration: 620, easing: 'ease-out' });
+  const g = $('leapz'), im = g.querySelector('image'), k = a < x ? -1 : 1, P = (t, h) => `translate(${269 + x + (a - x) * t}px, ${744 + y + (b - y) * t - h}px) scale(${k}, 1)`, ms = 760;
+  z.classList.add('leap'); g.classList.add('go');
+  im.animate([0, .2, .42, .84].map((o, i) => ({ transform: `translateX(${-224 * i}px)`, offset: o, easing: 'steps(1, end)' })).concat({ transform: 'translateX(-672px)', offset: 1 }), { duration: ms });
+  const j = g.animate([{ transform: P(0, 0) }, { transform: P(0, 0), offset: .18, easing: 'ease-out' }, { transform: P(.5, 46), offset: .52, easing: 'ease-in' }, { transform: P(1, 0), offset: .84 }, { transform: P(1, 0) }], { duration: ms });
+  j.onfinish = j.oncancel = () => { z.classList.remove('leap'); g.classList.remove('go'); };
   play('zhaba', .09);
 }
 setInterval(() => {
@@ -767,7 +774,7 @@ game.addEventListener('click', e => {
 });
 /* ---------- жители ---------- */
 function hop(g) { g.classList.add('still'); g.classList.remove('hop'); void g.getBoundingClientRect(); g.classList.remove('still'); g.classList.add('hop'); }
-for (const g of document.querySelectorAll('#folk g')) g.onclick = () => {
+for (const g of document.querySelectorAll('#folk g[data-who]')) g.onclick = () => {
   if (!playing || won) return;
   const id = g.dataset.who; setTimeout(findFly, 350, id);
   if (wet && (id === 'kucha' || id === 'kamen2')) { hop(g); return say(id === 'kucha' ? next('wetm', ['Занято! Тут сухо, и тут я!', 'Закрой листик, капает!']) : next('wetz', ['Ква! Не поднимай, затопит!', 'Занято! Дождь пережидаю. Ква.']), '', id === 'kucha' ? 'МЫШЬ' : 'ЖАБА'); }
@@ -783,14 +790,24 @@ function owlTalk() {
   if (mute && webOn() && k < .3) return next('seen', SEEN);
   return k < .58 ? next('tochki' + webOn(), webOn() ? TOCHKI : TOCHKI.concat(TOCHKI2)) : '';
 }
+// сова летит по дуге, кадры нарисованы вправо, влево отражаем
+let owlFlight = null;
+function glide(pts, ms, ease, then) {
+  const f = $('sfly'), [[x0, y0, z0 = 1], [cx, cy], [x1, y1, z1 = 1]] = pts, k = x1 < x0 ? -1 : 1, K = []; owlFlight?.cancel();
+  for (let i = 0; i <= 14; i++) { const t = i / 14, u = 1 - t, z = z0 + (z1 - z0) * t; K.push({ transform: `translate(${u * u * x0 + 2 * u * t * cx + t * t * x1}px, ${u * u * y0 + 2 * u * t * cy + t * t * y1}px) scale(${k * z}, ${z})` }); }
+  f.classList.add('go'); owlFlight = f.animate(K, { duration: ms, easing: ease, fill: 'both' });
+  owlFlight.onfinish = () => { f.classList.remove('go'); owlFlight = null; then?.(); };
+}
+function noFlight() { owlFlight?.cancel(); owlFlight = null; $('sfly').classList.remove('go'); }
 function owlAway() {
-  const o = $('sova'); pokeAt = []; o.classList.remove('back'); void o.getBoundingClientRect(); o.classList.add('away'); play('listya1', .5); pourLeaves();
+  const o = $('sova'); pokeAt = []; o.classList.remove('back'); void o.getBoundingClientRect(); o.classList.add('away'); play('listya1', .5); pourLeaves(); glide([[108, 246], [300, 330], [690, 150, 1.15]], 2600, 'cubic-bezier(.45,0,.9,.75)');
   clearInterval(owlTimer); const till = Date.now() + 40000 + Math.random() * 20000;
   owlTimer = setInterval(() => { if (!wet && !document.hidden && (Date.now() > till || sentTo === 'sova')) owlHome(); }, 1000);
 }
 function owlHome(now) {
   clearInterval(owlTimer); pokeAt = []; const o = $('sova'); if (!o.classList.contains('away')) return;
-  o.classList.remove('away'); if (now) return; o.classList.add('back'); play('sova', .25); setTimeout(() => o.classList.remove('back'), 1400);
+  if (now) { noFlight(); return o.classList.remove('away'); }
+  play('sova', .25); glide([[-110, 120, 1.1], [20, 300], [108, 250, .9]], 1500, 'cubic-bezier(.2,.4,.6,1)', () => { o.classList.remove('away'); hop(o); });
 }
 const pourLeaves = () => { for (let i = 0; i < 3; i++) shed(70 + Math.random() * 60, 210 + Math.random() * 40); };
 $('suk').onclick = () => { if (!playing || won) return; play('pen', .3); findFly('sova'); if ($('sova').classList.contains('away')) say(next('suk', SUK), '', 'ВЕТКА'); };
@@ -982,7 +999,7 @@ function quake() {
     m.style.cssText = `--dx:${Math.random() * 160 - 80}px;--r:${Math.random() * 900 - 450}deg;animation-delay:${Math.random() * .9}s;animation-duration:${1.8 + Math.random() * 1.6}s`; P.append(m);
   }
   setTimeout(() => P.replaceChildren(), 4500);
-  const o = $('sova'); if (!wet && !o.classList.contains('away')) { o.classList.add('down'); setTimeout(() => play('sova', .6), 800); setTimeout(() => { o.classList.add('back'); o.classList.remove('down'); }, 4300); setTimeout(() => o.classList.remove('back'), 5700); }
+  const o = $('sova'); if (!wet && !o.classList.contains('away')) { o.classList.add('down'); setTimeout(() => play('sova', .6), 800); setTimeout(() => { if (won || wet) return o.classList.remove('down'); o.classList.add('away'); o.classList.remove('down'); glide([[250, 700], [300, 420], [108, 250, .9]], 1400, 'ease-in-out', () => o.classList.remove('away')); }, 4300); }
   say(next('quake', ['ЗЕМЛЕТРЯСЕНИЕ?! А, это ты. Поставь лес на место!', 'Не тряси! У меня банки падают!', 'Кто избу качает?! Меня укачивает!', 'Положи лес! Положи, кому говорю!', 'Всё с полок посыпалось! Глаза собирай теперь!']), 'oh'); anger(18);
   setTimeout(() => { if (playing && !won && !spell && !wet && !$('sova').classList.contains('away')) say(next('fell', ['Я не упала. Я спустилась. Угу.', 'Предупреждать надо. Угу.', 'Ветка кончилась. Угу.', 'Никому не рассказывай. Угу.']), '', 'СОВА'); }, 4600);
 }
