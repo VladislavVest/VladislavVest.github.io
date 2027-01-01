@@ -7,11 +7,14 @@
 <meta name="theme-color" content="#0b0a14">
 <title>Ведьмин лес</title>
 <meta name="description" content="Взломай дверь, но не разозли ведьму.">
-<meta property="og:title" content="Ведьмин лес">
+<meta property="og:title" content="Ведьмин лес: ты никогда не пройдёшь!">
 <meta property="og:description" content="Взломай дверь, но не разозли ведьму.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vladislavvest.github.io/les/">
-<meta property="og:image" content="https://vladislavvest.github.io/les/img/vizitka.jpg">
+<meta property="og:image" content="https://vladislavvest.github.io/les/img/kartochka.jpg">
 <style>
 @font-face { font-family: U; src: url(font/unbounded-cyrillic-700-normal.woff2); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; font-display: swap; }
 @font-face { font-family: U; src: url(font/unbounded-latin-700-normal.woff2); unicode-range: U+0000-00FF, U+2000-206F; font-display: swap; }
@@ -57,11 +60,17 @@ input:disabled, button:disabled { opacity: .55; }
 #kamen2.moved { transform: translate(74px, 22px) rotate(9deg); } #zhaba { visibility: hidden; } #zhaba.out { visibility: visible; }
 #mysh { visibility: hidden; } #mysh.out { visibility: visible; transform: translate(70px, 6px); } #kucha.fly { transform: translate(-22px, 8px) scale(1.06, .78); }
 #leaves image { animation: fall linear infinite; } @keyframes fall { 0% { transform: translate(0,-60px) rotate(0); } 50% { transform: translate(60px,480px) rotate(200deg); } 100% { transform: translate(-10px,1040px) rotate(420deg); } }
-#leaves g { pointer-events: none; }
+#leaves { pointer-events: none; }
 .eyes { animation: blink 5s infinite; transform-box: fill-box; transform-origin: center; }
 @keyframes blink { 0%, 90%, 100% { transform: scaleY(1); } 94%, 95% { transform: scaleY(.05); } }
 #lamp { mix-blend-mode: screen; transform-origin: 99px 450px; } #flame { transform-origin: 99px 462px; } #shadeoff, #moon { pointer-events: none; } #moon { animation: moon 7s infinite alternate ease-in-out; mix-blend-mode: screen; } @keyframes moon { from { opacity: .55; } to { opacity: 1; } }
-#say { transition: opacity .25s; } #night { opacity: 0; transition: opacity .6s; pointer-events: none; } .moonless #night { opacity: 1; } .moonless #moon { visibility: hidden; } #say.off { opacity: 0; pointer-events: none; }
+#say { transition: opacity .25s; } #tongue { transition: opacity .3s; } .mute #tongue { opacity: 0; }
+.cloud { fill: url(#mist); pointer-events: none; animation: cloud 75s linear infinite; } .cloud.two { animation-duration: 110s; animation-delay: -40s; } @keyframes cloud { from { transform: translate(-190px, 70px); } to { transform: translate(760px, 105px); } }
+#star, #vfly, #bat { visibility: hidden; } #star.go { visibility: visible; animation: star 2.6s cubic-bezier(.3,0,.7,1) both; cursor: pointer; } @keyframes star { 0% { transform: translate(560px, 20px); opacity: 0; } 12% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translate(190px, 180px); opacity: 0; } }
+#bat.go { visibility: visible; transition: transform .8s ease-in-out; } #vfly.go { visibility: visible; transition: transform 3.2s ease-in; } #bat image { animation: flap .42s steps(1) infinite; } @keyframes flap { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-200px); } 50% { transform: translateX(-400px); } 75% { transform: translateX(-200px); } }
+#vfly image { animation: wings .8s steps(1) infinite; } @keyframes wings { 0% { transform: translate(0,0); } 12.5% { transform: translate(-140px,0); } 25% { transform: translate(-280px,0); } 37.5% { transform: translate(-420px,0); } 50% { transform: translate(0,-140px); } 62.5% { transform: translate(-140px,-140px); } 75% { transform: translate(-280px,-140px); } 87.5% { transform: translate(-420px,-140px); } }
+#bat:not(.go) image, #vfly:not(.go) image { animation: none; } #voron { transition: opacity .2s; filter: drop-shadow(0 0 1.5px #a9bdf0); } #voron.gone { opacity: 0; pointer-events: none; } #voron.caw image { animation: caw .5s; transform-box: fill-box; transform-origin: 60% 90%; } @keyframes caw { 30% { transform: rotate(-9deg) scale(1.05); } 60% { transform: rotate(4deg); } }
+.eyes { transition: opacity .7s; } .unseen #eyes { opacity: 0; } #night { opacity: 0; transition: opacity .6s; pointer-events: none; } .moonless #night { opacity: 1; } .moonless #moon { visibility: hidden; } #say.off { opacity: 0; pointer-events: none; }
 #cracks path { fill: none; stroke: #dbe9ff; stroke-linecap: round; stroke-linejoin: round; opacity: .85; stroke-dasharray: 1; animation: crack .18s ease-out; } @keyframes crack { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 .quake #scene { animation: quake .16s 9; } @keyframes quake { 25% { transform: translate(-6px, 3px); } 50% { transform: translate(5px, -3px); } 75% { transform: translate(-4px, -2px); } }
 #pour { pointer-events: none; } #pour image { animation: pour 2.6s ease-in both; transform-box: fill-box; transform-origin: center; } @keyframes pour { from { transform: translateY(-80px) rotate(0); } 80% { opacity: 1; } to { transform: translate(var(--dx), 940px) rotate(var(--r)); opacity: 0; } }
@@ -71,7 +80,9 @@ input:disabled, button:disabled { opacity: .55; }
 @keyframes rain { to { transform: translateY(260px); } } @keyframes rain2 { to { transform: translateY(164px); } }
 .rain #folk #sova:not(.down) { transform: translate(-105px, 30px) rotate(-14deg); pointer-events: none; }
 #stats { margin: 0; display: grid; gap: 8px; width: 100%; max-width: 340px; } #stats div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 16px; border-radius: 14px; background: #2a1a30e0; } #stats dt { text-align: left; font-size: 16px; } #stats dd { margin: 0; font: 700 20px U, sans-serif; color: #ffb347; }
-#end a { color: #d8c3a5; } .two { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; } .ghost { background: #3a2432; color: #ffe6bd; }
+#end { background: linear-gradient(#0b0a1466, #0b0a14e0 30%, #0b0a14f5); } #end h1 { font-size: min(30px, 7.6vw); } #end { gap: 12px; padding-bottom: max(18px, env(safe-area-inset-bottom)); } #end small a { color: #d8c3a5; } #more { width: 100%; max-width: 380px; } #more p { margin: 6px 0 8px; font: 700 14px U, sans-serif; color: #ffc98a; } #more div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+#more a { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 4px; border-radius: 14px; background: #2a1a30e0; color: #ffe6bd; text-decoration: none; } #more img { border-radius: 13px; } #more b { font: 700 13px U, sans-serif; margin-top: 4px; } #more span { font-size: 12px; line-height: 1.2; color: #d8c3a5; }
+#stats div { padding-block: 7px !important; } .two { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; } .ghost { background: #3a2432; color: #ffe6bd; }
 #door { transform-origin: 158px 0; }
 #web { pointer-events: none; } .dust { transition: opacity .5s; } .net { transform-box: fill-box; transform-origin: 50% 0; transition: transform 1.5s cubic-bezier(.5,0,.8,.6), opacity 1.5s .3s; } .bit.gone .dust { opacity: 0; } .bit.gone .net { transform: translate(-14px, 190px) rotate(38deg) scale(.8); opacity: 0; }
 #web.tug .net { animation: hop .4s; } #web.taken .net { transform: translate(40px, -130px) scale(.3); opacity: 0; }
@@ -91,7 +102,7 @@ input:disabled, button:disabled { opacity: .55; }
 #witch { position: absolute; z-index: 1; left: 50%; bottom: 112px; height: min(37%, 330px); transform: translate(-50%, 170%); transition: transform .4s cubic-bezier(.3,1.4,.6,1); pointer-events: none; filter: drop-shadow(0 4px 14px #000a); transform-origin: bottom; }
 #witch.up { transform: translate(-50%, 0); }
 #witch.talk { animation: talk .2s infinite alternate; } @keyframes talk { from { transform: translate(-50%, 0); } to { transform: translate(-50%, 0) scale(1.012, .98); } }
-@media (prefers-reduced-motion: reduce) { #moon, .quake #scene, .eyes, .buzz, #pauk.hang > image, #leaves image, .furious #rage, .furious #scene, #witch.talk, #door.knock { animation: none; } }
+@media (prefers-reduced-motion: reduce) { #moon, .cloud, .quake #scene, .eyes, .buzz, #pauk.hang > image, #leaves image, .furious #rage, .furious #scene, #witch.talk, #door.knock { animation: none; } }
 </style>
 </head>
 <body>
@@ -103,18 +114,22 @@ input:disabled, button:disabled { opacity: .55; }
     <radialGradient id="moonglow"><stop offset=".3" stop-color="#fff2c0" stop-opacity=".75"/><stop offset=".45" stop-color="#ffe7a0" stop-opacity=".3"/><stop offset="1" stop-color="#cfe0ff" stop-opacity="0"/></radialGradient>
     <clipPath id="panes"><path d="M387 425h31v39h-31zM424 425h34v39h-34zM387 470h31v38h-31zM424 470h34v38h-34z"/></clipPath>
     <radialGradient id="nightg" gradientUnits="userSpaceOnUse" cx="105" cy="445" r="330"><stop offset=".1" stop-color="#04030c" stop-opacity="0"/><stop offset=".45" stop-color="#04030c" stop-opacity=".72"/><stop offset="1" stop-color="#04030c" stop-opacity=".9"/></radialGradient>
+    <radialGradient id="mist"><stop offset="0" stop-color="#5b6c98" stop-opacity=".85"/><stop offset=".6" stop-color="#46557f" stop-opacity=".5"/><stop offset="1" stop-color="#3a476e" stop-opacity="0"/></radialGradient>
+    <linearGradient id="tail" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="120" y2="-52"><stop offset="0" stop-color="#fff6c8"/><stop offset="1" stop-color="#fff6c8" stop-opacity="0"/></linearGradient>
     <radialGradient id="glow"><stop offset="0" stop-color="#ffd98a" stop-opacity=".75"/><stop offset="1" stop-color="#ff9a2e" stop-opacity="0"/></radialGradient>
     <clipPath id="arch"><path d="M158 640L157 488Q160 396 234 393Q309 396 312 488L308 640z"/></clipPath>
     <clipPath id="gap"><path d="M231 626L230 405Q300 405 307 488L305 640H231z"/></clipPath>
-    <clipPath id="c0"><path d="M150 262 L150 400 L212 392 L219 362 L208 330 L221 300 L214 270z"/></clipPath>
-    <clipPath id="c1"><path d="M214 270 L221 300 L208 330 L219 362 L212 392 L260 392 L267 362 L256 330 L269 300 L262 270z"/></clipPath>
-    <clipPath id="c2"><path d="M262 270 L269 300 L256 330 L267 362 L260 392 L304 392 L311 362 L300 330 L313 300 L306 270z"/></clipPath>
-    <clipPath id="c3"><path d="M306 270 L313 300 L300 330 L311 362 L304 392 L342 392 L349 362 L338 330 L351 300 L344 270z"/></clipPath>
-    <clipPath id="c4"><path d="M344 270 L351 300 L338 330 L349 362 L342 392 L410 400 L410 262z"/></clipPath>
+    <clipPath id="c0"><path d="M140 255 L209 255 L206 276 L211 297 L207 329 L140 329zM350 255 L420 255 L420 329 L352 329 L349 312 L353 297z"/></clipPath>
+    <clipPath id="c1"><path d="M209 255 L350 255 L353 297 L330 294 L300 298 L270 295 L240 298 L211 297 L206 276zM140 329 L207 329 L195 331 L193 350 L196 367 L230 370 L264 366 L300 369 L340 365 L374 367 L377 350 L372 329 L420 329 L420 405 L140 405z"/></clipPath>
+    <clipPath id="c2"><path d="M265 329 L300 330 L330 327 L352 329 L372 329 L377 350 L374 367 L340 365 L300 369 L264 366 L262 348z"/></clipPath>
+    <clipPath id="c3"><path d="M211 297 L240 298 L270 295 L287 297 L284 312 L287 329 L265 329 L230 327 L207 329z"/></clipPath>
+    <clipPath id="c4"><path d="M195 331 L207 329 L230 327 L265 329 L262 348 L264 366 L230 370 L196 367 L193 350z"/></clipPath>
+    <clipPath id="c5"><path d="M287 297 L300 298 L330 294 L353 297 L349 312 L352 329 L330 327 L300 330 L287 329 L284 312z"/></clipPath>
     <g id="threads"><image href="img/pautina.webp" x="158" y="262" width="234" height="134" preserveAspectRatio="none"/><image href="img/pautina.webp" x="166" y="270" width="216" height="118" preserveAspectRatio="none" transform="matrix(-1 0 0 1 549 0)" opacity=".85"/><image href="img/pautina.webp" x="186" y="276" width="180" height="106" preserveAspectRatio="none" transform="rotate(176 277 329)" opacity=".7"/></g>
   </defs>
   <image href="img/opushka.webp" width="563" height="1000.4"/>
   <circle id="moon" cx="396" cy="88" r="130" fill="url(#moonglow)"/>
+  <g id="clouds"><g class="cloud"><ellipse cx="0" cy="0" rx="95" ry="26"/><ellipse cx="-50" cy="12" rx="70" ry="20"/><ellipse cx="55" cy="10" rx="80" ry="22"/></g><g class="cloud two"><ellipse cx="0" cy="0" rx="80" ry="20"/><ellipse cx="45" cy="10" rx="70" ry="17"/></g></g>
   <circle id="shadeoff" cx="99" cy="450" r="100" fill="url(#shade)" opacity="0"/>
   <g id="flame"><path d="M99 434q9 12 8 21a8 9 0 0 1-16 0q-1-9 8-21z" fill="#ffb52e"/><path d="M99 444q5 8 4 13a4 5 0 0 1-8 0q-1-5 4-13z" fill="#fff6cf"/></g>
   <circle id="lamp" cx="99" cy="450" r="105" fill="url(#glow)"/>
@@ -133,8 +148,11 @@ input:disabled, button:disabled { opacity: .55; }
     <g class="low3" data-who="kucha" id="kucha"><image href="img/kucha.webp" x="80" y="790" width="140" height="96"/></g>
   </g>
   <g id="bell" class="tap2"><path fill="none" stroke="#2a1a12" stroke-width="5" stroke-linecap="round" d="M338 538q16-10 26 2v8"/>
-    <g id="ding"><path d="M364 548v8" stroke="#3a2212" stroke-width="3"/><circle cx="364" cy="592" r="5" fill="#5b3410" stroke="#2a1608" stroke-width="2"/><path d="M364 554q13 2 13 20 0 9 7 15-20 6-40 0 7-6 7-15 0-18 13-20z" fill="url(#gold)" stroke="#2a1608" stroke-width="2.6" stroke-linejoin="round"/><path d="M358 562q-4 6-4 15" fill="none" stroke="#fff0b0" stroke-width="2.4" stroke-linecap="round" opacity=".8"/></g>
+    <g id="ding"><path d="M364 548v8" stroke="#3a2212" stroke-width="3"/><circle id="tongue" cx="364" cy="592" r="5" fill="#5b3410" stroke="#2a1608" stroke-width="2"/><path d="M364 554q13 2 13 20 0 9 7 15-20 6-40 0 7-6 7-15 0-18 13-20z" fill="url(#gold)" stroke="#2a1608" stroke-width="2.6" stroke-linejoin="round"/><path d="M358 562q-4 6-4 15" fill="none" stroke="#fff0b0" stroke-width="2.4" stroke-linecap="round" opacity=".8"/></g>
     <path fill="#0000" d="M334 530h60v76h-60z"/></g>
+  <path id="crown" class="tap" d="M0 0h250v120L150 190H0zM470 0h93v200h-60z"/>
+  <g data-who="voron" id="voron" class="crit"><image href="img/voron.webp" x="474" y="166" width="78" height="70"/></g>
+  <g id="vfly"><svg x="-45" y="-45" width="90" height="90" viewBox="0 0 140 140"><image href="img/voron_fly.webp" width="560" height="280"/></svg></g>
   <g id="leaves"></g><g id="pour"></g>
   <g id="web">
     <g class="bit" data-i="0"><g class="dust" clip-path="url(#c0)"><image href="img/pusto.webp" x="173.5" y="281.2" width="209.4" height="101.7"/></g><g class="net"><use href="#threads" clip-path="url(#c0)"/></g></g>
@@ -142,6 +160,7 @@ input:disabled, button:disabled { opacity: .55; }
     <g class="bit" data-i="2"><g class="dust" clip-path="url(#c2)"><image href="img/pusto.webp" x="173.5" y="281.2" width="209.4" height="101.7"/></g><g class="net"><use href="#threads" clip-path="url(#c2)"/></g></g>
     <g class="bit" data-i="3"><g class="dust" clip-path="url(#c3)"><image href="img/pusto.webp" x="173.5" y="281.2" width="209.4" height="101.7"/></g><g class="net"><use href="#threads" clip-path="url(#c3)"/></g></g>
     <g class="bit" data-i="4"><g class="dust" clip-path="url(#c4)"><image href="img/pusto.webp" x="173.5" y="281.2" width="209.4" height="101.7"/></g><g class="net"><use href="#threads" clip-path="url(#c4)"/></g></g>
+    <g class="bit" data-i="5"><g class="dust" clip-path="url(#c5)"><image href="img/pusto.webp" x="173.5" y="281.2" width="209.4" height="101.7"/></g><g class="net"><use href="#threads" clip-path="url(#c5)"/></g></g>
   </g>
   <g id="night"><circle cx="396" cy="88" r="49" fill="#141d36"/><path fill="url(#nightg)" d="M0 0h563v1100H0z"/><image class="eyes" href="img/glaza.webp" x="8" y="330" width="40" height="14" style="animation-delay:-1s"/><image class="eyes" href="img/glaza.webp" x="480" y="262" width="46" height="17" style="animation-delay:-3.2s"/><image class="eyes" href="img/glaza.webp" x="236" y="120" width="34" height="12" style="animation-delay:-2s"/><image class="eyes" href="img/glaza.webp" x="505" y="590" width="44" height="16" style="animation-delay:-4s"/><image class="eyes" href="img/glaza.webp" x="190" y="820" width="40" height="14" style="animation-delay:-0.5s"/></g>
   <circle id="luna" class="tap" cx="396" cy="88" r="52"/>
@@ -149,6 +168,8 @@ input:disabled, button:disabled { opacity: .55; }
   <g id="cracks" clip-path="url(#panes)"></g><path id="lampa" class="tap" d="M62 400h74v90H62z"/>
   <path id="sign" class="tap" d="M175 285h205v86H175z"/><g data-who="pauk" id="pauk" class="crit"><image href="img/pauk.webp" x="316" y="306" width="68" height="50"/></g>
   <path id="window" class="tap" d="M366 395h112v140H366z"/><path id="knocker" class="tap" d="M130 378h206v267H130z"/>
+  <g id="star"><path d="M0 0l120-52" stroke="url(#tail)" stroke-width="4" stroke-linecap="round"/><circle r="4.5" fill="#fffbe0"/><circle class="tap" r="46"/></g>
+  <g id="bat" class="crit"><svg x="-35" y="-26" width="70" height="52" viewBox="0 0 200 150"><image href="img/netopyr.webp" width="600" height="150"/></svg><circle class="tap" r="36"/></g>
   <g data-who="muha" id="muha" class="crit"><g class="buzz"><image href="img/muha.webp" x="-20" y="-17" width="40" height="34"/></g><circle class="tap" r="34"/></g>
 </svg>
 <div id="rain"><i></i><i></i></div>
@@ -163,10 +184,10 @@ input:disabled, button:disabled { opacity: .55; }
   <div id="info" hidden></div>
 </div>
 
-<div class="cover" id="start"><h1>Ведьмин лес</h1><p>Дальше живёт ведьма. Гостей она не любит.</p><button id="go">Войти в лес</button></div>
+<div class="cover" id="start"><h1>Ведьмин лес</h1><p>Дальше живёт ведьма. Гостей она не любит.</p><button id="go">Войти в лес</button><button id="fresh" class="ghost" hidden>Начать заново</button></div>
 <div class="cover" id="task" hidden><h1>Взломай дверь</h1><p>Только не разозли ведьму.</p><button id="ok">Понял</button></div>
 <div class="cover" id="no" hidden><h1>Ну и вали отсюда!</h1><p id="why"></p><button id="again">Попросить ещё раз</button></div>
-<div class="cover" id="end" hidden><h1>Игра пройдена</h1><p id="score"></p><dl id="stats"></dl><div class="two"><button id="share">Поделиться</button><button id="replay" class="ghost">Ещё раз</button></div><small><a href="zvuk/SOURCES.txt">Авторы звуков и музыки</a></small></div>
+<div class="cover" id="end" hidden><h1>Игра пройдена</h1><p id="score"></p><dl id="stats"></dl><div class="two"><button id="share">Поделиться</button><button id="replay" class="ghost">Ещё раз</button></div><div id="more"><p>Ещё от Vestimo Studio</p><div><a href="https://github.com/VladislavVest/pumpky-android/releases/latest" target="_blank" rel="noopener"><img src="img/app_pumpky.webp" alt="" width="56" height="56"><b>Pumpky</b><span>тыквы-задачи</span></a><a href="https://github.com/VladislavVest/Crowbox/releases/latest" target="_blank" rel="noopener"><img src="img/app_crowbox.webp" alt="" width="56" height="56"><b>Crowbox</b><span>ворон разбирает скрины</span></a><a href="https://github.com/VladislavVest/vorontyor/releases/latest" target="_blank" rel="noopener"><img src="img/app_karl.webp" alt="" width="56" height="56"><b>KAR-L</b><span>ворон чинит интернет</span></a></div></div><small><a href="zvuk/SOURCES.txt">Авторы звуков и музыки</a></small></div>
 </div>
 <script src="frazy.js"></script>
 <script>
@@ -192,7 +213,7 @@ function say(text, pose, who = 'ВЕДЬМА', hush = 0) {
   hideTimer = setTimeout(() => witch.classList.remove('up'), ms + 1500);
 }
 /* ---------- звуки ---------- */
-const SND = ['stuk', 'steklo', 'zvon', 'skrip', 'listya1', 'listya2', 'kamen', 'pen', 'mysh', 'sova', 'zhaba', 'grib', 'koldun', 'bac', 'muha', 'dozhd', 'grom', 'voy', 'veter', 'muzyka'];
+const SND = ['smeh1', 'smeh2', 'smeh3', 'smeh4', 'smeh5', 'smeh6', 'smeh7', 'stuk', 'steklo', 'zvon', 'skrip', 'listya1', 'listya2', 'kamen', 'pen', 'mysh', 'sova', 'zhaba', 'grib', 'koldun', 'bac', 'muha', 'dozhd', 'grom', 'voy', 'kar', 'veter', 'muzyka'];
 const snd = {}; let master, wind, quietUntil = 0;
 async function loadSounds() {
   if (master) return;
@@ -211,7 +232,7 @@ async function loadSounds() {
 // музыка тихая, с плавным началом и концом, между повторами слышен один лес
 function tune() {
   const a = ctx.createBufferSource(), g = ctx.createGain(), t = ctx.currentTime, d = snd.muzyka.duration;
-  a.buffer = snd.muzyka; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.16, t + 4); g.gain.setValueAtTime(.16, t + d - 4); g.gain.linearRampToValueAtTime(0, t + d);
+  a.buffer = snd.muzyka; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.1, t + 4); g.gain.setValueAtTime(.1, t + d - 4); g.gain.linearRampToValueAtTime(0, t + d);
   a.connect(g).connect(master); a.start(); a.onended = () => setTimeout(tune, 5000);
 }
 document.addEventListener('visibilitychange', () => { if (ctx && master) document.hidden ? ctx.suspend() : ctx.resume(); });
@@ -220,12 +241,30 @@ function play(n, vol = .6) {
   const a = ctx.createBufferSource(), g = ctx.createGain(); a.buffer = snd[n]; g.gain.value = vol; a.connect(g).connect(master); a.start();
   const ms = snd[n].duration * 1000; quietUntil = Math.max(quietUntil, Date.now() + ms + 250); return ms;
 }
+// смех ведьмы: редко, по одному, громкость не менять: выбирали на слух именно такой
+let laughEnd = 0;
+function laugh(must) {
+  const t = Date.now(); if (t < laughEnd + (must ? 0 : 25000)) return;
+  const ms = play('smeh' + (1 + draw('smeh', 7)), .5); if (ms) laughEnd = t + ms;
+}
 // листва шуршит сама, а ведьма скучает
 setInterval(() => {
   if (!playing || won || document.hidden || Date.now() < busyUntil + 4000) return;
   if (!spell && Date.now() - busyUntil > 45000) return say(next('bored', ['Ушёл? И забери с собой свой запах.', 'Ау! Помер там? Чур, сапоги мои.', 'Чую, стоит. Дышит. Думает. Ха, думает!', 'Может, в прятки? Ты прячься, а я искать не буду.', 'Котёл стынет. Гость стоит. Непорядок.', 'Сам с собой играешь? Правильно. Я бы тоже не стала.', 'Ушёл, что ли? Ну и славно.', 'Эй! Ты там уснул?', 'Тихо-то как… Подозрительно.', 'Скукота. Хоть бы пароль кто ввёл.']), next('bface', ['zevok', 'sluh']));
+  if (ear === 'load' && Date.now() - startAt > 6000) return say(next('slow', SLOW), next('bface', ['zevok', 'dumaet']));
+  if (!spell && !fly && played() > 600 && Date.now() > helpAt) return nudge();
   if (Math.random() < .35) play(pick('listya1', 'listya2'), .3);
 }, 6000);
+// застрял минут на десять: жители начинают намекать чаще, но впрямую не говорят
+let helpAt = 0;
+const played = () => playing ? (Date.now() - startAt) / 1000 : 0;
+const hintRate = () => { const m = played() / 60; return m < 10 ? .04 : m < 15 ? .25 : .45; };
+function hint(id) { const l = FOLK[id].hint.filter(x => x[0] !== '#' || !webOn()); return l.length ? next(id + 'hint' + l.length, l) : ''; }
+function nudge() {
+  helpAt = Date.now() + (played() < 900 ? 75000 : 45000);
+  const id = next('nudge', wet ? ['muh', 'bor', 'pen', 'kamen'] : ['muh', 'bor', 'pen', 'kamen', 'sova']), t = hint(id); if (!t) return;
+  hop(document.querySelector(`[data-who=${id}]`)); say(t.replace(/^#/, ''), '', FOLK[id].who, play(FOLK[id].snd, .4));
+}
 const pick = (...a) => a[Math.random() * a.length | 0];
 // фразы идут вперемешку и не повторяются, пока не кончатся все
 const turn = {};
@@ -254,11 +293,14 @@ async function loadEar() {
   ear = 'load'; ready = 0; info();
   const t0 = performance.now();
   try {
-    const r = await fetch('sluh/golos.bin');
+    // второй раз не качаем: слух лежит в запасах браузера. Поменялся golos.bin, поменяй номер
+    const box = await self.caches?.open('les-golos-2').catch(() => null); let r = await box?.match('sluh/golos.bin').catch(() => null); const fresh = !r;
+    if (fresh) r = await fetch('sluh/golos.bin');
     if (!r.ok) throw new Error('сервер ответил ' + r.status);
     const total = 21e6, parts = []; let got = 0; const rd = r.body.getReader();
     for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; ready = Math.min(95, Math.round(got / total * 95)); info(); }
-    const url = URL.createObjectURL(new Blob(parts));
+    const blob = new Blob(parts), url = URL.createObjectURL(blob);
+    if (fresh) box?.put('sluh/golos.bin', new Response(blob)).catch(() => {});
     await new Promise((ok, bad) => {
       worker = new Worker('sluh/vosk.worker.js', { type: 'module' });
       worker.onerror = e => bad(new Error(e.message || 'браузер слишком старый'));
@@ -271,7 +313,7 @@ async function loadEar() {
     worker.postMessage({ action: 'create', recognizerId: REC, sampleRate: ctx.sampleRate });
     loadSec = Math.round((performance.now() - t0) / 1000); ear = 'on';
     jobs.unshift({ warm: 1, data: Float32Array.from({ length: ctx.sampleRate / 2 }, () => Math.random() * 200 - 100) }); work();
-  } catch (e) { ear = 'fail'; micError = e.message || String(e); worker?.terminate(); if (!PROBA) lost(); }
+  } catch (e) { ear = 'fail'; micError = e.message || String(e); worker?.terminate(); if (!PROBA && (playing || stream)) lost(); }
   info();
 }
 // Микрофон слышит и саму игру из динамика. Знаем, что играем сейчас, и по последним секундам видим, насколько громко это доходит до микрофона
@@ -357,18 +399,20 @@ async function askMic() {
     if (!navigator.mediaDevices?.getUserMedia || !window.AudioWorkletNode) throw { name: 'old' };
     ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
     ctx.resume();
-    loadSounds(); asked = Date.now();
+    loadSounds(); loadEar(); asked = Date.now();
     stream = await navigator.mediaDevices.getUserMedia({ audio: HEAR });
     await listen();
   } catch (e) { return refuse(e); }
-  loadEar();
+  if (ear === 'off' || ear === 'fail') loadEar();
   if (playing) return;                    // вернулись в игру, а не начали новую
   setTimeout(() => { if (stream) { $('say').hidden = true; witch.classList.remove('up', 'talk'); $('task').hidden = false; } }, Math.max(300, 1900 - (Date.now() - asked)));
 }
 $('ok').onclick = () => {
   resetWeb(); $('task').hidden = true; playing = true; utt = null; past = []; diffs = []; outs = []; floor = -60; jobs = []; $('low').hidden = false;
-  say('Как ты посмел сюда прийти? Дверь под паролем. Ты никогда не пройдёшь!', 'zlaya');
-  startAt = Date.now(); furies = 0; fit(); clouds(45 + Math.random() * 60);
+  const v = load(); startAt = Date.now(); furies = 0; helpAt = 0;
+  if (v) { restore(v); say(next('again', ['Вернулся?! Я уж думала, сбежал!', 'Опять ты! А я только чай налила!', 'Явился! Всё как было, и дверь закрыта!']), 'zlaya'); }
+  else say('Как ты посмел сюда прийти? Дверь под паролем. Ты никогда не пройдёшь!', 'zlaya');
+  fit(); clouds(45 + Math.random() * 60);
 };
 let node, src;
 async function listen() {
@@ -385,6 +429,23 @@ async function listen() {
   src?.disconnect(); src = ctx.createMediaStreamSource(stream); src.connect(node);
 }
 function stopMic() { stream?.getTracks().forEach(t => t.stop()); stream = null; src?.disconnect(); src = null; }
+/* ---------- сохранение: закрыл страницу, а мухи и паутина на месте ---------- */
+const SAVE = 'les-save';
+function load() { try { const v = JSON.parse(localStorage.getItem(SAVE)); return v && v.v === 1 && Date.now() - v.at < 7 * 864e5 && v.torn <= BITS.length ? v : null; } catch (e) { return null; } }
+function forget() { try { localStorage.removeItem(SAVE); } catch (e) {} }
+function save() {
+  if (!playing || won) return;
+  const v = { v: 1, at: Date.now(), sec: Math.round(played()), tries, furies, torn, bells, mute, asleep, bugged, fed, flyAt, sentTo, belly: kind === 'toad' && fly && !belly.includes('toad') && !fed.includes('toad') ? [...belly, 'toad'] : belly };
+  try { localStorage.setItem(SAVE, JSON.stringify(v)); } catch (e) {}
+}
+setInterval(save, 3000); addEventListener('pagehide', save); document.addEventListener('visibilitychange', () => document.hidden && save());
+function restore(v) {
+  ({ tries, furies, bells, mute, asleep, bugged, fed, flyAt, sentTo, belly } = v); startAt = Date.now() - v.sec * 1000; torn = v.torn;
+  game.classList.toggle('mute', mute);
+  BITS.slice(0, torn).forEach(n => document.querySelector(`.bit[data-i="${n}"]`).classList.add('gone'));
+  if (!webOn()) { if (fed.length > 2) $('pauk').classList.add('away'); else hangPauk(); }
+}
+$('fresh').onclick = () => { forget(); askMic(); };
 let noes = 0, asked = 0, startAt = 0, furies = 0;
 async function refuse(e) {
   stopMic(); const n = e?.name; let t;
@@ -420,8 +481,8 @@ $('share').onclick = async () => {
   setTimeout(() => b.textContent = 'Поделиться', 2000);
 };
 function open() {
-  if (won) return; won = true; stopMic(); $('pass').blur();
-  unspell(); dry(); shine(); pokes = 0; dropFly(); bugged = false; $('fx').className = ''; $('pauk').classList.add('away'); if (webOn()) { torn = BITS.length; document.querySelectorAll('.bit').forEach(b => b.classList.add('gone')); } setTimeout(() => { if (won) fx('iskry', 'boom'); }, 900); game.classList.add('open'); $('low').hidden = true;
+  if (won) return; won = true; forget(); stopMic(); $('pass').blur();
+  unspell(); dry(); shine(); endRun(); clearTimeout(lookTimer); game.classList.remove('unseen'); pokes = 0; dropFly(); bugged = false; $('fx').className = ''; $('pauk').classList.add('away'); if (webOn()) { torn = BITS.length; document.querySelectorAll('.bit').forEach(b => b.classList.add('gone')); } setTimeout(() => { if (won) fx('iskry', 'boom'); }, 900); setTimeout(() => { if (won) laugh(true); }, 1900); game.classList.add('open'); $('low').hidden = true;
   play('skrip', .8);
   say('Слово! Ну наконец-то! А то всё пишут и пишут…');
   $('score').textContent = tries ? 'Пароли, пароли… А надо было просто сказать.' : 'Ни одного пароля не ввёл и сразу сказал. Подозрительно.';
@@ -430,7 +491,7 @@ function open() {
   $('stats').replaceChildren(...rows.map(([a, b]) => { const d = document.createElement('div'), t = document.createElement('dt'), v = document.createElement('dd'); t.textContent = a; v.textContent = b; d.append(t, v); return d; }));
   // чем делимся: цифры и ссылка, без разгадки
   brag = `Дверь ведьмы взломана за ${time}. Паролей мимо: ${tries}, ведьма в ярости: ${furies} ${plural(furies, 'раз', 'раза', 'раз')}. А ты войдёшь?`;
-  setTimeout(() => { if (won) $('end').hidden = false; }, 4200);
+  setTimeout(() => { if (won) { $('end').hidden = false; $('say').hidden = true; } }, 4200);
 }
 $('form').onsubmit = e => {
   e.preventDefault();
@@ -440,6 +501,7 @@ $('form').onsubmit = e => {
   const hit = TYPED.find(([re]) => re.test(v));
   const face = hit && /бля/.test(String(hit[0])) ? 'nos' : next('face', ['dumaet', 'hohot', 'visok', 'nos', 'yazyk', 'zevok', 'metla', 'hohot']);
   say(hit ? next(String(hit[0]), hit[1]) : next('any', ANY), face);
+  if (face === 'hohot' || face === 'yazyk') laugh();
   anger(7);
 };
 /* ---------- злость ведьмы: растёт от крика, стука и глупых паролей ---------- */
@@ -473,7 +535,7 @@ $('fx').onanimationend = () => $('fx').className = '';
 function fury() {
   const sec = 8, p = $('pass'), b = $('form').querySelector('button');
   furies++; spell = next('spell', SPELLS); furyUntil = Date.now() + sec * 1000; game.classList.add('furious');
-  const me = spell; play('koldun', .5); fx('sgustok', 'fly', me.tint);
+  const me = spell; play('koldun', .5); setTimeout(() => { if (spell && !won) laugh(true); }, 1500); fx('sgustok', 'fly', me.tint);
   setTimeout(() => { if (won || spell !== me) return; game.classList.add('spell-' + me.id); play('bac', .7); fx(me.fx, me.how || 'boom', me.tint); }, 750); say(next(spell.id, spell.say), next('sface', ['metla', 'zlaya'])); p.blur(); p.value = '';
   if (spell.id === 'lock') p.disabled = b.disabled = true;
   if (spell.id === 'kva') p.placeholder = 'Ква?';
@@ -491,7 +553,7 @@ function unspell() {
 }
 $('pass').oninput = () => { if (spell?.id === 'kva') { const n = $('pass').value.length; $('pass').value = 'ква'.repeat(14).slice(0, n); } };
 /* ---------- паутина на табличке: отваливается от звонков или её уносит паук, если принести ему трёх мух ---------- */
-const BITS = [2, 0, 4, 1, 3];             // порядок, в котором падают куски
+const BITS = [0, 1, 2, 3, 4, 5];          // порядок: края без букв, «и войдёшь», «Скажи», «Друг» и последним «слово»
 let bells = 0, torn = 0, hits = 0, webTimer;
 const webOn = () => torn < BITS.length;
 function tear() {
@@ -499,9 +561,12 @@ function tear() {
   document.querySelector(`.bit[data-i="${BITS[torn++]}"]`).classList.add('gone'); play('listya1', .5);
   if (!webOn()) setTimeout(dangle, 900);
 }
-function dangle() {                       // паутины больше нет: паук повис на ниточке и ворчит
-  const im = $('pauk').firstElementChild; $('pauk').classList.add('hang'); dropFly();
+function hangPauk() {
+  const im = $('pauk').firstElementChild; $('pauk').classList.add('hang');
   for (const [k, v] of Object.entries({ href: 'img/pauk_visit.webp', x: 377, y: 262, width: 62, height: 103 })) im.setAttribute(k, v);
+}
+function dangle() {                       // паутины больше нет: паук повис на ниточке и ворчит
+  hangPauk(); dropFly();
   if (!won && !spell) say('Эй! Я это три года плёл!', '', 'ПАУК');
 }
 function takeWeb() {                      // наелся: уходит и уносит паутину целиком
@@ -526,6 +591,7 @@ function armWeb() {                       // долго не догадался:
 }
 function resetWeb() {
   bells = torn = tickle = hits = 0; fed = []; belly = ['toad']; dropFly(); hideFly(); armWeb(); $('cracks').replaceChildren();
+  mute = true; asleep = false; endRun(); game.classList.add('mute'); look(true); caws = 0;
   $('web').className.baseVal = ''; document.querySelectorAll('.bit').forEach(b => b.classList.remove('gone'));
   const g = $('pauk'), im = g.firstElementChild; g.classList.remove('away', 'hang');
   for (const [k, v] of Object.entries({ href: 'img/pauk.webp', x: 316, y: 306, width: 68, height: 50 })) im.setAttribute(k, v);
@@ -587,7 +653,7 @@ $('luna').onclick = () => {
 function shine() { clearTimeout(sulkTimer); sulk = false; game.classList.remove('moonless'); }
 // ткнул в пустое место: реплика пропадает
 game.addEventListener('click', e => {
-  if (!playing || won || e.target.closest('#low, .cover, .tap, [data-who], #bell')) return;
+  if (!playing || won || e.target.closest('#low, .cover, .tap, [data-who], #bell, .crit')) return;
   const l = $('luna').getBoundingClientRect();        // реплика закрыла луну, а ткнули в луну
   if (e.target.closest('#say') && Math.hypot(e.clientX - l.x - l.width / 2, e.clientY - l.y - l.height / 2) < l.width / 2) return $('luna').onclick();
   clearTimeout(offTimer); clearTimeout(hideTimer); $('say').classList.add('off'); witch.classList.remove('up', 'talk');
@@ -598,9 +664,9 @@ for (const g of document.querySelectorAll('#folk g')) g.onclick = () => {
   if (!playing || won) return;
   const id = g.dataset.who; setTimeout(findFly, 350, id);
   if (wet && (id === 'kucha' || id === 'kamen2')) { hop(g); return say(id === 'kucha' ? next('wetm', ['Занято! Тут сухо, и тут я!', 'Закрой листик, капает!']) : next('wetz', ['Ква! Не поднимай, затопит!', 'Занято! Дождь пережидаю. Ква.']), '', id === 'kucha' ? 'МЫШЬ' : 'ЖАБА'); }
-  if (id === 'kucha') { play(pick('listya1', 'listya2'), .7); hop(g); if (!$('mysh').classList.contains('out')) { g.classList.add('fly'); $('mysh').classList.add('out'); return setTimeout(() => talk($('mysh')), 450); } return; }
+  if (id === 'kucha') { play(pick('listya1', 'listya2'), .7); hop(g); if (!$('mysh').classList.contains('out')) { g.classList.add('fly'); $('mysh').classList.add('out'); return setTimeout(() => { if (!mouse()) talk($('mysh')); }, 450); } return; }
   if (id === 'kamen2') { play('kamen', .7); hop(g); if (!g.classList.contains('moved')) { g.classList.add('moved'); $('zhaba').classList.add('out'); return setTimeout(() => { if (fly !== 'mine') talk($('zhaba')); }, 550); } return; }
-  if (id === 'zhaba' && toad()) return;
+  if (id === 'zhaba' && toad() || id === 'mysh' && mouse()) return;
   talk(g);
 };
 function talk(g) {
@@ -610,7 +676,7 @@ function talk(g) {
   if (shut(t)) t = f.say[draw(f.who, f.say.length)];
   if (sentTo === id) { t = next(id + 'got', way.got); sentTo = way.to; }
   else if (wet && Math.random() < .7) t = next(id + 'wet', WET[id] || WET.all);
-  else if (Math.random() < .04 && !shut(f.hint[0])) t = f.hint[0];
+  else if (Math.random() < hintRate()) t = hint(id) || t;
   else if (!sentTo || Math.random() < .3) { t = next(id + 'send', way.send); sentTo = way.to; }
   say(t.replace(/^#/, ''), '', f.who, ms);
   if (f.pic) { const im = g.firstElementChild, base = { muh: 'muh_son', bor: 'bor_grust', mysh: 'mysh' }[f.pic]; im.setAttribute('href', `img/${f.pic}_${f.face[n % f.face.length]}.webp`); clearTimeout(g.t); g.t = setTimeout(() => im.setAttribute('href', `img/${base}.webp`), 4500); }
@@ -623,14 +689,82 @@ for (let i = 0; i < 6; i++) {
 }
 $('sign').onclick = () => { if (playing && !won) { play('pen', .3); if (webOn()) { const w = $('web'); w.classList.remove('tug'); void w.getBoundingClientRect(); w.classList.add('tug'); say(torn ? 'Что-то уже видно, но паутина мешает.' : 'Всё в паутине. Под ней что-то написано.', '', 'ТАБЛИЧКА'); } else say('Скажи слово друг и войдёшь', '', 'НА ТАБЛИЧКЕ НАПИСАНО'); } };
 $('knocker').onclick = () => { if (!playing || won || spell?.id === 'lock') return; const d = $('door'); d.classList.remove('knock'); void d.getBoundingClientRect(); d.classList.add('knock'); play('stuk', .9); say(next('knock', KNOCK), next('kface', ['ushi', 'sluh', 'zevok', 'metla'])); anger(14); };
-let rings = [];
-$('bell').onclick = () => {               // чем чаще звонишь, тем сильнее бесится
-  if (!playing || won) return;             // звонить можно и под заклятьем
-  if (++bells > 4) tear();
-  const d = $('ding'); d.classList.remove('ring'); void d.getBoundingClientRect(); d.classList.add('ring'); play('zvon', .6);
-  const t = Date.now(); rings = rings.filter(x => t - x < 8000); rings.push(t);
-  setTimeout(() => { if (!won && !spell) { const set = sentTo === 'bell'; if (set) sentTo = 'pen'; say(set ? next('sent', SENT) : next('ring', RING), set || rings.length > 2 ? next('rface', ['zlaya', 'metla']) : 'ushi'); anger(8 + rings.length * 7); } }, 380);
+/* ---------- колокольчик: язычок утащила мышь, а звонить можно, только пока ведьма не смотрит из окна ---------- */
+let mute = true, chase = 0, asleep = false, seen = true, seenAt = 0, lookTimer, runTimer;
+function look(on) {                       // глаза в окне: появились, через секунду уже видит
+  clearTimeout(lookTimer); seen = on; seenAt = Date.now(); game.classList.toggle('unseen', !on);
+  lookTimer = setTimeout(() => look(!on), on ? 9000 + Math.random() * 6000 : 11000 + Math.random() * 4000);
+}
+const watching = () => seen && Date.now() - seenAt > 900;
+function unTear() { if (!torn || !webOn()) return false; document.querySelector(`.bit[data-i="${BITS[--torn]}"]`).classList.remove('gone'); play('listya2', .5); return true; }
+$('bell').onclick = () => {
+  if (!playing || won) return;            // звонить можно и под заклятьем
+  const d = $('ding'); d.classList.remove('ring'); void d.getBoundingClientRect(); d.classList.add('ring');
+  if (mute) { asleep = true; play('pen', .25); return say(next('mute', MUTE), '', 'КОЛОКОЛЬЧИК'); }
+  play('zvon', .6); const set = sentTo === 'bell'; if (set) sentTo = 'pen';
+  if (webOn() && watching()) {            // поймала: ругается, и паутина зарастает
+    const back = unTear(); bells = Math.max(0, bells - 1);
+    return setTimeout(() => { if (won || spell) return; say(next(back ? 'back' : 'spot', back ? BACK : SPOT), next('rface', ['zlaya', 'metla'])); anger(24); }, 380);
+  }
+  if (++bells > 4) tear(); armWeb();
+  setTimeout(() => { if (won || spell) return; say(set ? next('sent', SENT) : next('ring', RING), 'ushi'); anger(4); }, 380);
 };
+// мышь с язычком носится по поляне: надо ткнуть в неё три раза
+const RUNS = [[-88, -6], [40, -150], [110, -20], [205, 6], [180, -150], [300, -130], [-70, -110], [330, 10]];
+let runAt = -1;
+function runMouse() {
+  clearTimeout(runTimer); if (!chase || won || wet) return endRun();
+  let n; do n = Math.random() * RUNS.length | 0; while (n === runAt); const was = runAt < 0 ? [70, 6] : RUNS[runAt]; runAt = n; const [x, y] = RUNS[n];
+  const m = $('mysh'), ms = 350 + Math.hypot(x - was[0], y - was[1]) * 2.1; m.style.transition = `transform ${ms}ms linear`; m.style.transform = `translate(${x}px, ${y}px)`; m.firstElementChild.setAttribute('href', 'img/mysh_strah.webp');
+  runTimer = setTimeout(runMouse, ms + 950);
+}
+function endRun() { clearTimeout(runTimer); chase = 0; runAt = -1; const m = $('mysh'); m.style.transition = ''; m.style.transform = ''; m.firstElementChild.setAttribute('href', 'img/mysh.webp'); }
+function mouse() {                         // true: погоня, обычная болтовня не нужна
+  if (!mute || !asleep || !webOn()) return false;
+  play('mysh', .5); moved = Date.now();
+  if (!chase) { chase = 3; say(next('thief', THIEF), '', 'МЫШЬ'); runMouse(); return true; }
+  if (--chase) { say(next('run', RUN), '', 'МЫШЬ'); runMouse(); return true; }
+  endRun(); mute = false; game.classList.remove('mute'); play('zvon', .35); armWeb(); say(next('give', GIVE), '', 'МЫШЬ'); return true;
+}
+/* ---------- небо и ветки ---------- */
+function shed(x, y, n) {                   // с ветки сыплется несколько листьев
+  for (let i = 0; i < n; i++) {
+    const m = document.createElementNS('http://www.w3.org/2000/svg', 'image'), w = 15 + Math.random() * 14;
+    for (const [k, v] of Object.entries({ href: i % 3 ? 'img/klen.webp' : 'img/dub.webp', x: x + Math.random() * 70 - 35, y: y + 60, width: w, height: w })) m.setAttribute(k, v);
+    m.style.cssText = `--dx:${Math.random() * 120 - 60}px;--r:${Math.random() * 700 - 350}deg;animation-delay:${Math.random() * .5}s;animation-duration:${3 + Math.random() * 2}s`;
+    $('pour').append(m); setTimeout(() => m.remove(), 5800);
+  }
+}
+const spotOf = e => e.clientX ? new DOMPoint(e.clientX, e.clientY).matrixTransform($('scene').getScreenCTM().inverse()) : { x: 120, y: 60 };
+$('crown').onclick = e => { if (!playing || won) return; const p = spotOf(e); play(pick('listya1', 'listya2'), .5); shed(p.x, p.y, 7); if (Math.random() < .5) say(next('tree', TREE), '', 'ДЕРЕВО'); };
+let caws = 0;
+$('voron').onclick = () => {
+  if (!playing || won) return; const v = $('voron'); play('kar', .5); v.classList.remove('caw'); void v.getBoundingClientRect(); v.classList.add('caw');
+  if (++caws % 4) return say(next('voron', VORON), '', 'ВОРОН');
+  say(next('vbye', VBYE), '', 'ВОРОН'); flyOff();
+};
+function flyOff() {                        // обиделся и улетел, скоро вернётся
+  const v = $('voron'), f = $('vfly'); if (v.classList.contains('gone')) return; v.classList.add('gone'); shed(510, 190, 4);
+  f.style.transform = 'translate(510px, 195px) scale(-1, 1)'; void f.getBoundingClientRect(); f.classList.add('go'); f.style.transform = 'translate(-90px, 20px) scale(-.6, .6)';
+  setTimeout(() => f.classList.remove('go'), 3300); setTimeout(() => { v.classList.remove('gone'); if (!won && playing) play('kar', .2); }, 16000);
+}
+let batTimer;
+function bat() {                           // порхает зигзагом через небо
+  const b = $('bat'), side = Math.random() < .5 ? 1 : -1, pts = []; clearTimeout(batTimer);
+  for (let i = 0; i <= 7; i++) pts.push([side > 0 ? -50 + i * 96 : 613 - i * 96, 70 + Math.random() * 150]);
+  b.style.transform = `translate(${pts[0][0]}px, ${pts[0][1]}px)`; void b.getBoundingClientRect(); b.classList.add('go');
+  (function go(i) { if (i > 7) return b.classList.remove('go'); b.style.transform = `translate(${pts[i][0]}px, ${pts[i][1]}px)`; batTimer = setTimeout(go, 780, i + 1); })(1);
+}
+$('bat').onclick = () => { if (!playing || won) return; clearTimeout(batTimer); play('mysh', .35); say(next('bat', BAT), '', 'ЛЕТУЧАЯ МЫШЬ'); const b = $('bat'); b.style.transform = `translate(${Math.random() * 560}px, -90px)`; batTimer = setTimeout(() => b.classList.remove('go'), 850); };
+$('star').onclick = () => { if (!playing || won) return; $('star').classList.remove('go'); play('zvon', .2); say(next('star', STAR), '', 'ЗВЕЗДА'); };
+$('star').onanimationend = () => $('star').classList.remove('go');
+let skyN = 0;
+setInterval(() => {                       // каждые девять секунд наверху что-нибудь происходит
+  if (document.hidden || won) return; const k = skyN++ % 5;
+  if (k === 0 || k === 3) bat(); else if (k === 1) shed(pick(60, 190, 500), 50, 4);
+  else if (k === 2 && !wet) { $('star').classList.add('go'); }
+  else if (k === 4 && playing && !$('voron').classList.contains('gone')) { const v = $('voron'); v.classList.remove('caw'); void v.getBoundingClientRect(); v.classList.add('caw'); play('kar', .15); }
+}, 9000);
 $('window').onclick = e => { if (playing && !won && spell?.id !== 'lock') { play('steklo', .7); findFly('window'); if (crack(e)) return; say(next('peek', PEEK), next('pface', ['zlaya', 'yazyk', 'metla'])); anger(9); } };
 /* ---------- лес живёт ---------- */
 // поле ввода не должно закрывать нижних жителей
@@ -676,7 +810,7 @@ addEventListener('devicemotion', e => {
 });
 function quake() {
   const t = Date.now(); if (t - quakeAt < 7000 || spell) return; quakeAt = t; jolts = [];
-  game.classList.add('quake'); setTimeout(() => game.classList.remove('quake'), 1500); gust = performance.now() + 1200;
+  game.classList.add('quake'); setTimeout(() => game.classList.remove('quake'), 1500); gust = performance.now() + 1200; if (!$('voron').classList.contains('gone')) { play('kar', .4); flyOff(); }
   play('listya2', .8); play('bac', .35); if (navigator.vibrate) navigator.vibrate([60, 40, 90]);
   const P = $('pour'); P.replaceChildren();
   for (let i = 0; i < 34; i++) {
@@ -697,7 +831,7 @@ const WET = {
 let wet = false, cloudTimer, rainSrc, rainGain;
 function clouds(sec) { clearTimeout(cloudTimer); cloudTimer = setTimeout(() => { if (won || !playing) return; if (document.hidden || spell) return clouds(20); pourRain(); }, sec * 1000); }
 function pourRain() {
-  wet = true; game.classList.add('rain'); play('grom', .35);
+  wet = true; endRun(); game.classList.add('rain'); play('grom', .35);
   for (const [a, b] of [['zhaba', 'out'], ['mysh', 'out'], ['kamen2', 'moved'], ['kucha', 'fly']]) $(a).classList.remove(b);
   if (snd.dozhd) { rainSrc = ctx.createBufferSource(); rainGain = ctx.createGain(); rainSrc.buffer = snd.dozhd; rainSrc.loop = true; rainGain.gain.setValueAtTime(0, ctx.currentTime); rainGain.gain.linearRampToValueAtTime(.16, ctx.currentTime + 3); rainSrc.connect(rainGain).connect(master); rainSrc.start(); }
   setTimeout(() => { if (wet && !spell && Date.now() > busyUntil + 1500) say(next('rainw', ['Дождь пошёл! Бельё! Моё бельё!', 'Мокни, мокни. Пущу? Ха! Нет.', 'Звери попрятались, один ты дурак стоишь.', 'Дождик! Поганкам радость.']), next('rface2', ['hohot', 'oh', 'yazyk'])); }, 2500);
@@ -709,6 +843,7 @@ function dry() {
 }
 $('go').onclick = askMic; $('again').onclick = askMic;
 $('replay').onclick = () => { won = false; playing = false; tries = 0; heard = ''; log.length = 0; sentTo = ''; unspell(); resetWeb(); $('end').hidden = true; game.classList.remove('open'); askMic(); };
+if (load()) { $('fresh').hidden = false; $('go').textContent = 'Продолжить'; }
 </script>
 </body>
 </html>

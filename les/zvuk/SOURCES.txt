@@ -8,6 +8,13 @@ CC0 1.0 (общественное достояние):
 - steklo, kamen, skrip, koldun, bac: «100 CC0 SFX #2», rubberduck, https://opengameart.org/content/100-cc0-sfx-2
 - grib: «80 CC0 creature SFX», rubberduck, https://opengameart.org/content/80-cc0-creature-sfx
 - grom: «rain long thunder», WuxiaScrub, https://opengameart.org/content/rain-long-thunder
+- smeh1: «Witch's Laugh», NikoMyth, https://freesound.org/s/348142/
+- smeh2: «witch (laughing)», ZyryTSounds, https://freesound.org/s/237984/
+- smeh3: «Witch Laugh», mvVoiceActing, https://freesound.org/s/223851/
+- smeh4, smeh5: «Witch Cackle», TheVoiceJournals, https://freesound.org/s/831699/
+- smeh6: «Evil Witch Laugh», Huminaatio, https://freesound.org/s/189277/
+- smeh7: «witch cackle», ImATaco, https://freesound.org/s/701358/
+- kar: «Crow Caw», Jofae, https://freesound.org/people/Jofae/sounds/361470/
 
 Общественное достояние:
 - dozhd: «Rain», Devils Postpile, National Park Service, https://www.nps.gov/subjects/sound/sounds-rain.htm
