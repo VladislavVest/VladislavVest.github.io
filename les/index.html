@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0b0a14">
-<title>Ведьмин лес</title>
+<title>Witchwood: Ведьмин лес</title>
 <meta name="description" content="Взломай дверь, но не разозли ведьму.">
-<meta property="og:title" content="Ведьмин лес: ты никогда не пройдёшь!">
-<meta property="og:description" content="Взломай дверь, но не разозли ведьму.">
+<meta property="og:title" content="Witchwood: ты никогда не пройдёшь!">
+<meta property="og:description" content="Ведьмин лес. Взломай дверь, но не разозли ведьму.">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vladislavvest.github.io/les/">
-<meta property="og:image" content="https://vladislavvest.github.io/les/img/kartochka.jpg">
+<meta property="og:image" content="https://vladislavvest.github.io/les/img/kartochka2.jpg">
 <style>
 @font-face { font-family: U; src: url(font/unbounded-cyrillic-700-normal.woff2); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; font-display: swap; }
 @font-face { font-family: U; src: url(font/unbounded-latin-700-normal.woff2); unicode-range: U+0000-00FF, U+2000-206F; font-display: swap; }
@@ -48,7 +48,7 @@ button:active { transform: scale(.97); }
 input:disabled, button:disabled { opacity: .55; }
 #info { margin-top: 8px; font-size: 12px; white-space: pre-line; color: #d8c3a5; }
 .cover { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; text-align: center; gap: 16px; padding: 24px 24px max(48px, env(safe-area-inset-bottom)); background: linear-gradient(#0b0a1400 20%, #0b0a14f2 72%); }
-.cover h1 { margin: 0; font: 700 34px/1.15 U, sans-serif; color: #ffb347; text-shadow: 0 0 26px #e07b1a99; }
+.imya { font-size: min(46px, 11.5vw) !important; } .imya small { display: block; margin-top: 6px; font-size: 18px; color: #ffe6bd; text-shadow: none; } .cover h1 { margin: 0; font: 700 34px/1.15 U, sans-serif; color: #ffb347; text-shadow: 0 0 26px #e07b1a99; }
 .cover p { margin: 0; font-size: 18px; max-width: 360px; }
 #no:has(#how:not([hidden])) { background: linear-gradient(#0b0a1499, #0b0a14e6 40%); }
 #how { margin: 0; padding: 14px 16px 14px 38px; text-align: left; font-size: 17px; line-height: 1.35; max-width: 340px; background: #2a1a33e6; border-radius: 16px; }
@@ -85,8 +85,8 @@ input:disabled, button:disabled { opacity: .55; }
 @keyframes rain { to { transform: translateY(260px); } } @keyframes rain2 { to { transform: translateY(164px); } }
 .rain #folk #sova:not(.down):not(.away) { transform: translate(-105px, 30px) rotate(-14deg); pointer-events: none; }
 #stats { margin: 0; display: grid; gap: 8px; width: 100%; max-width: 340px; } #stats div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 16px; border-radius: 14px; background: #2a1a30e0; } #stats dt { text-align: left; font-size: 16px; } #stats dd { margin: 0; font: 700 20px U, sans-serif; color: #ffb347; }
-#end { background: linear-gradient(#0b0a1466, #0b0a14e0 30%, #0b0a14f5); } #end h1 { font-size: min(30px, 7.6vw); } #end { gap: 12px; padding-bottom: max(18px, env(safe-area-inset-bottom)); } #end small a { color: #d8c3a5; } #more { width: 100%; max-width: 380px; } #more p { margin: 6px 0 8px; font: 700 14px U, sans-serif; color: #ffc98a; } #more div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-#more a { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 4px; border-radius: 14px; background: #2a1a30e0; color: #ffe6bd; text-decoration: none; } #more img { border-radius: 13px; } #more b { font: 700 13px U, sans-serif; margin-top: 4px; } #more span { font-size: 12px; line-height: 1.2; color: #d8c3a5; }
+#end { background: linear-gradient(#0b0a1466, #0b0a14e0 30%, #0b0a14f5); } #end h1 { font-size: min(30px, 7.6vw); } #end { gap: 9px; padding-bottom: max(18px, env(safe-area-inset-bottom)); } #end small a { color: #d8c3a5; } #nrav { width: 100%; max-width: 380px; } #nrav p { margin: 0 0 6px; font: 700 14px U, sans-serif; color: #ffc98a; } #nrav div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } #nrav a { display: grid; place-items: center; min-height: 44px; padding: 4px 8px; border: 2px solid #e07b1a; border-radius: 14px; background: #2a1a30e0; color: #ffe6bd; font-size: 14px; text-decoration: none; } #more { width: 100%; max-width: 380px; } #more p { margin: 0 0 6px; font: 700 14px U, sans-serif; color: #ffc98a; } #more div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+#more a { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 7px 4px; border-radius: 14px; background: #2a1a30e0; color: #ffe6bd; text-decoration: none; } #more img { border-radius: 10px; width: 42px; height: 42px; } #more b { font: 700 13px U, sans-serif; margin-top: 4px; } #more span { font-size: 12px; line-height: 1.2; color: #d8c3a5; }
 #end #stats { grid-template-columns: repeat(3, 1fr); max-width: 380px; } #end #stats div { flex-direction: column-reverse; align-items: center; justify-content: flex-end; gap: 2px; padding: 8px 4px; } #end #stats dt { text-align: center; font-size: 13px; line-height: 1.2; }
 #vse { font-size: 16px; line-height: 1.35; } #vse b { display: block; color: #ffb347; } #dare { margin-top: 4px !important; font: 700 19px/1.2 U, sans-serif; color: #ffe6bd; } #share { width: 100%; max-width: 340px; height: 64px; font-size: 19px; background: linear-gradient(#ffb347, #e07b1a); box-shadow: 0 0 26px #e07b1a88; } #replay { height: 44px; font-size: 13px; } .ghost { background: #3a2432; color: #ffe6bd; }
 #door { transform-origin: 158px 0; }
@@ -98,6 +98,11 @@ input:disabled, button:disabled { opacity: .55; }
 #fx.fly { animation: fly .75s ease-in; } @keyframes fly { 0% { opacity: 0; transform: translate(70px, 190px) scale(.2) rotate(-60deg); } 25% { opacity: 1; } 100% { opacity: .9; transform: translate(-10px, -10px) scale(.75) rotate(-35deg); } }
 #fx.boom { animation: boom 1.1s ease-out; } @keyframes boom { 0% { opacity: .2; transform: scale(.35); } 30% { opacity: 1; transform: scale(1.1); } 100% { opacity: 0; transform: scale(1.5); } }
 #fx.spin { animation: spin 1.3s ease-in-out; } @keyframes spin { 0% { opacity: 0; transform: scale(.3); } 30% { opacity: 1; } 100% { opacity: 0; transform: scale(1.7) rotate(-400deg); } }
+/* мухомор: всё плывёт, цвета медленно текут */
+#volny { display: none; } .plyvi #volny { display: block; } .plyvi #door { visibility: hidden; }
+#duga { position: absolute; inset: 0 0 60px; overflow: hidden; pointer-events: none; display: none; } .duga #duga { display: block; } .wide #duga { right: auto; width: var(--sw); bottom: 0; }
+#duga i { position: absolute; inset: 0 -100%; opacity: calc(var(--trip, 0) * .5); mix-blend-mode: overlay; background: linear-gradient(100deg, #ff2626, #ffd926, #30ff26, #26fff2, #2640ff, #ff26e5, #ff2626 50%, #ffd926, #30ff26, #26fff2, #2640ff, #ff26e5, #ff2626); animation: duga 14s linear infinite; }
+#duga i + i { mix-blend-mode: normal; opacity: calc(var(--trip, 0) * .1); animation-direction: reverse; animation-duration: 19s; } @keyframes duga { from { transform: translateX(-16.66%); } to { transform: translateX(33.33%); } }
 #fx.green { filter: hue-rotate(75deg); }
 #bell { cursor: pointer; } #ding { transform-origin: 364px 548px; } #ding.ring { animation: ring 1.1s ease-out; } @keyframes ring { 15% { transform: rotate(24deg); } 35% { transform: rotate(-20deg); } 55% { transform: rotate(13deg); } 75% { transform: rotate(-7deg); } 90% { transform: rotate(3deg); } }
 .open #door { transform: scaleX(.48); opacity: 0; transition: transform 1.2s cubic-bezier(.5,0,.3,1), opacity .35s 1.1s; }
@@ -108,7 +113,7 @@ input:disabled, button:disabled { opacity: .55; }
 #witch { position: absolute; z-index: 1; left: 50%; bottom: 112px; height: min(37%, 330px); transform: translate(-50%, 170%); transition: transform .4s cubic-bezier(.3,1.4,.6,1); pointer-events: none; filter: drop-shadow(0 4px 14px #000a); transform-origin: bottom; }
 #witch.up { transform: translate(-50%, 0); }
 #witch.talk { animation: talk .2s infinite alternate; } @keyframes talk { from { transform: translate(-50%, 0); } to { transform: translate(-50%, 0) scale(1.012, .98); } }
-@media (prefers-reduced-motion: reduce) { #moon, .cloud, .quake #scene, .eyes, .buzz, #pauk.hang > image, #leaves image, .furious #rage, .furious #scene, #witch.talk, #door.knock { animation: none; } }
+@media (prefers-reduced-motion: reduce) { #duga i, #moon, .cloud, .quake #scene, .eyes, .buzz, #pauk.hang > image, #leaves image, .furious #rage, .furious #scene, #witch.talk, #door.knock { animation: none; } }
 /* экран шире обычного: складной, планшет, компьютер, телефон боком. Размеры считает layout() */
 .cover > * { flex-shrink: 0; } .cover { justify-content: flex-start; overflow-y: auto; } .cover > :first-child { margin-top: auto; }
 .side::before { content: ''; position: fixed; inset: -40px; background: url(img/opushka.webp) center 40%/cover; filter: blur(22px) brightness(.34); } .side #scene { box-shadow: 0 0 44px #000c; }
@@ -145,6 +150,7 @@ input:disabled, button:disabled { opacity: .55; }
     <g id="threads"><image href="img/pautina.webp" x="158" y="262" width="234" height="134" preserveAspectRatio="none"/><image href="img/pautina.webp" x="166" y="270" width="216" height="118" preserveAspectRatio="none" transform="matrix(-1 0 0 1 549 0)" opacity=".85"/><image href="img/pautina.webp" x="186" y="276" width="180" height="106" preserveAspectRatio="none" transform="rotate(176 277 329)" opacity=".7"/></g>
   </defs>
   <image href="img/opushka.webp" width="563" height="1000.4"/>
+  <g id="volny"></g>
   <circle id="moon" cx="396" cy="88" r="130" fill="url(#moonglow)"/>
   <g id="clouds"><g class="cloud"><ellipse cx="0" cy="0" rx="95" ry="26"/><ellipse cx="-50" cy="12" rx="70" ry="20"/><ellipse cx="55" cy="10" rx="80" ry="22"/></g><g class="cloud two"><ellipse cx="0" cy="0" rx="80" ry="20"/><ellipse cx="45" cy="10" rx="70" ry="17"/></g></g>
   <circle id="shadeoff" cx="99" cy="450" r="100" fill="url(#shade)" opacity="0"/>
@@ -188,12 +194,13 @@ input:disabled, button:disabled { opacity: .55; }
   <circle id="luna" class="tap" cx="396" cy="88" r="52"/>
   <image class="eyes" id="eyes" href="img/glaza.webp" x="391" y="440" width="62" height="22"/>
   <g id="cracks" clip-path="url(#panes)"></g><path id="lampa" class="tap" d="M62 400h74v90H62z"/>
-  <path id="sign" class="tap" d="M175 285h205v86H175z"/><g data-who="pauk" id="pauk" class="crit"><image href="img/pauk.webp" x="316" y="306" width="68" height="50"/><g id="beg"><svg x="300.1" y="298.3" width="96.2" height="62.9" viewBox="0 0 260 170"><image href="img/pauk_beg.webp" width="1040" height="170"/></svg></g><circle class="tap" cx="350" cy="331" r="38"/></g>
+  <path id="sign" class="tap" d="M175 285h205v86H175z"/><g id="pauko"><g data-who="pauk" id="pauk" class="crit"><image href="img/pauk.webp" x="316" y="306" width="68" height="50"/><g id="beg"><svg x="300.1" y="298.3" width="96.2" height="62.9" viewBox="0 0 260 170"><image href="img/pauk_beg.webp" width="1040" height="170"/></svg></g><circle class="tap" cx="350" cy="331" r="38"/></g></g>
   <path id="window" class="tap" d="M366 395h112v140H366z"/><path id="knocker" class="tap" d="M130 378h206v267H130z"/>
   <g id="star"><path d="M0 0l120-52" stroke="url(#tail)" stroke-width="4" stroke-linecap="round"/><circle r="4.5" fill="#fffbe0"/><circle class="tap" r="46"/></g>
   <g id="bat" class="crit"><svg x="-35" y="-26" width="70" height="52" viewBox="0 0 200 150"><image href="img/netopyr.webp" width="600" height="150"/></svg><circle class="tap" r="36"/></g>
   <g data-who="muha" id="muha" class="crit"><g class="buzz"><image href="img/muha.webp" x="-20" y="-17" width="40" height="34"/></g><circle class="tap" r="34"/></g>
 </svg>
+<div id="duga"><i></i><i></i></div>
 <div id="rain"><i></i><i></i></div>
 <div id="hex"><img src="img/glaza.webp" alt=""></div>
 <img id="fx" alt="">
@@ -206,10 +213,10 @@ input:disabled, button:disabled { opacity: .55; }
   <div id="info" hidden></div>
 </div>
 
-<div class="cover" id="start"><h1>Ведьмин лес</h1><p>Дальше живёт ведьма. Гостей она не любит.</p><button id="go">Войти в лес</button><button id="fresh" class="ghost" hidden>Начать заново</button></div>
+<div class="cover" id="start"><h1 class="imya">Witchwood<small>Ведьмин лес</small></h1><p>Дальше живёт ведьма. Гостей она не любит.</p><button id="go">Войти в лес</button><button id="fresh" class="ghost" hidden>Начать заново</button></div>
 <div class="cover" id="task" hidden><h1>Взломай дверь</h1><p>Только не разозли ведьму.</p><button id="ok">Понял</button></div>
 <div class="cover" id="no" hidden><h1>Ну и вали отсюда!</h1><p id="why"></p><ol id="how" hidden></ol><small id="else" hidden></small><button id="again">Попросить ещё раз</button></div>
-<div class="cover" id="end" hidden><h1>Игра пройдена</h1><p id="score"></p><dl id="stats"></dl><p id="vse" hidden></p><p id="dare">А друг твой войдёт?</p><button id="share">Отправить другу</button><button id="replay" class="ghost">Сыграть ещё раз</button><div id="more"><p>Ещё от Vestimo Studio</p><div><a href="https://github.com/VladislavVest/pumpky-android/releases/latest" target="_blank" rel="noopener"><img src="img/app_pumpky.webp" alt="" width="56" height="56"><b>Pumpky</b><span>тыквы-задачи</span></a><a href="https://github.com/VladislavVest/Crowbox/releases/latest" target="_blank" rel="noopener"><img src="img/app_crowbox.webp" alt="" width="56" height="56"><b>Crowbox</b><span>ворон разбирает скрины</span></a><a href="https://github.com/VladislavVest/vorontyor/releases/latest" target="_blank" rel="noopener"><img src="img/app_karl.webp" alt="" width="56" height="56"><b>KAR-L</b><span>ворон чинит интернет</span></a></div></div><small><a href="zvuk/SOURCES.txt">Авторы звуков и музыки</a><br>Считаем заходы и нажатия, без имён. Голос остаётся в телефоне.</small></div>
+<div class="cover" id="end" hidden><h1>Игра пройдена</h1><p id="score"></p><dl id="stats"></dl><p id="vse" hidden></p><p id="dare">А друг твой войдёт?</p><button id="share">Отправить другу</button><button id="replay" class="ghost">Сыграть ещё раз</button><div id="nrav"><p>Понравилась игра?</p><div><a href="https://t.me/vestimo_studio/13" target="_blank" rel="noopener" data-n="чат для отзывов">Оставить отзыв</a><a href="https://boosty.to/vestimo/donate" target="_blank" rel="noopener" data-n="Бусти">Спасибо на Бусти</a></div></div><div id="more"><p>Ещё от Vestimo Studio</p><div><a href="https://github.com/VladislavVest/pumpky-android/releases/latest" target="_blank" rel="noopener"><img src="img/app_pumpky.webp" alt="" width="56" height="56"><b>Pumpky</b><span>тыквы-задачи</span></a><a href="https://github.com/VladislavVest/Crowbox/releases/latest" target="_blank" rel="noopener"><img src="img/app_crowbox.webp" alt="" width="56" height="56"><b>Crowbox</b><span>разбирает скрины</span></a><a href="https://github.com/VladislavVest/vorontyor/releases/latest" target="_blank" rel="noopener"><img src="img/app_karl.webp" alt="" width="56" height="56"><b>KAR-L</b><span>чинит интернет</span></a></div></div><small><a href="zvuk/SOURCES.txt">Авторы звуков и музыки</a><br>Считаем заходы и нажатия, без имён. Голос остаётся в телефоне.</small></div>
 </div>
 <script src="frazy.js"></script>
 <script>
@@ -420,8 +427,9 @@ function answer(m) {                       // на каждую фразу дв�
   const j = job, t = clean(j.text); job = null;
   if (!j.warm && playing && !won) {
     if (PROBA) log.push(`${j.again ? '2-й раз' : '1-й раз'}: «${t || '…'}», ${j.db} дБ, ${j.voiced.toFixed(1)} с, думала ${((performance.now() - j.t0) / 1000).toFixed(1)} с`);
-    if (right(t, j.again ? 12 : 7)) { heard = t; info(); open(); }
-    else if (!j.again && j.voiced < 2.5) {
+    const ok = right(t, j.again ? 12 : 7);      // пока табличка закрыта, верный ответ для ведьмы такой же шум, как любой другой
+    if (ok && !webOn()) { heard = t; info(); open(); }
+    else if (!ok && !j.again && j.voiced < 2.5) {
       const two = new Float32Array(j.data.length * 2); two.set(j.data); two.set(j.data, j.data.length);
       jobs.unshift({ ...j, data: two, again: 1, first: t });
     } else { heard = t || j.first || ''; grumble(heard, j); }
@@ -567,16 +575,17 @@ async function resumeMic() {
 /* ---------- игра ---------- */
 function plural(n, a, b, c) { const d = n % 10, h = n % 100; return d === 1 && h !== 11 ? a : d >= 2 && d <= 4 && (h < 12 || h > 14) ? b : c; }
 let brag = '';
+for (const a of document.querySelectorAll('#nrav a')) a.addEventListener('click', () => count('Открыли ' + a.dataset.n));
 for (const a of document.querySelectorAll('#more a')) a.addEventListener('click', () => count('Открыли ' + a.querySelector('b').textContent));
 $('share').onclick = async () => {
   const url = location.origin + location.pathname + '?ot=drug', b = $('share'); count('Нажали «Поделиться»');
-  try { if (navigator.share) return await navigator.share({ title: 'Ведьмин лес', text: brag, url }); } catch (e) { if (e.name === 'AbortError') return; }
+  try { if (navigator.share) return await navigator.share({ title: 'Witchwood', text: brag, url }); } catch (e) { if (e.name === 'AbortError') return; }
   try { await navigator.clipboard.writeText(brag + ' ' + url); b.textContent = 'Скопировано'; } catch (e) { b.textContent = 'Не вышло'; }
   setTimeout(() => b.textContent = 'Отправить другу', 2000);
 };
 function open() {
   if (won) return; won = true; forget(); stopMic(); $('pass').blur();
-  unspell(); dry(); shine(); endRun(); clearTimeout(lookTimer); game.classList.remove('unseen'); pokes = 0; dropFly(); bugged = false; $('fx').className = ''; $('pauk').classList.add('away'); if (webOn()) { torn = BITS.length; document.querySelectorAll('.bit').forEach(b => b.classList.add('gone')); } setTimeout(() => { if (won) fx('iskry', 'boom'); }, 900); setTimeout(() => { if (won) laugh(true); }, 1900); game.classList.add('open'); $('low').hidden = true;
+  sober(); unspell(); dry(); shine(); endRun(); clearTimeout(lookTimer); game.classList.remove('unseen'); pokes = 0; dropFly(); bugged = false; $('fx').className = ''; $('pauk').classList.add('away'); if (webOn()) { torn = BITS.length; document.querySelectorAll('.bit').forEach(b => b.classList.add('gone')); } setTimeout(() => { if (won) fx('iskry', 'boom'); }, 900); setTimeout(() => { if (won) laugh(true); }, 1900); game.classList.add('open'); $('low').hidden = true;
   play('skrip', .8);
   say(unhide('zhaI+mJV/AcWIaGJik6Fnk5XFcGya8ZVqL9tqR9yIsBv1Shfc6scxUbuoplEUyQP36aZIIKLo/UO3vjIyZLGrY5PuFFN+9Qkjg5DOBjxFPs='));
   $('score').textContent = unhide(tries ? 'ziiI8WNr/AsWJFARdvOEor43eZHSBaw+xtcy+QyDdH2eh0Ux4lt4hdgf8Pgr+CQG3ploYR2KnPUI3vHIyJP6rY92SDsim7xC1m8Ra0ufug==' : 'ziqI+ZI7kmVyTz155APnzdCneK7SC60FxtEAwnsshD0Dh03Bgjkc57eu8PLao0yd36aZMXLrzJJnjFDIy5P+Xe4nL1FC+9fbJg9fOSTDII0QF1+AwisEFNR/pWlRMmj9Q0eGDw==');
@@ -620,7 +629,7 @@ function noise(sec) {
   if (PROBA && Date.now() - infoAt > 250) { infoAt = Date.now(); info(); }
   const o = over(); run = o ? Math.min(6, run + 1) : Math.max(0, run - 1);   // одиночный щелчок не считается
   if (o && run >= 3) { calm = 0; anger(Math.min(55, 24 + o * 2) * sec); }
-  else if ((calm += sec) > 4) anger(-1.5 * sec);      // остывает медленно: неверные пароли копятся
+  else if ((calm += sec) > 4) anger(-.75 * sec);      // остывает медленно: полная шкала около двух минут тишины
 }
 // довёл до края: ведьма кидает заклятье, одно и то же два раза подряд не выпадает
 const SPELLS = [
@@ -636,7 +645,7 @@ for (const n of ['sgustok', 'molniya', 'vzryv', 'vihr', 'iskry', 'vspyshka', 'pa
 $('fx').onanimationend = () => $('fx').className = '';
 function fury() {
   const sec = 8, p = $('pass'), b = $('form').querySelector('button');
-  furies++; spell = next('spell', SPELLS); furyUntil = Date.now() + sec * 1000; game.classList.add('furious');
+  sober(); furies++; spell = next('spell', SPELLS); furyUntil = Date.now() + sec * 1000; game.classList.add('furious');
   const me = spell; play('koldun', .5); setTimeout(() => { if (spell && !won) laugh(true); }, 1500); fx('sgustok', 'fly', me.tint);
   setTimeout(() => { if (won || spell !== me) return; game.classList.add('spell-' + me.id); play('bac', .7); fx(me.fx, me.how || 'boom', me.tint); }, 750); say(next(spell.id, spell.say), next('sface', ['metla', 'zlaya'])); p.blur(); p.value = '';
   if (spell.id === 'lock') p.disabled = b.disabled = true;
@@ -792,6 +801,52 @@ game.addEventListener('click', e => {
   if (e.target.closest('#say') && Math.hypot(e.clientX - l.x - l.width / 2, e.clientY - l.y - l.height / 2) < l.width / 2) return $('luna').onclick();
   clearTimeout(offTimer); clearTimeout(hideTimer); $('say').classList.add('off'); witch.classList.remove('up', 'talk');
 });
+/* ---------- мухомор: потрогал три раза подряд, и лес поплыл. Ещё раз по мухомору: отпустило раньше ---------- */
+const TRIP = 25, CUTS = [0, 88, 175, 262, 396, 480, 560, 640, 720, 800, 880, 1002], STILL = matchMedia('(prefers-reduced-motion: reduce)');
+// кто за какую точку леса держится: плывёт вместе с ней, поэтому нажимать можно там, где видно
+const HELD = [['#moon, #luna, #night > circle', 396, 88], ['#shadeoff, #flame, #lamp, #lampa', 99, 450], ['#folk > image, #suk, #sova', 108, 300], ['[data-who=pen]', 116, 768, 1], ['[data-who=bor]', 381, 706, 1],
+  ['[data-who=muh]', 458, 768, 1], ['#zhaba, #leapz', 269, 772, 1], ['#kamen2', 272, 774], ['[data-who=kamen]', 452, 876, 0, 1], ['#mysh', 151, 856, 1, 1], ['#kucha', 150, 886, 0, 1], ['#bell, #blesk', 364, 545], ['#voron', 513, 232], ['#eyes, #cracks, #window', 422, 465], ['#knocker', 233, 510], ['#pauko, #sign', 350, 331]]
+  .flatMap(([q, ...a]) => [...document.querySelectorAll(q)].map(el => [el, ...a]));
+let tripAt = 0, tripEnd = 0, licks = [], lastWave = 0, slow = 0, strips = null;
+const smooth = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+function shroom(g) {
+  const now = Date.now(); if (g.dataset.who !== 'muh') { licks = []; return false; }
+  if (tripAt) { if (now - tripAt < 4000 || tripEnd - now < 2000) return false; tripEnd = now + 2000; hop(g); say(next('plyv0', ['Ладно, отпускаю. Подыши.', 'Хватит с тебя. Стой ровно.', 'Всё-всё, выключаю. Слабенький ты.']), '', 'МУХОМОР', play('grib', .5)); return true; }
+  licks = licks.filter(t => now - t < 9000); licks.push(now);
+  if (licks.length < 3 || spell) return false;
+  licks = []; tripAt = now; tripEnd = now + TRIP * 1000; slow = 0; hop(g); game.classList.add('duga');
+  if (!STILL.matches) { slice(); game.classList.add('plyvi'); } requestAnimationFrame(swim);
+  say(next('plyv1', ['Три раза потрогал? Ну держись. Поплыли!', 'Надышался моих спор? Сейчас лес потечёт.', 'Ой, зря ты меня трогал. Гляди, избушка машет!', 'Я же ядовитый. Ты что, сказок не читал?']), '', 'МУХОМОР', play('grib', .6)); return true;
+}
+const PLYV = ['А чего ты такой волнистый?', 'Тебя трое. Кому отвечать?', 'Опять мухомора трогал? По глазам вижу.', 'Не качай лес, меня укачивает!', 'Держись за что-нибудь. Только не за меня.', 'Это ты плывёшь. Мы-то стоим.'];
+// фон режем на полосы: каждая чуть сдвинута и скошена, края соседних сходятся, и выходит волна
+function slice() {
+  if (strips) return; const N = 'http://www.w3.org/2000/svg', make = (n, a, to) => { const e = document.createElementNS(N, n); for (const k in a) e.setAttribute(k, a[k]); return to.appendChild(e); };
+  strips = CUTS.slice(1).map((y1, i) => { const y0 = CUTS[i], c = make('clipPath', { id: 'vol' + i }, $('volny')); make('rect', { x: 0, y: y0, width: 563, height: y1 - y0 + 1.5 }, c); const g = make('g', {}, $('volny')); make('image', { href: 'img/opushka.webp', width: 563, height: 1000.4, 'clip-path': `url(#vol${i})` }, g); return g; });
+}
+function swim(ts) {
+  if (!tripAt) return;
+  const now = Date.now(), k = smooth((now - tripAt) / 2500) * smooth((tripEnd - now) / 2000);
+  if (now >= tripEnd) { sober(); if (playing && !won && now > busyUntil + 1500) say(next('plyv2', ['Отпустило? А жаль, ты смешно шатался.', 'Всё, приплыли. Приходи ещё.', 'Лес снова ровный. Скукота.']), '', 'МУХОМОР'); return; }
+  requestAnimationFrame(swim); if (ts - lastWave < 28) return;
+  const dt = ts - lastWave; lastWave = ts; game.style.setProperty('--trip', k.toFixed(3));
+  if (!game.classList.contains('plyvi')) return;
+  slow = dt > 75 && dt < 1000 ? slow + 1 : Math.max(0, slow - 1); if (slow > 15) return flat();      // слабый телефон: остаются только цвета
+  const t = (now - tripAt) / 1000, s = 1 + .08 * k, wx = y => k * (15 * Math.sin(t * 1.1 + y * .011) + 7 * Math.sin(t * 1.9 + y * .004)), wy = y => k * 11 * Math.sin(t * .9 + y * .008) * smooth(y / 90) * smooth((1000 - y) / 90);
+  let sign;
+  strips.forEach((g, i) => {
+    const y0 = CUTS[i], h = CUTS[i + 1] - y0, c = (wx(y0 + h) - wx(y0)) / h, d = 1 + (wy(y0 + h) - wy(y0)) / h;
+    const m = `matrix(${s} 0 ${c} ${d} ${281.5 * (1 - s) + wx(y0) - c * y0} ${y0 + wy(y0) - d * y0})`; g.setAttribute('transform', m); if (y0 === 262) sign = m;
+  });
+  $('web').setAttribute('transform', sign);      // паутина держится точно за табличку
+  const up = parseFloat($('scene').style.getPropertyValue('--up')) || 0;
+  for (const [el, x, y, sway, low] of HELD) {
+    const Y = y + (low ? up : 0); el.style.translate = `${(x - 281.5) * (s - 1) + wx(Y)}px ${wy(Y) + (low ? up : 0)}px`;
+    if (sway) el.style.rotate = k * 7 * Math.sin(t * 1.6 + x * .02) + 'deg';
+  }
+}
+function flat() { game.classList.remove('plyvi'); $('web').removeAttribute('transform'); for (const [el] of HELD) el.style.translate = el.style.rotate = ''; }
+function sober() { licks = []; if (!tripAt) return; tripAt = 0; flat(); game.classList.remove('duga'); game.style.removeProperty('--trip'); }
 /* ---------- жители ---------- */
 function hop(g) { g.classList.add('still'); g.classList.remove('hop'); void g.getBoundingClientRect(); g.classList.remove('still'); g.classList.add('hop'); }
 for (const g of document.querySelectorAll('#folk g[data-who]')) g.onclick = () => {
@@ -833,6 +888,7 @@ const pourLeaves = () => { for (let i = 0; i < 3; i++) shed(70 + Math.random() *
 $('suk').onclick = () => { if (!playing || won) return; play('pen', .3); findFly('sova'); if ($('sova').classList.contains('away')) say(next('suk', SUK), '', 'ВЕТКА'); };
 function talk(g) {
   if (won) return;
+  if (shroom(g)) return;
   if (g.dataset.who === 'sova' && !wet && sentTo !== 'sova') {
     const now = Date.now(); pokeAt = pokeAt.filter(t => now - t < 15000); pokeAt.push(now);
     if (pokeAt.length > 4) { say(next('bye', BYE), '', 'СОВА', play('sova', .5)); return owlAway(); }
@@ -842,6 +898,7 @@ function talk(g) {
   if (shut(t)) t = f.say[draw(f.who, f.say.length)];
   if (sentTo === id) { t = next(id + 'got', way.got); sentTo = way.to; }
   else if (id === 'sova' && !wet && (owl = owlTalk())) t = owl;
+  else if (tripAt && id !== 'muh' && Math.random() < .6) t = next('plyv', PLYV);
   else if (wet && Math.random() < .7) t = next(id + 'wet', WET[id] || WET.all);
   else if (Math.random() < hintRate()) t = hint(id) || t;
   else if (!sentTo || Math.random() < .3) { t = next(id + 'send', way.send); sentTo = way.to; }
