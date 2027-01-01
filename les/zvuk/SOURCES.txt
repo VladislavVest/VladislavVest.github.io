@@ -5,7 +5,7 @@ CC0 1.0 (общественное достояние):
 - veter: «Storm Arwen 2022», Tsorthan Grove, https://opengameart.org/content/storm-arwen-2022
 - listya1, listya2: «20 rustles (dry leaves)», qubodup, https://opengameart.org/content/20-rustles-dry-leaves
 - stuk, pen: «100 CC0 metal and wood SFX», rubberduck, https://opengameart.org/content/100-cc0-metal-and-wood-sfx
-- steklo, kamen, skrip, koldun, bac: «100 CC0 SFX #2», rubberduck, https://opengameart.org/content/100-cc0-sfx-2
+- steklo, steklo2–6, kamen, skrip, koldun, bac: «100 CC0 SFX #2», rubberduck, https://opengameart.org/content/100-cc0-sfx-2
 - grib: «80 CC0 creature SFX», rubberduck, https://opengameart.org/content/80-cc0-creature-sfx
 - grom: «rain long thunder», WuxiaScrub, https://opengameart.org/content/rain-long-thunder
 - smeh1: «Witch's Laugh», NikoMyth, https://freesound.org/s/348142/
