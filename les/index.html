@@ -36,7 +36,7 @@ button:active { transform: scale(.97); }
 .spell-green #hex { opacity: 1; background: radial-gradient(circle at 50% 45%, #7dff3a55, #1f8a12b8); } .spell-green #witch { filter: hue-rotate(70deg); }
 .spell-dark #hex { opacity: 1; background: #040308f4; } .spell-dark #hex img { display: block; animation: blink 4s infinite; } .spell-dark #witch { opacity: 0; }
 input:disabled, button:disabled { opacity: .55; }
-#info { margin-top: 8px; font-size: 14px; color: #d8c3a5; }
+#info { margin-top: 8px; font-size: 12px; white-space: pre-line; color: #d8c3a5; }
 .cover { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; text-align: center; gap: 16px; padding: 24px 24px max(48px, env(safe-area-inset-bottom)); background: linear-gradient(#0b0a1400 20%, #0b0a14f2 72%); }
 .cover h1 { margin: 0; font: 700 34px/1.15 U, sans-serif; color: #ffb347; text-shadow: 0 0 26px #e07b1a99; }
 .cover p { margin: 0; font-size: 18px; max-width: 360px; }
@@ -161,7 +161,7 @@ function say(text, pose, who = 'ВЕДЬМА', hush = 0) {
   hideTimer = setTimeout(() => witch.classList.remove('up'), ms + 1500);
 }
 /* ---------- звуки ---------- */
-const SND = ['stuk', 'steklo', 'zvon', 'skrip', 'listya1', 'listya2', 'kamen', 'pen', 'mysh', 'sova', 'zhaba', 'grib', 'smeh1', 'smeh2', 'smeh3', 'kashel1', 'kashel2', 'vizg', 'koldun', 'bac', 'muha', 'veter', 'muzyka'];
+const SND = ['stuk', 'steklo', 'zvon', 'skrip', 'listya1', 'listya2', 'kamen', 'pen', 'mysh', 'sova', 'zhaba', 'grib', 'koldun', 'bac', 'muha', 'veter', 'muzyka'];
 const snd = {}; let master, wind, quietUntil = 0;
 async function loadSounds() {
   if (master) return;
@@ -188,12 +188,11 @@ function play(n, vol = .6) {
   const a = ctx.createBufferSource(), g = ctx.createGain(); a.buffer = snd[n]; g.gain.value = vol; a.connect(g).connect(master); a.start();
   const ms = snd[n].duration * 1000; quietUntil = Math.max(quietUntil, Date.now() + ms + 250); return ms;
 }
-// ведьма кашляет и хихикает у себя в избушке, листва шуршит сама
+// листва шуршит сама, а ведьма скучает
 setInterval(() => {
   if (!playing || won || document.hidden || Date.now() < busyUntil + 4000) return;
   if (!spell && Date.now() - busyUntil > 45000) return say(next('bored', ['Ушёл, что ли? Ну и славно.', 'Эй! Ты там уснул?', 'Тихо-то как… Подозрительно.', 'Скукота. Хоть бы пароль кто ввёл.']), next('bface', ['zevok', 'sluh']));
-  const x = Math.random();
-  if (x < .16) play(pick('kashel1', 'kashel2'), .25); else if (x < .24) play('smeh' + pick(1, 2, 3), .12); else if (x < .5) play(pick('listya1', 'listya2'), .3);
+  if (Math.random() < .35) play(pick('listya1', 'listya2'), .3);
 }, 6000);
 const pick = (...a) => a[Math.random() * a.length | 0];
 // фразы идут вперемешку и не повторяются, пока не кончатся все
@@ -343,13 +342,17 @@ const WRONG = [
 ];
 
 /* ---------- слух: всё считается в телефоне, звук никуда не уходит ---------- */
-let worker, ctx, stream, ear = 'off', heard = '', ready = null, loadSec = 0, loud = 0, partSame = 0, partText = '', micError = '';
-const REC = 'les', PROBA = location.search.includes('proba');
-let early = [];                           // сказанное, пока слух ещё грузится: разберём потом
-function info() {                         // служебная строчка, видна только по ссылке /les/?proba
+let worker, ctx, stream, ear = 'off', heard = '', ready = null, loadSec = 0, db = -90, floor = -60, micError = '';
+const REC = 'les', PROBA = location.search.includes('proba'), log = [];
+function info() {                         // служебные строчки, видны только по ссылке /les/?proba
   if (!PROBA) return;
   $('info').hidden = false;
-  $('info').textContent = ear === 'load' ? `Слух грузится: ${ready || 0}%` : ear === 'fail' ? `Слух не загрузился: ${micError}` : ear === 'on' ? `Громкость ${Math.round(loud * 100)} · услышала: «${heard || '…'}»` : '';
+  const a = stream?.getAudioTracks()[0]?.getSettings?.() || {}, on = x => x === undefined ? '?' : x ? 'да' : 'нет';
+  $('info').textContent = [
+    ear === 'load' ? `Слух грузится: ${ready || 0}%` : ear === 'fail' ? `Слух не загрузился: ${micError}` : `Слух готов, грузился ${loadSec} с. В очереди ${jobs.length}`,
+    `Голос ${Math.round(db)} дБ, фон ${Math.round(floor)} дБ${utt ? ', СЛУШАЮ' : ''}`,
+    `Микрофон ${ctx?.sampleRate || '?'} Гц, эхо ${on(a.echoCancellation)}, шумодав ${on(a.noiseSuppression)}, усиление ${on(a.autoGainControl)}`,
+    ...log.slice(-5).reverse()].join('\n');
 }
 async function loadEar() {
   if (ear === 'load' || ear === 'on') return;
@@ -369,40 +372,78 @@ async function loadEar() {
       worker.postMessage({ action: 'load', wasmUrl: new URL('sluh/vosk.wasm', location.href).href, modelUrl: url });
     });
     URL.revokeObjectURL(url);
-    worker.onmessage = e => hear(e.data);
+    worker.onmessage = e => answer(e.data);
     worker.postMessage({ action: 'create', recognizerId: REC, sampleRate: ctx.sampleRate });
     loadSec = Math.round((performance.now() - t0) / 1000); ear = 'on';
-    for (const d of early) feed(d); early = [];
+    jobs.unshift({ warm: 1, data: Float32Array.from({ length: ctx.sampleRate / 2 }, () => Math.random() * 200 - 100) }); work();
   } catch (e) { ear = 'fail'; micError = e.message || String(e); worker?.terminate(); if (!PROBA) lost(); }
   info();
 }
-const feed = d => worker.postMessage({ action: 'audioChunk', recognizerId: REC, data: d, sampleRate: ctx.sampleRate }, [d.buffer]);
-// «слово» и «слова» на слух одно и то же, в шуме слышится ещё «снова» и «слава»: засчитываем
-const MAGIC = /^(слово|слова|слову|словом|слов|слава|словно)$/;
-function right(t) {
-  const w = t.split(' ');
-  if (w.includes('друг') || w.includes('скажи')) return false;
-  return w.length <= 6 && (w.some(x => MAGIC.test(x)) || (w.length <= 2 && w.includes('снова')));
-}
-function hear(m) {
-  if (!m || won || !playing) return;
-  if (m.event === 'partialresult') {
-    const p = clean(m.result.partial); partSame = p && p === partText && right(p) ? partSame + 1 : 0; partText = p;
-    if (partSame >= 7) { heard = p; info(); open(); }   // вокруг шумно и фраза не кончается, а слово уже ясно слышно
+// Слушаем не сплошным потоком, а фразами: вырезали, выровняли громкость, разобрали.
+// Тихий голос без выравнивания распознаватель просто не замечает. Не узнал с первого раза: даём ту же фразу дважды подряд.
+const PRE = .35, TAIL = .45, LONG = 4;    // секунды: запас до начала, тишина в конце, самая длинная фраза
+let past = [], utt = null, jobs = [], job = null, hpX = 0, hpY = 0;
+function catchVoice(d) {                   // d: кусок около 0,09 с
+  const sec = d.length / ctx.sampleRate, k = Math.exp(-2 * Math.PI * 120 / ctx.sampleRate); let e = 0;
+  for (let i = 0; i < d.length; i++) { const x = d[i]; hpY = k * (hpY + x - hpX); hpX = x; d[i] = hpY; e += hpY * hpY; }   // срезаем гул
+  const r = Math.sqrt(e / d.length); db = Math.max(-90, 20 * Math.log10(r + 1e-9));
+  floor = Math.max(-75, db < floor ? floor + (db - floor) * .3 : floor + Math.min(db - floor, (utt ? 1.5 : 4) * sec));
+  const voice = db > floor + 7;
+  if (!utt) {
+    past.push(d); if (past.length * sec > PRE + sec) past.shift();
+    if (voice) { utt = { parts: past, voiced: sec, calm: 0, top: r, at: Date.now() }; past = []; }
     return;
   }
-  if (m.event !== 'result') return;
-  partSame = 0;
-  const t = clean(m.result.text); if (t.length < 3) return;
-  heard = t; info();
-  if (right(t)) return open();
-  if (Date.now() < Math.max(busyUntil, quietUntil, furyUntil)) return;
-  if (!t.split(' ').some(x => x.length > 3)) return;
-  say(next('wrong', WRONG), next('wface', ['ushi', 'zlaya', 'metla'])); busyUntil = Math.max(busyUntil, Date.now() + 5000); anger(8);
+  utt.parts.push(d); utt.top = Math.max(utt.top, r);
+  if (voice) { utt.voiced += sec; utt.calm = 0; } else utt.calm += sec;
+  const long = utt.parts.length * sec >= LONG;
+  if (utt.calm < TAIL && !long) return;
+  const u = utt; utt = null; past = long ? u.parts.slice(-Math.ceil(1.2 / sec)) : u.parts.slice(-Math.ceil(PRE / sec));
+  if (u.voiced < .15) return;
+  const all = new Float32Array(u.parts.length * d.length), g = 2600 / Math.max(u.top, 1e-5);
+  u.parts.forEach((p, i) => { for (let n = 0; n < p.length; n++) all[i * p.length + n] = Math.max(-32000, Math.min(32000, p[n] * g)); });
+  jobs.push({ data: all, voiced: u.voiced, at: u.at, db: Math.round(20 * Math.log10(u.top)) });
+  if (jobs.length > 5) jobs.shift(); work();
+}
+function work() {
+  if (job || ear !== 'on' || !jobs.length) return;
+  job = jobs.shift(); job.t0 = performance.now(); job.left = 2; job.text = '';
+  const d = job.data.slice();
+  worker.postMessage({ action: 'audioChunk', recognizerId: REC, data: d, sampleRate: ctx.sampleRate }, [d.buffer]);
+  worker.postMessage({ action: 'retrieveFinalResult', recognizerId: REC });
+}
+function answer(m) {                       // на каждую фразу два ответа: на звук и на «закончи»
+  if (!job || !m?.event) return;
+  if (m.event === 'result') job.text += ' ' + (m.result.text || '');
+  if (m.event === 'error') micError = m.error;
+  if (--job.left > 0) return;
+  const j = job, t = clean(j.text); job = null;
+  if (!j.warm && playing && !won) {
+    if (PROBA) log.push(`${j.again ? '2-й раз' : '1-й раз'}: «${t || '…'}», ${j.db} дБ, ${j.voiced.toFixed(1)} с, думала ${((performance.now() - j.t0) / 1000).toFixed(1)} с`);
+    if (right(t, j.again ? 12 : 7)) { heard = t; info(); open(); }
+    else if (!j.again && j.voiced < 2.5) {
+      const two = new Float32Array(j.data.length * 2); two.set(j.data); two.set(j.data, j.data.length);
+      jobs.unshift({ ...j, data: two, again: 1, first: t });
+    } else { heard = t || j.first || ''; grumble(heard, j); }
+  }
+  info(); work();
+}
+// «слово» и «слова» на слух одно и то же, в шуме слышится ещё «снова», «слава», «соло»: засчитываем
+const MAGIC = /^(слово|слова|слову|словом|слов|слава|словно)$/;
+function right(t, max = 7) {
+  const w = t.split(' ');
+  if (w.includes('друг') || w.includes('скажи')) return false;
+  return w.length <= max && (w.some(x => MAGIC.test(x)) || (w.length <= 2 && /снова|соло/.test(t)));
+}
+function grumble(t, j) {                  // голос был, но не то слово
+  if (j.voiced < .35 && t.length < 3 || Date.now() < Math.max(busyUntil, furyUntil) || j.at < quietUntil) return;
+  say(next('wrong', WRONG), next('wface', ['ushi', 'zlaya', 'metla'])); busyUntil = Math.max(busyUntil, Date.now() + 3500); anger(8);
 }
 const clean = s => (s || '').replace(/\[unk\]/g, '').replace(/\s+/g, ' ').trim();
 
 /* ---------- микрофон ---------- */
+// подавление эха выключено: на телефонах оно глушит голос, пока играет музыка
+const HEAR = { echoCancellation: false, noiseSuppression: true, autoGainControl: true };
 async function askMic() {
   $('start').hidden = $('no').hidden = true;
   say('Кто пришёл БЕЗ РАЗРЕШЕНИЯ?!', 'zlaya');
@@ -410,8 +451,8 @@ async function askMic() {
     if (!navigator.mediaDevices?.getUserMedia || !window.AudioWorkletNode) throw { name: 'old' };
     ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
     ctx.resume();
-    loadSounds().then(() => play('vizg', .35)); asked = Date.now();
-    stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: false } });
+    loadSounds(); asked = Date.now();
+    stream = await navigator.mediaDevices.getUserMedia({ audio: HEAR });
     await listen();
   } catch (e) { return refuse(e); }
   loadEar();
@@ -419,7 +460,7 @@ async function askMic() {
   setTimeout(() => { if (stream) { $('say').hidden = true; witch.classList.remove('up', 'talk'); $('task').hidden = false; } }, Math.max(300, 1900 - (Date.now() - asked)));
 }
 $('ok').onclick = () => {
-  resetWeb(); $('task').hidden = true; playing = true; early = []; $('low').hidden = false;
+  resetWeb(); $('task').hidden = true; playing = true; utt = null; past = []; floor = -60; jobs = []; $('low').hidden = false;
   say('Как ты посмел сюда прийти? Дверь под паролем. Ты никогда не пройдёшь!', 'zlaya');
 };
 let node, src;
@@ -430,11 +471,8 @@ async function listen() {
     node = new AudioWorkletNode(ctx, 'mic', { numberOfInputs: 1, numberOfOutputs: 1 });
     node.connect(ctx.destination);        // на выход идёт тишина, но без этого Safari не запускает узел
     node.port.onmessage = ({ data }) => {
-      let e = 0; for (let i = 0; i < data.length; i++) e += data[i] * data[i];
-      loud = Math.sqrt(e / data.length); noise(data.length / ctx.sampleRate);
-      if (won || !playing && ear === 'on') return;
-      for (let i = 0; i < data.length; i++) data[i] *= 32768;
-      if (ear === 'on') feed(data); else if (ear === 'load') { early.push(data); if (early.length > 220) early.shift(); }
+      if (won || !playing) return;
+      catchVoice(data); noise(data.length / ctx.sampleRate);
     };
   }
   src?.disconnect(); src = ctx.createMediaStreamSource(stream); src.connect(node);
@@ -461,7 +499,7 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden) stopMic(); else if (!stream) resumeMic();
 });
 async function resumeMic() {
-  try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: false } }); await listen(); }
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: HEAR }); await listen(); }
   catch (e) { refuse(e); }
 }
 
@@ -470,7 +508,7 @@ function plural(n, a, b, c) { const d = n % 10, h = n % 100; return d === 1 && h
 function open() {
   if (won) return; won = true; stopMic(); $('pass').blur();
   unspell(); $('fx').className = ''; $('pauk').classList.add('away'); if (webOn()) { torn = BITS.length; document.querySelectorAll('.bit').forEach(b => b.classList.add('gone')); } setTimeout(() => { if (won) fx('iskry', 'boom'); }, 900); game.classList.add('open'); $('low').hidden = true;
-  play('skrip', .8); setTimeout(() => play('smeh3', .3), 1700);
+  play('skrip', .8);
   say('Слово! Ну наконец-то! А то всё пишут и пишут…');
   $('score').textContent = tries ? `Ты ввёл ${tries} ${plural(tries, 'пароль', 'пароля', 'паролей')}. А надо было просто сказать.` : 'Ни одного пароля не ввёл и сразу сказал. Подозрительно.';
   setTimeout(() => { if (won) $('end').hidden = false; }, 4200);
@@ -483,20 +521,21 @@ $('form').onsubmit = e => {
   const hit = TYPED.find(([re]) => re.test(v));
   const face = hit && /бля/.test(String(hit[0])) ? 'nos' : next('face', ['dumaet', 'hohot', 'visok', 'nos', 'yazyk', 'zevok', 'metla', 'hohot']);
   say(hit ? next(String(hit[0]), hit[1]) : next('any', ANY), face);
-  if (face === 'hohot' || face === 'yazyk') play('smeh' + pick(1, 2, 3), .45); else if (face === 'dumaet' || face === 'nos') play(pick('kashel1', 'kashel2'), .6);
   anger(7);
 };
 /* ---------- злость ведьмы: растёт от крика, стука и глупых паролей ---------- */
-let rage = 0, furyUntil = 0, shout = 0;
+let rage = 0, furyUntil = 0;
 function anger(d) {
   if (won || !playing || Date.now() < furyUntil) return;
   rage = Math.max(0, Math.min(100, rage + d)); drawRage(); if (rage >= 100) fury();
 }
 function drawRage() { $('bar').firstChild.style.width = rage + '%'; $('bar').setAttribute('aria-valuenow', Math.round(rage)); }
-function noise(sec) {                     // считаем только крик: обычный разговор и звуки самой игры не злят
-  info();
-  if (Date.now() < quietUntil || loud < .13) { shout = 0; anger(-7 * sec); return; }
-  shout += sec; if (shout > .25) anger(70 * sec);
+let calm = 0, infoAt = 0;
+function noise(sec) {                     // считаем, насколько голос громче фона: обычный разговор рядом уже заметно злит
+  if (PROBA && Date.now() - infoAt > 250) { infoAt = Date.now(); info(); }
+  const over = Date.now() < quietUntil ? 0 : db - floor - 9;
+  if (over > 0 && db > -58) { calm = 0; anger(Math.min(45, 10 + over * 1.3) * sec); }
+  else if ((calm += sec) > 1.2) anger(-5 * sec);
 }
 // довёл до края: ведьма кидает заклятье, одно и то же два раза подряд не выпадает
 const SPELLS = [
@@ -513,7 +552,7 @@ $('fx').onanimationend = () => $('fx').className = '';
 function fury() {
   const sec = 8, p = $('pass'), b = $('form').querySelector('button');
   spell = next('spell', SPELLS); furyUntil = Date.now() + sec * 1000; game.classList.add('furious');
-  const me = spell; play('vizg', .6); play('koldun', .5); fx('sgustok', 'fly', me.tint);
+  const me = spell; play('koldun', .5); fx('sgustok', 'fly', me.tint);
   setTimeout(() => { if (won || spell !== me) return; game.classList.add('spell-' + me.id); play('bac', .7); fx(me.fx, me.how || 'boom', me.tint); }, 750); say(next(spell.id, spell.say), next('sface', ['metla', 'zlaya'])); p.blur(); p.value = '';
   if (spell.id === 'lock') p.disabled = b.disabled = true;
   if (spell.id === 'kva') p.placeholder = 'Ква?';
@@ -614,7 +653,7 @@ $('bell').onclick = () => {               // чем чаще звонишь, т�
 };
 $('window').onclick = () => { if (playing && !won && spell?.id !== 'lock') { play('steklo', .7); say(next('peek', PEEK), next('pface', ['zlaya', 'yazyk', 'metla'])); anger(9); } };
 $('go').onclick = askMic; $('again').onclick = askMic;
-$('replay').onclick = () => { won = false; playing = false; tries = 0; heard = ''; partSame = 0; early = []; sentTo = ''; unspell(); resetWeb(); $('end').hidden = true; game.classList.remove('open'); askMic(); };
+$('replay').onclick = () => { won = false; playing = false; tries = 0; heard = ''; log.length = 0; sentTo = ''; unspell(); resetWeb(); $('end').hidden = true; game.classList.remove('open'); askMic(); };
 </script>
 </body>
 </html>
