@@ -78,16 +78,42 @@ const KAR = ['Скриншот без папки как ворон без гне
 let said = 0;
 $('#voron').onclick = e => { $('#kar').textContent = KAR[said++ % KAR.length]; replay(e.currentTarget, 'hop'); };
 
-// Карл радуется
-let back;
-$('#karlik').onclick = e => {
-  const img = e.currentTarget.querySelector('img'); img.src = 'vitrina/karl-ura.webp'; replay(e.currentTarget, 'hop');
-  clearTimeout(back); back = setTimeout(() => img.src = 'vitrina/karl-privet.webp', 1800);
+// Карл моргает и дышит сам (css), изредка машет, а на касание говорит свои фразы из KAR-L
+const KARL = [['Кар! Эль потом, сначала интернет', 'mashet'],
+  ['Умею чинить интернет и грызть печенье. С печеньем пока выходит лучше', 'ura'],
+  ['Пакет с пакетами, Карл! А в нём ещё пакет!', 'plechi'],
+  ['Под каской у меня мысли. Иногда сухарик', 'mashet'],
+  ['Понедельник, Карл! Опять! Он же был на прошлой неделе', 'plechi'],
+  ['Гладить ворона можно бесплатно и без регистрации', 'ura'],
+  ['Каску ношу для солидности. Голова у меня и так крепкая', 'mashet'],
+  ['Чай остыл, Карл! Я же только на минуточку отошёл', 'plechi'],
+  ['Блестящее люблю. Фольга от шоколадки тоже драгоценность', 'ura'],
+  ['Интернет пропал, Карл! Интернет!', 'mashet']];
+const karl = $('#karlik'), kukla = karl.querySelector('.kukla'), poza = karl.querySelector('.poza'), pozy = {};
+let skazal = 0, back, seen = false;
+const mashet = () => { replay(kukla, 'mashet'); };
+kukla.addEventListener('animationend', e => { if (e.animationName === 'mashet') kukla.classList.remove('mashet'); });
+function stay() { poza.hidden = true; kukla.hidden = false; }
+function load() { for (const n of ['ura', 'plechi']) if (!pozy[n]) { const i = pozy[n] = new Image(); i.src = `vitrina/karl-${n}.webp`; } }
+karl.onclick = () => {
+  const [text, move] = KARL[skazal++ % KARL.length], pic = pozy[move];
+  $('#slovo').textContent = text; clearTimeout(back); stay(); replay(karl, 'hop');
+  if (pic && pic.complete && pic.naturalWidth) { poza.src = pic.src; poza.hidden = false; kukla.hidden = true; back = setTimeout(stay, 2600); } else mashet();
+};
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(([e]) => { const first = e.isIntersecting && !seen; seen = e.isIntersecting; if (first) { load(); setTimeout(mashet, 500); } }, { threshold: .5 }).observe(karl);
+  setInterval(() => { if (seen && !document.hidden && !kukla.hidden) mashet(); }, 7000);
+}
+
+// Тыква в шапке: касание тушит огонь, ещё одно зажигает
+let gorit = true, veter = 0;
+$('#ogon').onclick = e => {
+  gorit = !gorit; e.currentTarget.setAttribute('aria-pressed', gorit); $('.bird').classList.toggle('pogas', !gorit);
 };
 
-// Искры от тыквы, только пока шапка на экране
+// Искры от тыквы и порывы ветра, только пока шапка на экране
 if (!calm) (() => {
-  const c = $('#iskry'), x = c.getContext('2d'), top = $('.top'), bird = $('.bird'); let W, H, box, on = false, was = 0;
+  const c = $('#iskry'), x = c.getContext('2d'), top = $('.top'), bird = $('.bird'); let W, H, box, on = false, was = 0, sled = 0, duet = -1e5;
   const size = () => {
     const d = Math.min(devicePixelRatio || 1, 2), t = top.getBoundingClientRect(), b = bird.getBoundingClientRect();
     W = t.width; H = t.height; c.width = W * d; c.height = H * d; x.setTransform(d, 0, 0, d, 0, 0);
@@ -98,10 +124,13 @@ if (!calm) (() => {
   const all = Array.from({ length: 22 }, () => { const s = born({}); s.a = Math.random() * s.t; s.y -= s.v * s.a; return s; });
   const draw = now => {
     if (!on) return;
+    if (!sled) sled = now + 4500;
+    if (now > sled) { sled = now + 9000 + Math.random() * 9000; replay($('.poryv'), 'duet'); duet = now; }
+    const k = (now - duet) / 3600; veter = k > 0 && k < 1 ? Math.sin(Math.PI * k) * 95 : 0;
     const dt = Math.min((now - was) / 1000, .05); was = now; x.clearRect(0, 0, W, H);
     for (const s of all) {
-      if ((s.a += dt) > s.t) born(s);
-      s.y -= s.v * dt; s.x += Math.sin(s.a * 1.3 + s.p) * 9 * dt;
+      if ((s.a += dt) > s.t) { if (!gorit) { s.a = s.t; continue; } born(s); }
+      s.y -= s.v * dt; s.x += (Math.sin(s.a * 1.3 + s.p) * 9 + veter) * dt;
       x.globalAlpha = Math.sin(Math.PI * s.a / s.t) * .85; x.fillStyle = '#ffb04a';
       x.beginPath(); x.arc(s.x, s.y, s.r, 0, 7); x.fill();
     }
