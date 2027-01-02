@@ -4,4 +4,4 @@
   Изменено: модель не сохраняется в IndexedDB.
 - golos.bin: vosk-model-small-ru-0.4, Copyright 2019 Alpha Cephei Inc., Apache License 2.0.
   Изменено: языковой граф заменён на короткий словарь.
-- Шрифты Unbounded и Comfortaa: SIL Open Font License 1.1.
+- Шрифты Unbounded и Comfortaa: SIL Open Font License 1.1, тексты в папке font.

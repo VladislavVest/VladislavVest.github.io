@@ -1,0 +1,34 @@
+Witchwood («Ведьмин лес»)
+© 2027 Vestimo Studio. Все права защищены.
+
+Эта лицензия относится к игре, то есть к папке les/. Остальные страницы сайта она не описывает.
+
+В игру можно бесплатно играть, делиться ссылкой на неё, показывать её в видео, на стримах и скриншотах.
+Копировать, изменять, продавать и распространять её (целиком или частями, в том числе
+код, рисунки, иконки и тексты) без письменного разрешения автора нельзя.
+То, что код открыт для просмотра на GitHub, не даёт права использовать его в других проектах.
+Игра предоставляется «как есть», без каких-либо гарантий.
+Связаться с автором: https://t.me/vestimo13
+
+Чужое остаётся под своими лицензиями, и эта лицензия их не меняет:
+- музыка и звуки: zvuk/SOURCES.txt
+- распознавание речи Vosk: sluh/NOTICE.txt и sluh/LICENSE.txt (Apache License 2.0)
+- шрифты Unbounded и Comfortaa: font/OFL-Unbounded.txt и font/OFL-Comfortaa.txt (SIL Open Font License 1.1)
+
+---
+
+Witchwood
+© 2027 Vestimo Studio. All rights reserved.
+
+This license covers the game, that is, the les/ folder. It does not cover the other pages of this site.
+
+You may play the game for free, share the link to it, and show it in videos, streams and screenshots.
+You may not copy, modify, sell or distribute it (in whole or in part, including
+the code, artwork, icons and texts) without the author's written permission.
+The source being viewable on GitHub does not grant the right to use it in other projects.
+The game is provided "as is", without warranty of any kind.
+Contact: https://t.me/vestimo13
+
+Third-party parts remain under their own licenses, which this license does not change:
+music and sounds (zvuk/SOURCES.txt), Vosk speech recognition (sluh/NOTICE.txt, sluh/LICENSE.txt),
+Unbounded and Comfortaa fonts (font/OFL-Unbounded.txt, font/OFL-Comfortaa.txt).
