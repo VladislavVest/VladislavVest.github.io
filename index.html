@@ -18,17 +18,20 @@
 <link rel="apple-touch-icon" href="vitrina/icon.png">
 <link rel="preload" href="vitrina/voron.webp" as="image">
 <link rel="preload" href="vitrina/font/unbounded.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="vitrina/vitrina.css">
+<link rel="stylesheet" href="vitrina/vitrina.css?v=2">
 </head>
 <body>
 
 <header class="top">
-  <div class="bird" aria-hidden="true">
+  <div class="bird">
     <img src="vitrina/voron.webp" width="1254" height="1254" alt="">
     <img class="svet" src="vitrina/svet.webp" alt="">
+    <img class="tma" src="vitrina/tma.webp" alt="">
     <img class="veko" src="vitrina/veko.webp" alt="">
+    <button type="button" id="ogon" aria-pressed="true" aria-label="Огонь в тыкве"></button>
   </div>
-  <div class="tuman" aria-hidden="true"></div>
+  <div class="tuman" aria-hidden="true"><i></i></div>
+  <div class="poryv" aria-hidden="true"><i></i></div>
   <canvas id="iskry" aria-hidden="true"></canvas>
   <div class="intro">
     <h1><img class="cold" src="vitrina/logo-noch.webp" width="1000" height="500" alt=""><img class="hot" src="vitrina/logo.webp" width="1000" height="500" alt="Vestimo Studio"></h1>
@@ -100,7 +103,13 @@
     <small>Android 8 и новее. Крупные буквы, простые слова</small>
   </div>
   <div class="pair">
-    <button type="button" id="karlik" aria-label="Потрогать Карла"><img src="vitrina/karl-privet.webp" width="480" height="480" loading="lazy" alt=""></button>
+    <div class="karl">
+      <p id="slovo" role="status">Интернет пропал, Карл! Интернет!</p>
+      <button type="button" id="karlik" aria-label="Потрогать Карла">
+        <span class="kukla"><img class="krylo" src="vitrina/karl-krylo.webp" width="480" height="480" loading="lazy" alt=""><img class="telo" src="vitrina/karl-telo.webp" width="480" height="480" loading="lazy" alt=""><img class="kveko" src="vitrina/karl-veko.webp" width="480" height="480" loading="lazy" alt=""><img class="dugi" src="vitrina/karl-dugi.webp" width="480" height="480" loading="lazy" alt=""></span>
+        <img class="poza" width="480" height="480" alt="" hidden>
+      </button>
+    </div>
     <div class="phone"><img src="vitrina/ekran-karl.webp" width="424" height="886" loading="lazy" alt="KAR-L спрашивает, горит ли на роутере красная лампочка"></div>
   </div>
 </section>
@@ -117,6 +126,6 @@
 </footer>
 
 <div id="toast" role="status" hidden></div>
-<script src="vitrina/vitrina.js" defer></script>
+<script src="vitrina/vitrina.js?v=2" defer></script>
 </body>
 </html>
