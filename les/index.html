@@ -513,7 +513,8 @@ function save() {
 }
 setInterval(save, 3000); addEventListener('pagehide', save); document.addEventListener('visibilitychange', () => document.hidden && save());
 function restore(v) {
-  ({ tries, furies, bells, mute, asleep, bugged, fed, flyAt, sentTo, belly } = v); startAt = Date.now() - v.sec * 1000; torn = v.torn; body();
+  ({ tries, furies, bells, mute, asleep, bugged, fed, flyAt, sentTo, belly } = v); startAt = Date.now() - v.sec * 1000; torn = v.torn; if (belly.length > 1) belly = [belly.includes('toad') ? 'toad' : belly[0]]; body();      // в старых сохранениях у жабы бывало две: лишние снова в лесу
+ 
   game.classList.toggle('mute', mute); drop();
   BITS.slice(0, torn).forEach(n => document.querySelector(`.bit[data-i="${n}"]`).classList.add('gone'));
   if (!webOn()) { if (fed.length > 2) $('pauk').classList.add('away'); else hangPauk(); }
@@ -773,7 +774,7 @@ $('muha').onclick = e => {
 $('scene').addEventListener('click', e => {
   if (fly !== 'mine' || e.target.closest('#pauk, #muha, #zhaba')) return;
   const p = new DOMPoint(e.clientX, e.clientY).matrixTransform($('scene').getScreenCTM().inverse()); moveFly(p.x + 34, p.y - 34);
-  if ($('zhaba').classList.contains('out') && !wet && Math.hypot(p.x - 269 - toadAt[0], p.y - 744 - toadAt[1]) < 130) setTimeout(() => { if (fly === 'mine') gulp(); }, 750);
+  if ($('zhaba').classList.contains('out') && !wet && Math.hypot(p.x - 269 - toadAt[0], p.y - 744 - toadAt[1]) < 130 && !belly.length) { toadTap = Date.now(); setTimeout(snap, 750); }
 });
 // жаба сама прыгает по поляне. Пока её трогают, щекочут или она ест муху, сидит на месте
 const PADS = [[0, 0], [-54, -54], [21, -64], [-22, -32], [61, 86]];      // свободные места: никого не закрывает
@@ -799,6 +800,10 @@ setInterval(() => {
 let mouthTimers = [], lick = 0;
 function body(pose) { $('zhaba').classList.remove('k0', 'k1', 'k2', 'k3'); if (pose === undefined) pose = belly.length ? 2 : -1; $('zhaba').classList.toggle('tolst', pose >= 0); if (pose >= 0) $('zhaba').classList.add('k' + pose); }
 function shut() { mouthTimers.forEach(clearTimeout); mouthTimers = []; lick = 0; $('yazyk').style.display = 'none'; $('muha').style.transition = ''; $('zhaba').classList.remove('vlevo'); body(); }
+// достаёт только до мухи рядом, и только если рот пустой: две мухи сразу туда не влезают
+let lureAt = 0;
+const near = () => { const m = new DOMMatrix(getComputedStyle($('muha')).transform); return Math.hypot(m.e - 269 - toadAt[0], m.f - 734 - toadAt[1]) < 175; };
+function snap() { if (fly === 'mine' && !belly.length && !won && webOn() && $('zhaba').classList.contains('out') && near()) gulp(); }
 function gulp() {
   shut(); toadTap = Date.now(); belly.push(kind); fly = 'eaten'; armWeb(); tickle = 0; body(0);
   const later = (ms, f) => mouthTimers.push(setTimeout(f, ms)), m = new DOMMatrix(getComputedStyle($('muha')).transform), x1 = m.e, y1 = m.f, left = x1 < 269 + toadAt[0], x0 = 269 + toadAt[0] + (left ? -20 : 20), y0 = 734 + toadAt[1], me = lick = Date.now() + 120;
@@ -813,7 +818,11 @@ function gulp() {
   later(1000, () => play('zhaba', .5)); later(1500, () => { $('zhaba').classList.remove('vlevo'); body(); hop($('zhaba')); }); say(next('gulp', GULP), '', 'ЖАБА');
 }
 function toad() { toadTap = Date.now();                          // true: жаба ответила по делу, обычная болтовня не нужна
-  if (fly === 'mine') { if (Date.now() - spitAt > 2500) gulp(); return true; }   // разогнался щекотать: сразу обратно не съест
+  if (fly === 'mine') {
+    if (belly.length) { hop($('zhaba')); say(next('full', FULL), '', 'ЖАБА', play('zhaba', .4)); return true; }
+    if (Date.now() - spitAt > 2500 && Date.now() - lureAt > 900) { lureAt = Date.now(); const x = 269 + toadAt[0]; moveFly(x + (at[0] < x ? -72 : 72), 668 + toadAt[1]); setTimeout(snap, 750); }   // муха подлетает, и только тогда язык
+    return true;                          // разогнался щекотать: сразу обратно не съест
+  }
   if (!webOn() || !belly.length || fly) return false;
   const t = Date.now(); tickle = t - tickleAt < 7000 ? tickle + 1 : 1; tickleAt = t;
   if (tickle < 2) return false;
