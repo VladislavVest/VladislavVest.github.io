@@ -92,7 +92,11 @@ input:disabled, button:disabled { opacity: .55; }
 #door { transform-origin: 158px 0; }
 #web { pointer-events: none; } .dust { transition: opacity .5s; } .net { transform-box: fill-box; transform-origin: 50% 0; transition: transform 1.5s cubic-bezier(.5,0,.8,.6), opacity 1.5s .3s; } .bit.gone .dust { opacity: 0; } .bit.gone .net { transform: translate(-14px, 190px) rotate(38deg) scale(.8); opacity: 0; }
 #web.tug .net { animation: hop .4s; } #web.taken .net { transform: translate(40px, -130px) scale(.3); opacity: 0; }
-#beg { visibility: hidden; } #pauk.skit > image { visibility: hidden; } #pauk.skit #beg { visibility: visible; } #pauk.skit #beg image { animation: lapy .36s steps(1) infinite; } @keyframes lapy { 0% { transform: translateX(0); } 25% { transform: translateX(-260px); } 50% { transform: translateX(-520px); } 75% { transform: translateX(-780px); } } #pauk.hang > circle { display: none; } .crit { cursor: pointer; } #pauk { transition: transform 1.3s .2s ease-in, opacity .5s 1.2s; } #pauk.away { transform: translate(60px, -230px) scale(.5); opacity: 0; pointer-events: none; } #pauk.hang > image { animation: swing 3.4s ease-in-out infinite alternate; transform-origin: 408px 262px; } @keyframes swing { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+#beg { visibility: hidden; } #pauk.skit > image { visibility: hidden; } #pauk.skit #beg { visibility: visible; } #pauk.skit #beg image { animation: lapy .36s steps(1) infinite; } @keyframes lapy { 0% { transform: translateX(0); } 25% { transform: translateX(-260px); } 50% { transform: translateX(-520px); } 75% { transform: translateX(-780px); } } #dar { visibility: hidden; } #pauk.darit > image, #pauk.darit #beg { visibility: hidden; } #pauk.darit #dar { visibility: visible; } #dar, #dar > g { transform-origin: 350px 356px; }
+#dar.k0 > g { animation: dar0 .35s ease-in-out infinite; } #dar.k1 > g { animation: dar1 .22s ease-in-out infinite alternate; } #dar.k2 > g { animation: dar2 .6s ease-in-out infinite; } #dar.k3 > g { animation: dar3 .3s ease-in-out infinite alternate; }
+#dar.k1 image { transform: translateX(-300px); } #dar.k2 image { transform: translateX(-600px); } #dar.k3 image { transform: translateX(-900px); }
+@keyframes dar0 { 50% { transform: translateY(-7px) scale(.97, 1.05); } } @keyframes dar1 { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } } @keyframes dar2 { 50% { transform: scale(1.06, .95); } } @keyframes dar3 { from { transform: rotate(-3deg); } to { transform: translateY(-4px) rotate(3deg); } }
+#pauk.hang > circle { display: none; } .crit { cursor: pointer; } #pauk { transition: transform 1.3s .2s ease-in, opacity .5s 1.2s; } #pauk.away { transform: translate(60px, -230px) scale(.5); opacity: 0; pointer-events: none; } #pauk.hang > image { animation: swing 3.4s ease-in-out infinite alternate; transform-origin: 408px 262px; } @keyframes swing { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
 #muha { visibility: hidden; transform: translate(312px, 700px); transition: transform .7s cubic-bezier(.4,0,.3,1); } #muha.out { visibility: visible; } .buzz { animation: buzz 1.3s ease-in-out infinite alternate; } @keyframes buzz { 0% { transform: translate(-7px,3px) rotate(-5deg); } 35% { transform: translate(5px,-6px); } 70% { transform: translate(-3px,-3px) rotate(4deg); } 100% { transform: translate(8px,4px); } }
 #fx { position: absolute; z-index: 2; left: 50%; top: 42%; width: 300px; margin: -150px 0 0 -150px; opacity: 0; pointer-events: none; }
 #fx.fly { animation: fly .75s ease-in; } @keyframes fly { 0% { opacity: 0; transform: translate(70px, 190px) scale(.2) rotate(-60deg); } 25% { opacity: 1; } 100% { opacity: .9; transform: translate(-10px, -10px) scale(.75) rotate(-35deg); } }
@@ -194,7 +198,7 @@ input:disabled, button:disabled { opacity: .55; }
   <circle id="luna" class="tap" cx="396" cy="88" r="52"/>
   <image class="eyes" id="eyes" href="img/glaza.webp" x="391" y="440" width="62" height="22"/>
   <g id="cracks" clip-path="url(#panes)"></g><path id="lampa" class="tap" d="M62 400h74v90H62z"/>
-  <path id="sign" class="tap" d="M175 285h205v86H175z"/><g id="pauko"><g data-who="pauk" id="pauk" class="crit"><image href="img/pauk.webp" x="316" y="306" width="68" height="50"/><g id="beg"><svg x="300.1" y="298.3" width="96.2" height="62.9" viewBox="0 0 260 170"><image href="img/pauk_beg.webp" width="1040" height="170"/></svg></g><circle class="tap" cx="350" cy="331" r="38"/></g></g>
+  <path id="sign" class="tap" d="M175 285h205v86H175z"/><g id="pauko"><g data-who="pauk" id="pauk" class="crit"><image href="img/pauk.webp" x="316" y="306" width="68" height="50"/><g id="beg"><svg x="300.1" y="298.3" width="96.2" height="62.9" viewBox="0 0 260 170"><image href="img/pauk_beg.webp" width="1040" height="170"/></svg></g><g id="dar"><g><svg x="303" y="257" width="124" height="100" viewBox="0 0 300 243"><image href="img/pauk_dar.webp" width="1200" height="243"/></svg></g></g><circle class="tap" cx="350" cy="331" r="38"/></g></g>
   <path id="window" class="tap" d="M366 395h112v140H366z"/><path id="knocker" class="tap" d="M130 378h206v267H130z"/>
   <g id="star"><path d="M0 0l120-52" stroke="url(#tail)" stroke-width="4" stroke-linecap="round"/><circle r="4.5" fill="#fffbe0"/><circle class="tap" r="46"/></g>
   <g id="bat" class="crit"><svg x="-35" y="-26" width="70" height="52" viewBox="0 0 200 150"><image href="img/netopyr.webp" width="600" height="150"/></svg><circle class="tap" r="36"/></g>
@@ -585,7 +589,7 @@ $('share').onclick = async () => {
 };
 function open() {
   if (won) return; won = true; forget(); stopMic(); $('pass').blur();
-  sober(); unspell(); dry(); shine(); endRun(); clearTimeout(lookTimer); game.classList.remove('unseen'); pokes = 0; dropFly(); bugged = false; $('fx').className = ''; $('pauk').classList.add('away'); if (webOn()) { torn = BITS.length; document.querySelectorAll('.bit').forEach(b => b.classList.add('gone')); } setTimeout(() => { if (won) fx('iskry', 'boom'); }, 900); setTimeout(() => { if (won) laugh(true); }, 1900); game.classList.add('open'); $('low').hidden = true;
+  sober(); endGift(); unspell(); dry(); shine(); endRun(); clearTimeout(lookTimer); game.classList.remove('unseen'); pokes = 0; dropFly(); bugged = false; $('fx').className = ''; $('pauk').classList.add('away'); if (webOn()) { torn = BITS.length; document.querySelectorAll('.bit').forEach(b => b.classList.add('gone')); } setTimeout(() => { if (won) fx('iskry', 'boom'); }, 900); setTimeout(() => { if (won) laugh(true); }, 1900); game.classList.add('open'); $('low').hidden = true;
   play('skrip', .8);
   say(unhide('zhaI+mJV/AcWIaGJik6Fnk5XFcGya8ZVqL9tqR9yIsBv1Shfc6scxUbuoplEUyQP36aZIIKLo/UO3vjIyZLGrY5PuFFN+9Qkjg5DOBjxFPs='));
   $('score').textContent = unhide(tries ? 'ziiI8WNr/AsWJFARdvOEor43eZHSBaw+xtcy+QyDdH2eh0Ux4lt4hdgf8Pgr+CQG3ploYR2KnPUI3vHIyJP6rY92SDsim7xC1m8Ra0ufug==' : 'ziqI+ZI7kmVyTz155APnzdCneK7SC60FxtEAwnsshD0Dh03Bgjkc57eu8PLao0yd36aZMXLrzJJnjFDIy5P+Xe4nL1FC+9fbJg9fOSTDII0QF1+AwisEFNR/pWlRMmj9Q0eGDw==');
@@ -678,13 +682,29 @@ function hangPauk() {
   for (const [k, v] of Object.entries({ href: 'img/pauk_visit.webp', x: 377, y: 262, width: 62, height: 103 })) im.setAttribute(k, v);
 }
 function dangle() {                       // паутины больше нет: паук повис на ниточке и ворчит
-  hangPauk(); dropFly();
+  endGift(); hangPauk(); dropFly();
   if (!won && !spell) say('Эй! Я это три года плёл!', '', 'ПАУК');
 }
-function takeWeb() {                      // наелся: уходит и уносит паутину целиком
-  count('Паутину унёс паук'); torn = BITS.length; $('pauk').firstElementChild.setAttribute('href', 'img/pauk_rad.webp');
-  say('Три мухи! Вот это обед! Забираю паутину и ухожу. Читай на здоровье.', '', 'ПАУК');
-  setTimeout(() => { $('web').classList.add('taken'); document.querySelectorAll('.bit').forEach(b => b.classList.add('gone')); $('pauk').classList.add('away'); play('listya2', .5); }, 1900);
+function takeWeb() {                      // три подарка: уходит и уносит паутину целиком
+  count('Паутину унёс паук'); torn = BITS.length; $('pauk').firstElementChild.setAttribute('href', 'img/pauk_rad.webp'); present(true);
+  say('Три подарочка! Забираю их и паутину. Читай на здоровье.', '', 'ПАУК');
+  setTimeout(() => { $('web').classList.add('taken'); document.querySelectorAll('.bit').forEach(b => b.classList.add('gone')); $('pauk').classList.add('away'); play('listya2', .5); }, 2300);
+}
+// паук ловит муху, заматывает в подарочек с бантиком и уносит за край. Никто никого не ест
+let darTimers = [], walk = null;
+function pose(k) { $('dar').setAttribute('class', 'k' + k); $('pauk').classList.add('darit'); }
+function endGift() { darTimers.forEach(clearTimeout); darTimers = []; walk?.cancel(); walk = null; $('pauk').classList.remove('darit'); $('dar').removeAttribute('class'); }
+function catchFly() {                     // тянется навстречу мухе
+  endGift(); clearTimeout(runEnd); const g = $('pauk'); g.classList.remove('skit', 'hop'); g.style.transition = ''; pose(0); moveFly(paukAt[0] + 36, paukAt[1] - 20);
+}
+function present(last) {
+  const at = (ms, f) => darTimers.push(setTimeout(f, ms));
+  pose(1); at(1100, () => { pose(2); play('zvon', .15); }); at(2200, () => {
+    pose(3); if (last) return at(1700, endGift);
+    const dx = Math.max(80, 440 - paukAt[0]), ms = Math.max(1300, dx * 13);      // за правый край паутины, где бы ни сидел
+    walk = $('dar').animate([{ transform: 'none', opacity: 1 }, { transform: `translateX(${dx - 16}px)`, opacity: 1, offset: 1 - 16 / dx }, { transform: `translateX(${dx}px)`, opacity: 0 }], { duration: ms, fill: 'forwards' });
+    at(ms, () => { const x = paukAt[0] + dx, y = paukAt[1]; endGift(); if (!webOn()) return; $('pauk').style.translate = `${x - 350}px ${y - 331}px`; paukAt = [x, y]; void $('pauk').getBoundingClientRect(); const k = NET.filter(p => p[2] >= torn); crawl(...k[0]); });
+  });
 }
 // три разные мухи. hide: прячется и удирает, moon: летит к фонарю, когда погасла луна, toad: сидит у жабы во рту
 const SPOTS = { kamen2: [312, 700, 'под камешком на тропинке'], kucha: [200, 775, 'в куче листьев'], pen: [150, 655, 'за пнём'], kamen: [425, 765, 'за большим камнем'], muh: [470, 655, 'под мухомором'], bor: [402, 635, 'под боровиком'], lampa: [140, 405, 'у фонаря'], window: [470, 415, 'на окне'] };
@@ -723,19 +743,19 @@ function crawl(x, y, on) {
   const g = $('pauk'), ms = Math.hypot(x - paukAt[0], y - paukAt[1]) * 7; if (ms < 1) return; $('beg').setAttribute('transform', x < paukAt[0] ? 'translate(715 0) scale(-1 1)' : ''); paukAt = [x, y]; paukOn = on;
   g.style.transition = `translate ${ms}ms linear`; g.style.translate = `${x - 350}px ${y - 331}px`; g.classList.remove('hop'); g.classList.add('skit'); clearTimeout(runEnd); runEnd = setTimeout(() => { g.classList.remove('skit'); g.style.transition = ''; }, ms);
 }
-function paukHome() { clearTimeout(runEnd); const g = $('pauk'); paukAt = [350, 331]; paukOn = 5; g.classList.remove('skit'); g.style.transition = ''; g.style.translate = ''; }
+function paukHome() { endGift(); clearTimeout(runEnd); const g = $('pauk'); paukAt = [350, 331]; paukOn = 5; g.classList.remove('skit'); g.style.transition = ''; g.style.translate = ''; }
 setInterval(() => {
   if (!webOn() || $('pauk').matches('.hang, .away')) return;
   const fell = paukOn < torn;             // кусок под ним отвалился: бежит сразу
-  if (!playing || won || document.hidden || fly === 'eaten' || $('pauk').matches('.skit') || !fell && (fly === 'mine' || Date.now() - paukTap < 7000 || Math.random() > .11)) return;
+  if (!playing || won || document.hidden || fly === 'eaten' || $('pauk').matches('.skit, .darit') || !fell && (fly === 'mine' || Date.now() - paukTap < 7000 || Math.random() > .11)) return;
   const k = NET.filter(p => p[2] >= torn && (p[0] !== paukAt[0] || p[1] !== paukAt[1])); if (k.length) crawl(...pick(...k));
 }, 1000);
 $('pauk').onclick = () => {
   if (!playing || won || fed.length > 2) return;
   paukTap = Date.now(); hop($('pauk')); bugged = true;
   if (fly === 'mine' && webOn()) {
-    const k = kind; moveFly(...paukAt); fly = 'eaten'; armWeb();
-    return setTimeout(() => { if (won || !webOn()) return dropFly(); fed.push(k); dropFly(); play('muha', .4); if (fed.length > 2) takeWeb(); else say(next('fed' + fed.length, FED[fed.length - 1]), '', 'ПАУК'); }, 700);
+    const k = kind; catchFly(); fly = 'eaten'; armWeb();
+    return setTimeout(() => { if (won || !webOn()) { endGift(); return dropFly(); } fed.push(k); dropFly(); play('muha', .4); if (fed.length > 2) takeWeb(); else present(), say(next('fed' + fed.length, FED[fed.length - 1]), '', 'ПАУК'); }, 700);
   }
   say($('pauk').classList.contains('hang') ? next('hangs', HANGS) : Math.random() < .5 || !fed.length && !turn.spider ? next('spider', SPIDER) : clue(), '', 'ПАУК');
 };
