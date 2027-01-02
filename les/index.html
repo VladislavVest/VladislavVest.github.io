@@ -79,7 +79,7 @@ input:disabled, button:disabled { opacity: .55; }
 .quake #scene { animation: quake .16s 9; } @keyframes quake { 25% { transform: translate(-6px, 3px); } 50% { transform: translate(5px, -3px); } 75% { transform: translate(-4px, -2px); } }
 #pour { pointer-events: none; } #pour image { animation: pour 2.6s ease-in both; transform-box: fill-box; transform-origin: center; } @keyframes pour { from { transform: translateY(-80px) rotate(0); } 80% { opacity: 1; } to { transform: translate(var(--dx), 940px) rotate(var(--r)); opacity: 0; } }
 #folk #sova { transition: transform .9s cubic-bezier(.5,0,.9,.6); } #folk #sova.down { transform: translate(142px, 471px) rotate(172deg); } #sfly, #leapz { visibility: hidden; pointer-events: none; } #folk #sova.away { visibility: hidden; pointer-events: none; } #sfly.go { visibility: visible; } #sfly image { animation: none; } #sfly.go image { animation: krylo .44s steps(1) infinite; } @keyframes krylo { 0% { transform: translateX(0); } 25% { transform: translateX(-356px); } 50% { transform: translateX(-712px); } 75% { transform: translateX(-1068px); } }
-#leapz.go { visibility: visible; } #zhaba.leap > image { opacity: 0; } #folk #sova.back { transition: transform 1.3s ease-in-out; }
+#leapz.go { visibility: visible; } #yazyk { display: none; pointer-events: none; } #yazyk path { fill: none; stroke: #5a1424; stroke-width: 11; stroke-linecap: round; } #yazyk path + path { stroke: #ff6f86; stroke-width: 7; } #yazyk circle { fill: #ff6f86; stroke: #5a1424; stroke-width: 2; } #yazyk circle + circle { fill: #ffc0c8; stroke: none; } #zhaba.leap > image, #zhaba.leap #zhir { opacity: 0; } #zhir { visibility: hidden; transform-origin: 269px 772px; } #folk #zhir { transform-box: view-box; transform-origin: 269px 772px; transition: none; } #zhaba.out.tolst > image { visibility: hidden; } #zhaba.out.tolst #zhir { visibility: visible; } #zhaba.k1 #zhir image { transform: translateX(-230px); } #zhaba.k2 #zhir image { transform: translateX(-460px); } #zhaba.k3 #zhir image { transform: translateX(-690px); } #zhaba.k2 #zhir, #zhaba.k3 #zhir { scale: 1.15; } #zhaba.vlevo #zhir { transform: scale(-1, 1); } #zhaba.k2 #zhir svg { animation: puz 2.6s ease-in-out infinite; transform-origin: 269px 772px; } @keyframes puz { 50% { transform: scale(1.03, .97); } } #folk #zhaba.hop > #zhir { animation: hop .45s; } #folk #zhaba.hop.vlevo > #zhir { animation: none; } #folk #sova.back { transition: transform 1.3s ease-in-out; }
 #rain { position: absolute; inset: 0; z-index: 1; opacity: 0; transition: opacity 2.5s; pointer-events: none; background: linear-gradient(#0a1030a0, #0a103040 60%, #0a103020); overflow: hidden; } .rain #rain { opacity: 1; }
 #rain i { position: absolute; inset: -260px 0 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='260'%3E%3Cg stroke='%23cfe0ff' stroke-width='1.4' stroke-linecap='round' opacity='.55'%3E%3Cpath d='M20 10l-5 26M70 60l-5 30M120 20l-4 22M165 90l-5 28M40 130l-5 26M95 160l-5 32M145 200l-4 22M15 215l-5 28M70 225l-4 20'/%3E%3C/g%3E%3C/svg%3E"); animation: rain .75s linear infinite; } #rain i + i { background-size: 120px 164px; animation-duration: .8s; animation-name: rain2; opacity: .5; } .game:not(.rain) #rain i { animation-play-state: paused; }
 @keyframes rain { to { transform: translateY(260px); } } @keyframes rain2 { to { transform: translateY(164px); } }
@@ -170,7 +170,7 @@ input:disabled, button:disabled { opacity: .55; }
     <g data-who="pen"><image href="img/pen.webp" x="52" y="664" width="128" height="104"/></g>
     <g data-who="bor"><image href="img/bor_grust.webp" x="352" y="640" width="58" height="68"/></g>
     <g data-who="muh"><image href="img/muh_son.webp" x="416" y="664" width="84" height="104"/></g>
-    <g data-who="zhaba" id="zhaba"><image href="img/zhaba.webp" x="236" y="716" width="66" height="56"/></g>
+    <g data-who="zhaba" id="zhaba"><image href="img/zhaba.webp" x="236" y="716" width="66" height="56"/><g id="zhir"><svg x="227" y="702.5" width="84" height="70.8" viewBox="0 0 230 194"><image href="img/zhaba_tolst.webp" width="920" height="194"/></svg></g></g>
     <g id="leapz"><svg x="-46.4" y="-31.9" width="92.8" height="69.6" viewBox="0 0 224 168"><image href="img/zhaba_pryg.webp" width="896" height="168"/></svg></g>
     <g data-who="kamen2" id="kamen2"><image href="img/kamen2.webp" x="226" y="710" width="92" height="64"/></g>
     <g class="low3" data-who="kamen"><image href="img/kamen.webp" x="396" y="776" width="112" height="100"/></g>
@@ -202,6 +202,7 @@ input:disabled, button:disabled { opacity: .55; }
   <path id="window" class="tap" d="M366 395h112v140H366z"/><path id="knocker" class="tap" d="M130 378h206v267H130z"/>
   <g id="star"><path d="M0 0l120-52" stroke="url(#tail)" stroke-width="4" stroke-linecap="round"/><circle r="4.5" fill="#fffbe0"/><circle class="tap" r="46"/></g>
   <g id="bat" class="crit"><svg x="-35" y="-26" width="70" height="52" viewBox="0 0 200 150"><image href="img/netopyr.webp" width="600" height="150"/></svg><circle class="tap" r="36"/></g>
+  <g id="yazyk"><path/><path/><circle r="8.5"/><circle r="3" cx="-2.5" cy="-2.5"/></g>
   <g data-who="muha" id="muha" class="crit"><g class="buzz"><image href="img/muha.webp" x="-20" y="-17" width="40" height="34"/></g><circle class="tap" r="34"/></g>
 </svg>
 <div id="duga"><i></i><i></i></div>
@@ -277,7 +278,7 @@ function say(text, pose, who = 'ВЕДЬМА', hush = 0) {
   hideTimer = setTimeout(() => witch.classList.remove('up'), ms + 1500);
 }
 /* ---------- звуки ---------- */
-const SND = ['smeh1', 'smeh2', 'smeh3', 'smeh4', 'smeh5', 'smeh6', 'smeh7', 'stuk', 'steklo', 'steklo2', 'steklo3', 'steklo4', 'steklo5', 'steklo6', 'zvon', 'skrip', 'listya1', 'listya2', 'kamen', 'pen', 'mysh', 'sova', 'zhaba', 'grib', 'koldun', 'bac', 'muha', 'dozhd', 'grom', 'voy', 'kar', 'veter', 'muzyka'];
+const SND = ['smeh1', 'smeh2', 'smeh3', 'smeh4', 'smeh5', 'smeh6', 'smeh7', 'stuk', 'steklo', 'steklo2', 'steklo3', 'steklo4', 'steklo5', 'steklo6', 'zvon', 'skrip', 'listya1', 'listya2', 'kamen', 'pen', 'mysh', 'sova', 'zhaba', 'grib', 'koldun', 'bac', 'muha', 'dozhd', 'grom', 'voy', 'yazyk', 'kar', 'veter', 'muzyka'];
 const snd = {}; let master, wind, quietUntil = 0;
 async function loadSounds() {
   if (master) return;
@@ -512,7 +513,7 @@ function save() {
 }
 setInterval(save, 3000); addEventListener('pagehide', save); document.addEventListener('visibilitychange', () => document.hidden && save());
 function restore(v) {
-  ({ tries, furies, bells, mute, asleep, bugged, fed, flyAt, sentTo, belly } = v); startAt = Date.now() - v.sec * 1000; torn = v.torn;
+  ({ tries, furies, bells, mute, asleep, bugged, fed, flyAt, sentTo, belly } = v); startAt = Date.now() - v.sec * 1000; torn = v.torn; body();
   game.classList.toggle('mute', mute); drop();
   BITS.slice(0, torn).forEach(n => document.querySelector(`.bit[data-i="${n}"]`).classList.add('gone'));
   if (!webOn()) { if (fed.length > 2) $('pauk').classList.add('away'); else hangPauk(); }
@@ -719,7 +720,7 @@ function showFly(k, x, y, n) { fly = 'loose'; kind = k; dodge = n; jumpFly(x, y)
 function findFly(spot) { if (spot === flyAt && need('hide')) showFly('hide', SPOTS[spot][0], SPOTS[spot][1], 2); }
 const armWeb = () => { moved = Date.now(); };      // человек продвинулся. Сама паутина не падает: только колокольчик или паук
 function resetWeb() {
-  bells = torn = tickle = hits = 0; fed = []; belly = ['toad']; dropFly(); hideFly(); armWeb(); $('cracks').replaceChildren();
+  bells = torn = tickle = hits = 0; fed = []; belly = ['toad']; shut(); dropFly(); hideFly(); armWeb(); $('cracks').replaceChildren();
   mute = true; asleep = false; drop(); endRun(); owlHome(true); game.classList.add('mute'); look(true); caws = 0;
   $('web').className.baseVal = ''; document.querySelectorAll('.bit').forEach(b => b.classList.remove('gone'));
   const g = $('pauk'), im = g.firstElementChild; g.classList.remove('away', 'hang'); paukHome();
@@ -777,12 +778,12 @@ $('scene').addEventListener('click', e => {
 // жаба сама прыгает по поляне. Пока её трогают, щекочут или она ест муху, сидит на месте
 const PADS = [[0, 0], [-54, -54], [21, -64], [-22, -32], [61, 86]];      // свободные места: никого не закрывает
 let toadAt = [0, 0], padAt = 0, toadTap = 0;
-function toadHome() { toadAt = [0, 0]; padAt = 0; $('leapz').getAnimations().forEach(a => a.cancel()); $('zhaba').style.transform = ''; }
+function toadHome() { if (lick) { shut(); if (fly === 'eaten') dropFly(); } toadAt = [0, 0]; padAt = 0; $('leapz').getAnimations().forEach(a => a.cancel()); $('zhaba').style.transform = ''; }
 function leap() {
   const up = parseFloat($('scene').style.getPropertyValue('--up')) || 0, n = pick(...PADS.keys());
   if (n === padAt || n === 4 && up < -20) return;
   const [x, y] = toadAt, [a, b] = PADS[n], z = $('zhaba'), to = `translate(${a}px, ${b}px)`; toadAt = [a, b]; padAt = n; z.style.transition = 'none'; z.style.transform = to;
-  const g = $('leapz'), im = g.querySelector('image'), k = a < x ? -1 : 1, P = (t, h) => `translate(${269 + x + (a - x) * t}px, ${744 + y + (b - y) * t - h}px) scale(${k}, 1)`, ms = 760;
+  const g = $('leapz'), im = g.querySelector('image'), k = a < x ? -1 : 1, P = (t, h) => `translate(${269 + x + (a - x) * t}px, ${744 + y + (b - y) * t - h}px) scale(${belly.length ? k * 1.25 : k}, ${belly.length ? 1.12 : 1})`, ms = 760;
   z.classList.add('leap'); g.classList.add('go');
   im.animate([0, .2, .42, .84].map((o, i) => ({ transform: `translateX(${-224 * i}px)`, offset: o, easing: 'steps(1, end)' })).concat({ transform: 'translateX(-672px)', offset: 1 }), { duration: ms });
   const j = g.animate([{ transform: P(0, 0) }, { transform: P(0, 0), offset: .18, easing: 'ease-out' }, { transform: P(.5, 46), offset: .52, easing: 'ease-in' }, { transform: P(1, 0), offset: .84 }, { transform: P(1, 0) }], { duration: ms });
@@ -794,7 +795,23 @@ setInterval(() => {
   if (!playing || won || wet || document.hidden || chase || fly === 'eaten' || Date.now() - Math.max(tickleAt, toadTap) < 7000) return;
   if (Math.random() < .2) leap();
 }, 1500);
-function gulp() { toadTap = Date.now(); moveFly(269 + toadAt[0], 735 + toadAt[1]); play('zhaba', .6); hop($('zhaba')); belly.push(kind); fly = 'eaten'; setTimeout(dropFly, 500); armWeb(); tickle = 0; say(next('gulp', GULP), '', 'ЖАБА'); }
+// жаба разевает рот, язык выстреливает до мухи, где бы та ни была, щелчок, и муха за щекой. Пока она там, жаба толстая
+let mouthTimers = [], lick = 0;
+function body(pose) { $('zhaba').classList.remove('k0', 'k1', 'k2', 'k3'); if (pose === undefined) pose = belly.length ? 2 : -1; $('zhaba').classList.toggle('tolst', pose >= 0); if (pose >= 0) $('zhaba').classList.add('k' + pose); }
+function shut() { mouthTimers.forEach(clearTimeout); mouthTimers = []; lick = 0; $('yazyk').style.display = 'none'; $('muha').style.transition = ''; $('zhaba').classList.remove('vlevo'); body(); }
+function gulp() {
+  shut(); toadTap = Date.now(); belly.push(kind); fly = 'eaten'; armWeb(); tickle = 0; body(0);
+  const later = (ms, f) => mouthTimers.push(setTimeout(f, ms)), m = new DOMMatrix(getComputedStyle($('muha')).transform), x1 = m.e, y1 = m.f, left = x1 < 269 + toadAt[0], x0 = 269 + toadAt[0] + (left ? -20 : 20), y0 = 734 + toadAt[1], me = lick = Date.now() + 120;
+  $('zhaba').classList.toggle('vlevo', left); jumpFly(x1, y1); $('muha').style.transition = 'none';
+  const draw = () => {                    // 130 мс туда, 70 прилип, 170 обратно вместе с мухой
+    if (lick !== me) return; const t = Date.now() - me; if (t < 370) requestAnimationFrame(draw); if (t < 0) return;
+    const k = t < 130 ? t / 130 : t < 200 ? 1 : Math.max(0, 1 - ((t - 200) / 170) ** 2), x = x0 + (x1 - x0) * k, y = y0 + (y1 - y0) * k, d = `M${x0} ${y0}Q${(x0 + x) / 2} ${(y0 + y) / 2 - 16 * k * (1 - k) * 4} ${x} ${y}`;
+    const [a, b, c, e] = $('yazyk').children; a.setAttribute('d', d); b.setAttribute('d', d); c.setAttribute('transform', `translate(${x} ${y})`); e.setAttribute('transform', `translate(${x} ${y})`); $('yazyk').style.display = k > .02 ? 'inline' : 'none'; if (t > 130) moveFly(x, y);
+  };
+  requestAnimationFrame(draw); later(240, () => play('yazyk', .55));
+  later(500, () => { $('yazyk').style.display = 'none'; dropFly(); $('muha').style.transition = ''; body(1); hop($('zhaba')); });
+  later(1000, () => play('zhaba', .5)); later(1500, () => { $('zhaba').classList.remove('vlevo'); body(); hop($('zhaba')); }); say(next('gulp', GULP), '', 'ЖАБА');
+}
 function toad() { toadTap = Date.now();                          // true: жаба ответила по делу, обычная болтовня не нужна
   if (fly === 'mine') { if (Date.now() - spitAt > 2500) gulp(); return true; }   // разогнался щекотать: сразу обратно не съест
   if (!webOn() || !belly.length || fly) return false;
@@ -802,7 +819,7 @@ function toad() { toadTap = Date.now();                          // true: жаб
   if (tickle < 2) return false;
   hop($('zhaba')); play('zhaba', .5);
   if (tickle < 5) { say(TICKLE[tickle - 2], '', 'ЖАБА'); return true; }
-  tickle = 0; const k = belly.pop(); showFly(k, 269 + toadAt[0], 735 + toadAt[1], 0); fly = 'mine'; spitAt = Date.now(); armWeb(); setTimeout(() => moveFly(330, 600), 60); say(next('spit', SPIT), '', 'ЖАБА'); return true;
+  shut(); tickle = 0; const k = belly.pop(); body(3); mouthTimers.push(setTimeout(body, 700)); showFly(k, 269 + toadAt[0], 735 + toadAt[1], 0); fly = 'mine'; spitAt = Date.now(); armWeb(); setTimeout(() => moveFly(330, 600), 60); say(next('spit', SPIT), '', 'ЖАБА'); return true;
 }
 /* ---------- луна ---------- */
 let pokes = 0, sulk = false, sulkTimer;
@@ -825,7 +842,7 @@ game.addEventListener('click', e => {
 const TRIP = 10, CUTS = [0, 88, 175, 262, 396, 480, 560, 640, 720, 800, 880, 1002], STILL = matchMedia('(prefers-reduced-motion: reduce)');
 // кто за какую точку леса держится: плывёт вместе с ней, поэтому нажимать можно там, где видно
 const HELD = [['#moon, #luna, #night > circle', 396, 88], ['#shadeoff, #flame, #lamp, #lampa', 99, 450], ['#folk > image, #suk, #sova', 108, 300], ['[data-who=pen]', 116, 768, 1], ['[data-who=bor]', 381, 706, 1],
-  ['[data-who=muh]', 458, 768, 1], ['#zhaba, #leapz', 269, 772, 1], ['#kamen2', 272, 774], ['[data-who=kamen]', 452, 876, 0, 1], ['#mysh', 151, 856, 1, 1], ['#kucha', 150, 886, 0, 1], ['#bell, #blesk', 364, 545], ['#voron', 513, 232], ['#eyes, #cracks, #window', 422, 465], ['#knocker', 233, 510], ['#pauko, #sign', 350, 331]]
+  ['[data-who=muh]', 458, 768, 1], ['#zhaba, #leapz', 269, 772, 1], ['#yazyk', 269, 772], ['#kamen2', 272, 774], ['[data-who=kamen]', 452, 876, 0, 1], ['#mysh', 151, 856, 1, 1], ['#kucha', 150, 886, 0, 1], ['#bell, #blesk', 364, 545], ['#voron', 513, 232], ['#eyes, #cracks, #window', 422, 465], ['#knocker', 233, 510], ['#pauko, #sign', 350, 331]]
   .flatMap(([q, ...a]) => [...document.querySelectorAll(q)].map(el => [el, ...a]));
 let tripAt = 0, tripEnd = 0, licks = [], lastWave = 0, slow = 0, tripOff, strips = null;
 const smooth = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
