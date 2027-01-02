@@ -54,7 +54,7 @@ input:disabled, button:disabled { opacity: .55; }
 #how { margin: 0; padding: 14px 16px 14px 38px; text-align: left; font-size: 17px; line-height: 1.35; max-width: 340px; background: #2a1a33e6; border-radius: 16px; }
 #how li + li { margin-top: 8px; }
 #how b { color: #ffb347; }
-.cover small { font-size: 14px; color: #d8c3a5; max-width: 340px; }
+#prava { margin-bottom: -22px; } #prava a { display: inline-block; padding: 8px 12px; color: #a8957c; font-size: 13px; text-decoration: none; } .cover small { font-size: 14px; color: #d8c3a5; max-width: 340px; }
 [hidden] { display: none !important; }
 /* лес живёт */
 .tap { fill: #0000; cursor: pointer; }
@@ -218,7 +218,7 @@ input:disabled, button:disabled { opacity: .55; }
   <div id="info" hidden></div>
 </div>
 
-<div class="cover" id="start"><h1 class="imya">Witchwood<small>Ведьмин лес</small></h1><p>Дальше живёт ведьма. Гостей она не любит.</p><button id="go">Войти в лес</button><button id="fresh" class="ghost" hidden>Начать заново</button></div>
+<div class="cover" id="start"><h1 class="imya">Witchwood<small>Ведьмин лес</small></h1><p>Дальше живёт ведьма. Гостей она не любит.</p><button id="go">Войти в лес</button><button id="fresh" class="ghost" hidden>Начать заново</button><small id="prava"><a href="LICENSE.txt">© 2027 Vestimo Studio</a></small></div>
 <div class="cover" id="task" hidden><h1>Взломай дверь</h1><p>Только не разозли ведьму.</p><button id="ok">Понял</button></div>
 <div class="cover" id="no" hidden><h1>Ну и вали отсюда!</h1><p id="why"></p><ol id="how" hidden></ol><small id="else" hidden></small><button id="again">Попросить ещё раз</button></div>
 <div class="cover" id="end" hidden><h1>Игра пройдена</h1><p id="score"></p><dl id="stats"></dl><p id="vse" hidden></p><p id="dare">А друг твой войдёт?</p><button id="share">Отправить другу</button><button id="replay" class="ghost">Сыграть ещё раз</button><div id="nrav"><p>Понравилась игра?</p><div><a href="https://t.me/vestimo_studio/13" target="_blank" rel="noopener" data-n="чат для отзывов">Оставить отзыв</a><a href="https://boosty.to/vestimo/donate" target="_blank" rel="noopener" data-n="Бусти">Спасибо на Бусти</a></div></div><div id="more"><p>Ещё от Vestimo Studio</p><div><a href="https://github.com/VladislavVest/pumpky-android/releases/latest" target="_blank" rel="noopener"><img src="img/app_pumpky.webp" alt="" width="56" height="56"><b>Pumpky</b><span>тыквы-задачи</span></a><a href="https://github.com/VladislavVest/Crowbox/releases/latest" target="_blank" rel="noopener"><img src="img/app_crowbox.webp" alt="" width="56" height="56"><b>Crowbox</b><span>разбирает скрины</span></a><a href="https://github.com/VladislavVest/vorontyor/releases/latest" target="_blank" rel="noopener"><img src="img/app_karl.webp" alt="" width="56" height="56"><b>KAR-L</b><span>чинит интернет</span></a></div></div><small><a href="zvuk/SOURCES.txt">Авторы звуков и музыки</a><br>Считаем заходы и нажатия, без имён. Голос остаётся в телефоне.</small></div>
